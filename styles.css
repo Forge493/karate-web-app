@@ -41,3 +41,8 @@ body:has(#home:not([hidden])) footer {display:none}
 .club {flex-basis:min(100%,15rem)}
 
 @media (max-width:570px) {#home-title {font-size:clamp(1.35rem,7vw,2.15rem)}}
+
+.clubs {margin:0 0 1.3rem;padding:0;border:0}
+.club-list {display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+.club-compact {display:flex;align-items:center;gap:.4rem;min-width:0;font-size:.8rem;font-weight:600}
+.club-compact img {width:36px;height:36px;max-width:36px;max-height:36px;flex:none;object-fit:contain;border-radius:50%}
