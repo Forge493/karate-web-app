@@ -47,7 +47,13 @@ function entry(id){
  if(!r){pane.append(element('p','Return to the syllabus to find another entry.'));return;}
  if(r.english)pane.append(element('p',r.english,'intro'));
  pane.append(element('p',r.categories.map(c=>groupTitle.get(c)).join(' / '),'eyebrow'));
- if(r.cue)pane.append(element('p',r.cue));
+ if(r.cue){
+  const cue=element('p');
+  for(const part of r.cue.split(/(Goju-Ryu)/)){
+   cue.append(part==='Goju-Ryu'?element('span',part,'style-name'):part);
+  }
+  pane.append(cue);
+ }
  if(r.images.length){
   const gallery=element('div',undefined,'gallery');
   for(const [i,path] of r.images.entries()){

@@ -6,7 +6,14 @@
 .brand img {width:32px;height:32px}
 #home {max-width:48rem;margin-inline:auto}
 #home-title {margin:0 0 1.6rem;font-size:clamp(2.15rem,6vw,3.6rem)}
-.hub {grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.style-name {white-space:nowrap}
+.hub {container-type:inline-size;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(9.75rem,calc((100% - .75rem)/2))),1fr));gap:.75rem}
+.hub .tile {overflow-wrap:normal}
+@media (max-width:570px) {
+  main {padding-inline:min(1rem,4vw)}
+  #entry-title {font-size:calc(1.35rem + 3vw)}
+  .filters button {max-width:100%}
+}
 .hub .tile {background:#fbf6ef;border:1px solid var(--line);border-radius:14px}
 .hub svg {width:27px;height:27px;display:block}
 .hub .tile-live {display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;min-height:108px}
@@ -18,3 +25,8 @@
 .later {align-self:center;color:var(--sub);font-size:.75rem}
 body:has(#home:not([hidden])) .brand,body:has(#home:not([hidden])) main {max-width:50rem}
 body:has(#home:not([hidden])) footer {display:none}
+
+@container (max-width:19rem) {
+  .hub .tile-live {grid-template-columns:1fr auto;gap:.5rem}
+  .tile-live svg {grid-column:1/-1}
+}
