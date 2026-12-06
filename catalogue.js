@@ -10,7 +10,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "stances"
     ],
-    "images": [],
+    "images": [
+      "media/moves/stances/shiko-dachi.png"
+    ],
     "videos": []
   },
   {
@@ -24,7 +26,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "stances"
     ],
-    "images": [],
+    "images": [
+      "media/moves/stances/neko-ashi-dachi-front.png",
+      "media/moves/stances/neko-ashi-dachi-side.png"
+    ],
     "videos": []
   },
   {
@@ -38,7 +43,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "stances"
     ],
-    "images": [],
+    "images": [
+      "media/moves/stances/heisoku-dachi.png"
+    ],
     "videos": []
   },
   {
@@ -52,7 +59,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "stances"
     ],
-    "images": [],
+    "images": [
+      "media/moves/stances/musubi-dachi.png"
+    ],
     "videos": []
   },
   {
@@ -66,7 +75,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "stances"
     ],
-    "images": [],
+    "images": [
+      "media/moves/stances/heiko-dachi.png"
+    ],
     "videos": []
   },
   {
@@ -80,7 +91,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "stances"
     ],
-    "images": [],
+    "images": [
+      "media/moves/stances/soto-hachiji-dachi.png"
+    ],
     "videos": []
   },
   {
@@ -94,7 +107,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "stances"
     ],
-    "images": [],
+    "images": [
+      "media/moves/stances/sanchin-dachi.png"
+    ],
     "videos": []
   },
   {
@@ -108,7 +123,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "stances"
     ],
-    "images": [],
+    "images": [
+      "media/moves/stances/zenkutsu-dachi.png"
+    ],
     "videos": []
   },
   {
@@ -122,7 +139,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "stances"
     ],
-    "images": [],
+    "images": [
+      "media/moves/stances/kokutsu-dachi.png"
+    ],
     "videos": []
   },
   {
@@ -136,7 +155,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "stances"
     ],
-    "images": [],
+    "images": [
+      "media/moves/stances/bensoku-dachi.png"
+    ],
     "videos": []
   },
   {
@@ -150,7 +171,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/jodan-tsuki.png"
+    ],
     "videos": []
   },
   {
@@ -164,7 +187,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/chudan-tsuki.png"
+    ],
     "videos": []
   },
   {
@@ -178,7 +203,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/gedan-tsuki.png"
+    ],
     "videos": []
   },
   {
@@ -192,7 +219,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "blocks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/blocks/gedan-uke.png"
+    ],
     "videos": []
   },
   {
@@ -206,7 +235,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "blocks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/blocks/jodan-uke-1.png",
+      "media/moves/book/blocks/jodan-uke-2.png"
+    ],
     "videos": []
   },
   {
@@ -220,7 +252,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "kicks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/mae-geri.png"
+    ],
     "videos": []
   },
   {
@@ -234,7 +268,11 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "kicks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/tobi-geri-preparation.png",
+      "media/moves/book/strikes/tobi-geri-chamber.png",
+      "media/moves/book/strikes/tobi-geri-completed.png"
+    ],
     "videos": []
   },
   {
@@ -248,7 +286,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/gyaku-tsuki.png"
+    ],
     "videos": []
   },
   {
@@ -262,7 +302,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "kicks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/mawashi-geri.png"
+    ],
     "videos": []
   },
   {
@@ -276,7 +318,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "blocks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/blocks/chudan-uchi-uke-prepare.png",
+      "media/moves/book/blocks/chudan-uchi-uke-2.png"
+    ],
     "videos": []
   },
   {
@@ -290,7 +335,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "kicks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/kansetsu-geri-prepare.png",
+      "media/moves/book/strikes/kansetsu-geri-2.png"
+    ],
     "videos": []
   },
   {
@@ -304,7 +352,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "kicks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/sokuto-geri.png"
+    ],
     "videos": []
   },
   {
@@ -318,7 +368,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/seiken-prepare.png",
+      "media/moves/book/hand/seiken.png"
+    ],
     "videos": []
   },
   {
@@ -332,7 +385,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/gyakuken.png"
+    ],
     "videos": []
   },
   {
@@ -346,7 +401,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/uraken.png"
+    ],
     "videos": []
   },
   {
@@ -360,7 +417,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/kentsui.png"
+    ],
     "videos": []
   },
   {
@@ -374,7 +433,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/handaken.png"
+    ],
     "videos": []
   },
   {
@@ -388,7 +449,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/kaikoken.png"
+    ],
     "videos": []
   },
   {
@@ -402,7 +465,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/keikoken.png"
+    ],
     "videos": []
   },
   {
@@ -416,7 +481,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/chukoken.png"
+    ],
     "videos": []
   },
   {
@@ -430,7 +497,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/boshiken.png"
+    ],
     "videos": []
   },
   {
@@ -444,7 +513,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/koken.png"
+    ],
     "videos": []
   },
   {
@@ -458,7 +529,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/shuto-1.png",
+      "media/moves/book/hand/shuto-2.png"
+    ],
     "videos": []
   },
   {
@@ -472,7 +546,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/ura-shuto.png"
+    ],
     "videos": []
   },
   {
@@ -486,7 +562,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/nihon-nukite.png"
+    ],
     "videos": []
   },
   {
@@ -500,7 +578,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/tate-nukite.png"
+    ],
     "videos": []
   },
   {
@@ -514,7 +594,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/ippon-nukite.png"
+    ],
     "videos": []
   },
   {
@@ -528,7 +610,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/shotei.png"
+    ],
     "videos": []
   },
   {
@@ -542,7 +626,11 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/hand/yubibasami-1.png",
+      "media/moves/book/hand/yubibasami-2.png",
+      "media/moves/book/hand/yubibasami-3.png"
+    ],
     "videos": []
   },
   {
@@ -556,7 +644,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "blocks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/blocks/chudan-uke-1.png",
+      "media/moves/book/blocks/chudan-uke-2.png"
+    ],
     "videos": []
   },
   {
@@ -570,7 +661,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "blocks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/blocks/kake-uke-1.png",
+      "media/moves/book/blocks/kake-uke-2.png"
+    ],
     "videos": []
   },
   {
@@ -584,7 +678,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "blocks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/blocks/ura-kake-uke.png"
+    ],
     "videos": []
   },
   {
@@ -598,7 +694,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "blocks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/blocks/sukui-ura-kake-uke.png"
+    ],
     "videos": []
   },
   {
@@ -612,7 +710,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "blocks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/blocks/mawashi-uke-prepare.png",
+      "media/moves/book/blocks/mawashi-uke-2.png"
+    ],
     "videos": []
   },
   {
@@ -626,7 +727,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "blocks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/blocks/kosa-uke-1.png",
+      "media/moves/book/blocks/kosa-uke-2.png"
+    ],
     "videos": []
   },
   {
@@ -640,7 +744,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/hiji.png"
+    ],
     "videos": []
   },
   {
@@ -654,7 +760,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/age-tsuki.png"
+    ],
     "videos": []
   },
   {
@@ -668,7 +776,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/awase-tsuki.png"
+    ],
     "videos": []
   },
   {
@@ -682,7 +792,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/heiko-tsuki.png"
+    ],
     "videos": []
   },
   {
@@ -696,7 +808,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/kentsui-uchi.png"
+    ],
     "videos": []
   },
   {
@@ -711,7 +825,9 @@ globalThis.GOJU_CATALOGUE = [
       "strikes",
       "blocks"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/left-chudan-uke-right-furi-uchi.png"
+    ],
     "videos": []
   },
   {
@@ -725,7 +841,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/mae-tsuki-juntsuki.png"
+    ],
     "videos": []
   },
   {
@@ -739,7 +857,10 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/shuto-uchi-1.png",
+      "media/moves/book/strikes/shuto-uchi-2.png"
+    ],
     "videos": []
   },
   {
@@ -753,7 +874,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/sun-tsuki.png"
+    ],
     "videos": []
   },
   {
@@ -767,7 +890,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/ura-ken-uchi.png"
+    ],
     "videos": []
   },
   {
@@ -781,7 +906,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/ura-tsuki.png"
+    ],
     "videos": []
   },
   {
@@ -795,7 +922,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "punches"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/ushiro-tsuki.png"
+    ],
     "videos": []
   },
   {
@@ -809,7 +938,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/hiza-ate.png"
+    ],
     "videos": []
   },
   {
@@ -823,7 +954,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/mae-hiji-ate.png"
+    ],
     "videos": []
   },
   {
@@ -837,7 +970,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/mawashi-hiji-ate.png"
+    ],
     "videos": []
   },
   {
@@ -851,7 +986,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/ryo-shotei-ate.png"
+    ],
     "videos": []
   },
   {
@@ -865,7 +1002,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/shita-hiji-ate.png"
+    ],
     "videos": []
   },
   {
@@ -879,7 +1018,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/shuto-soto-mawashi-uchi.png"
+    ],
     "videos": []
   },
   {
@@ -893,7 +1034,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/ura-shuto-soto-mawashi-uchi.png"
+    ],
     "videos": []
   },
   {
@@ -907,7 +1050,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/ushiro-hiji-ate.png"
+    ],
     "videos": []
   },
   {
@@ -921,7 +1066,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "strikes"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/strikes/yoko-hiji-ate.png"
+    ],
     "videos": []
   },
   {
@@ -935,7 +1082,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/foot-surface/josokutei.png"
+    ],
     "videos": []
   },
   {
@@ -949,7 +1098,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/foot-surface/sokuto.png"
+    ],
     "videos": []
   },
   {
@@ -963,7 +1114,9 @@ globalThis.GOJU_CATALOGUE = [
     "categories": [
       "other"
     ],
-    "images": [],
+    "images": [
+      "media/moves/book/foot-surface/sokko.png"
+    ],
     "videos": []
   },
   {
