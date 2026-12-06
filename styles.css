@@ -46,3 +46,27 @@ body:has(#home:not([hidden])) footer {display:none}
 .club-list {display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 .club-compact {display:flex;align-items:center;gap:.4rem;min-width:0;font-size:.8rem;font-weight:600}
 .club-compact img {width:36px;height:36px;max-width:36px;max-height:36px;flex:none;object-fit:contain;border-radius:50%}
+
+/* Home hierarchy */
+.top .brand {padding-top:1rem;padding-bottom:.25rem}
+#home .clubs {margin:0 0 1.35rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+#home .club-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem 1rem}
+#home .club-compact {font-size:.875rem;font-weight:600;line-height:1.25}
+.home-kicker {margin:0 0 .35rem;color:var(--red);text-transform:uppercase;font-size:.75rem;font-weight:750;letter-spacing:.12em}
+#home-title {margin-bottom:1.15rem}
+#home .hub {gap:.6rem}
+#home .tile-live {grid-template-columns:36px minmax(0,1fr) auto;gap:.8rem;min-height:88px;background:#292626;color:#fff;border:0;border-left:5px solid #be4841}
+#home .tile-live:hover {background:#393333}
+#home .tile-live svg {width:32px;height:32px;padding:0;border:0}
+#home .tile-live small {color:#eee5dc}
+#home .tile-live>span:last-child {color:#fff}
+#home .future {min-height:112px;padding:.8rem;background:#f2ece3}
+#home .future strong {margin-top:.35rem}
+#home .later {font-size:.75rem;color:#514841}
+#home .tile-live:focus-visible {outline:3px solid #9f302c;outline-offset:4px}
+
+#home .tile-live svg {grid-column:auto}
+
+@container (max-width:19rem) {#home .tile-live {grid-template-columns:minmax(0,1fr) auto} #home .tile-live svg {display:none}}
+
+#home .club-list {display:flex;flex-wrap:wrap;gap:.5rem 1rem}
