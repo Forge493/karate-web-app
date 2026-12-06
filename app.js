@@ -1,0 +1,71 @@
+'use strict';
+const records=globalThis.GOJU_CATALOGUE;
+const groups=[['footwork','Footwork'],['katas','Katas'],['stances','Stances'],['strikes','Strikes and Elbows'],['blocks','Blocks'],['kicks','Kicks'],['punches','Punches'],['other','Other syllabus entries']];
+const groupTitle=new Map(groups);
+const $=id=>document.getElementById(id);
+const element=(tag,text,css)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(css)e.className=css;return e;};
+const norm=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const collator=new Intl.Collator('en-GB',{sensitivity:'base',numeric:true,ignorePunctuation:true});
+const sorted=[...records].sort((a,b)=>collator.compare(a.name,b.name)||collator.compare(a.id,b.id));
+const byId=new Map(records.map(r=>[r.id,r]));
+const searchable=new Map(records.map(r=>[r.id,norm([r.name,r.english,r.script,r.aliases,r.tags,r.classification,r.categories.includes('katas')?'kata':''].join(' '))]));
+let category='all', lastRoute='', listScroll=0;
+function draw(){
+ const words=norm($('query').value).split(' ').filter(Boolean);
+ const visible=sorted.filter(r=>(category==='all'||r.categories.includes(category))&&words.every(word=>searchable.get(r.id).includes(word)));
+ $('clear').hidden=!$('query').value;
+ $('count').textContent=visible.length===1?'1 entry':visible.length+' entries';
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.category===category));
+ const output=$('results');output.replaceChildren();
+ if(!visible.length){output.append(element('p',words.length?'No matching entries. Try a different name or clear your search.':'No entries in this category in the current Android catalogue.'));return;}
+ for(const [key,label] of groups){
+  const rows=visible.filter(r=>category==='all'?r.categories[0]===key:category===key);
+  if(!rows.length)continue;
+  const section=element('section',undefined,'category'),grid=element('div',undefined,'cards');
+  section.append(element('h2',label));
+  for(const r of rows){
+   const a=element('a',undefined,'item');a.href='#entry/'+encodeURIComponent(r.id);
+   a.append(element('strong',r.name));if(r.english)a.append(element('span',r.english));grid.append(a);
+  }
+  section.append(grid);output.append(section);
+ }
+}
+for(const [key,label] of [['all','All'],...groups]){
+ const button=element('button',label);button.type='button';button.dataset.category=key;
+ button.addEventListener('click',()=>{category=key;draw();});$('filters').append(button);
+}
+document.querySelector('.skip').addEventListener('click',event=>{
+ event.preventDefault();
+ $('main').focus();
+});
+$('search-form').addEventListener('submit',e=>e.preventDefault());
+$('query').addEventListener('input',draw);
+$('clear').addEventListener('click',()=>{$('query').value='';draw();$('query').focus();});
+function entry(id){
+ const pane=$('detail'),back=element('a','‹ Syllabus','back');back.href='#syllabus';pane.replaceChildren(back);
+ const r=byId.get(id),title=element('h1',r?.name??'Entry not found');title.id='entry-title';pane.append(title);
+ if(!r){pane.append(element('p','Return to the syllabus to find another entry.'));return;}
+ if(r.english)pane.append(element('p',r.english,'intro'));
+ pane.append(element('p',r.categories.map(c=>groupTitle.get(c)).join(' / '),'eyebrow'));
+ if(r.cue)pane.append(element('p',r.cue));
+ if(r.images.length){
+  const gallery=element('div',undefined,'gallery');
+  for(const [i,path] of r.images.entries()){
+   const img=element('img');img.src=path;img.alt=r.name+(r.images.length>1?' (view '+(i+1)+')':'');gallery.append(img);
+  }
+  pane.append(gallery);
+ }
+ if(r.videos.length){
+  const links=element('div',undefined,'links');for(const v of r.videos){const a=element('a',v.label);a.href=v.url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}pane.append(links);
+ }
+}
+function route(){
+ const raw=location.hash.slice(1),key=raw.startsWith('entry/')?'detail':raw==='syllabus'?'syllabus':'home';
+ if(lastRoute==='syllabus'&&key==='detail')listScroll=window.scrollY;
+ for(const page of ['home','syllabus','detail'])$(page).hidden=page!==key;
+ if(key==='detail'){let id='';try{id=decodeURIComponent(raw.slice(6));}catch{}entry(id);}
+ if(key==='syllabus')draw();
+ $('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'&&lastRoute==='detail'?listScroll:0);lastRoute=key;
+ document.title=(key==='detail'?$('entry-title').textContent:key==='syllabus'?'Syllabus':'Goju Flow')+(key==='home'?'':' | Goju Flow');
+}
+window.addEventListener('hashchange',route);route();
