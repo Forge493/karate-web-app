@@ -72,8 +72,8 @@ body:has(#home:not([hidden])) footer {display:none}
 #home .club-list {display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 
 .item {position:relative}
-.item:has(.core-pill) {padding-top:2.75rem}
-.item .core-pill {position:absolute;top:.65rem;right:.75rem;display:inline-block;margin:0;padding:.12rem .5rem;border:1px solid #9f302c;border-radius:1rem;color:#802622;font-size:.72rem;line-height:1.4;font-weight:700}
+
+.item .core-pill {float:right;display:inline-block;margin:0 0 .3rem .6rem;padding:.12rem .5rem;border:1px solid #9f302c;border-radius:1rem;color:#802622;font-size:.72rem;line-height:1.4;font-weight:700}
 
 .item strong,.item span,.filters button {overflow-wrap:anywhere}
 
@@ -130,3 +130,7 @@ body:has(#home:not([hidden])) footer {display:none}
 #home .tile-dojo svg {grid-row:1 / span 2;width:32px;height:32px;color:var(--red)}
 #home .tile-dojo small {grid-column:2}
 #home .tile-dojo:hover {background:#fff5e8;border-color:var(--red)}
+
+.core-toggle {display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin:0 0 .65rem;cursor:pointer;font-weight:700}
+.core-toggle input {width:1.25rem;height:1.25rem;margin:0;accent-color:#9f302c;flex:none}
+.core-toggle input:focus-visible {outline:3px solid #802622;outline-offset:3px}

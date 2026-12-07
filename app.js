@@ -15,26 +15,26 @@ const searchable=new Map(records.map(r=>[r.id,norm([r.name,r.english,r.script,r.
 let category='all', lastRoute='', listScroll=0;
 function draw(){
  const words=norm($('query').value).split(' ').filter(Boolean);
- const visible=sorted.filter(r=>(category==='all'||(category==='core'?core.has(r.id):r.categories.includes(category)))&&words.every(word=>searchable.get(r.id).includes(word)));
+ const visible=sorted.filter(r=>(category==='all'||r.categories.includes(category))&&(!$('core-only').checked||core.has(r.id))&&words.every(word=>searchable.get(r.id).includes(word)));
  $('clear').hidden=!$('query').value;
  $('count').textContent=visible.length===1?'1 entry':visible.length+' entries';
  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.category===category));
  const output=$('results');output.replaceChildren();
- if(!visible.length){output.append(element('p',words.length?'No matching entries. Try a different name or clear your search.':'No entries in this category in the current Android catalogue.'));return;}
+ if(!visible.length){output.append(element('p',words.length?'No matching entries. Try a different name or clear your search.':$('core-only').checked?'No Core entries in this category.':'No entries in this category.'));return;}
  for(const [key,label] of groups){
-  const rows=visible.filter(r=>category==='all'||category==='core'?r.categories[0]===key:category===key);
+  const rows=visible.filter(r=>category==='all'?r.categories[0]===key:category===key);
   rows.sort((a,b)=>Number(core.has(b.id))-Number(core.has(a.id)) || (key==='katas'?kataOrder.indexOf(a.id)-kataOrder.indexOf(b.id):collator.compare(a.name,b.name)||collator.compare(a.id,b.id)));
   if(!rows.length)continue;
   const section=element('section',undefined,'category'),grid=element('div',undefined,'cards');
   section.append(element('h2',label));
   for(const r of rows){
    const a=element('a',undefined,'item');a.href='#entry/'+encodeURIComponent(r.id);
-   a.append(element('strong',r.name));if(core.has(r.id))a.append(element('span','Core','core-pill'));if(r.english)a.append(element('span',r.english));grid.append(a);
+   if(core.has(r.id))a.append(element('span','Core','core-pill'));a.append(element('strong',r.name));if(r.english)a.append(element('span',r.english));grid.append(a);
   }
   section.append(grid);output.append(section);
  }
 }
-for(const [key,label] of [['all','All'],['core','Core'],...groups]){
+for(const [key,label] of [['all','All'],...groups]){
  const button=element('button',label);button.type='button';button.dataset.category=key;
  button.addEventListener('click',()=>{category=key;draw();});$('filters').append(button);
 }
@@ -44,6 +44,7 @@ document.querySelector('.skip').addEventListener('click',event=>{
 });
 $('search-form').addEventListener('submit',e=>e.preventDefault());
 $('query').addEventListener('input',draw);
+$('core-only').addEventListener('change',draw);
 $('clear').addEventListener('click',()=>{$('query').value='';draw();$('query').focus();});
 function entry(id){
  const pane=$('detail'),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',back=element('a',fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':'‹ Technique Library','back');back.href=fromDojo?'#belts':fromEtiquette?'#etiquette':'#syllabus';pane.replaceChildren(back);
