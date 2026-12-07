@@ -70,3 +70,13 @@ body:has(#home:not([hidden])) footer {display:none}
 @container (max-width:19rem) {#home .tile-live {grid-template-columns:minmax(0,1fr) auto} #home .tile-live svg {display:none}}
 
 #home .club-list {display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+
+.item {position:relative}
+.item:has(.core-pill) {padding-top:2.75rem}
+.item .core-pill {position:absolute;top:.65rem;right:.75rem;display:inline-block;margin:0;padding:.12rem .5rem;border:1px solid #9f302c;border-radius:1rem;color:#802622;font-size:.72rem;line-height:1.4;font-weight:700}
+
+.item strong,.item span,.filters button {overflow-wrap:anywhere}
+
+@media (max-width:570px) {#syllabus-title {font-size:calc(1.35rem + 3vw)}}
+
+#detail .eyebrow {text-transform:none}

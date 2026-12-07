@@ -1,36 +1,40 @@
 'use strict';
 const records=globalThis.GOJU_CATALOGUE;
-const groups=[['footwork','Footwork'],['katas','Katas'],['stances','Stances'],['strikes','Strikes and Elbows'],['blocks','Blocks'],['kicks','Kicks'],['punches','Punches'],['other','Other syllabus entries']];
+const groups=[['footwork','Footwork'],['katas','Katas'],['stances','Stances'],['strikes','Strikes and Elbows'],['blocks','Blocks'],['kicks','Kicks'],['punches','Punches'],['other','Hands and Feet']];
 const groupTitle=new Map(groups);
 const $=id=>document.getElementById(id);
 const element=(tag,text,css)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(css)e.className=css;return e;};
 const norm=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const collator=new Intl.Collator('en-GB',{sensitivity:'base',numeric:true,ignorePunctuation:true});
 const sorted=[...records].sort((a,b)=>collator.compare(a.name,b.name)||collator.compare(a.id,b.id));
+const core=new Set(globalThis.GOJU_CORE_IDS);
+const kataPrefix=['gekisai-dai-ichi','gekisai-dai-ni','saifa','sanchin'];
+const kataOrder=[...kataPrefix,...records.filter(r=>r.categories.includes('katas')&&!kataPrefix.includes(r.id)).map(r=>r.id)];
 const byId=new Map(records.map(r=>[r.id,r]));
 const searchable=new Map(records.map(r=>[r.id,norm([r.name,r.english,r.script,r.aliases,r.tags,r.classification,r.categories.includes('katas')?'kata':''].join(' '))]));
 let category='all', lastRoute='', listScroll=0;
 function draw(){
  const words=norm($('query').value).split(' ').filter(Boolean);
- const visible=sorted.filter(r=>(category==='all'||r.categories.includes(category))&&words.every(word=>searchable.get(r.id).includes(word)));
+ const visible=sorted.filter(r=>(category==='all'||(category==='core'?core.has(r.id):r.categories.includes(category)))&&words.every(word=>searchable.get(r.id).includes(word)));
  $('clear').hidden=!$('query').value;
  $('count').textContent=visible.length===1?'1 entry':visible.length+' entries';
  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.category===category));
  const output=$('results');output.replaceChildren();
  if(!visible.length){output.append(element('p',words.length?'No matching entries. Try a different name or clear your search.':'No entries in this category in the current Android catalogue.'));return;}
  for(const [key,label] of groups){
-  const rows=visible.filter(r=>category==='all'?r.categories[0]===key:category===key);
+  const rows=visible.filter(r=>category==='all'||category==='core'?r.categories[0]===key:category===key);
+  rows.sort((a,b)=>Number(core.has(b.id))-Number(core.has(a.id)) || (key==='katas'?kataOrder.indexOf(a.id)-kataOrder.indexOf(b.id):collator.compare(a.name,b.name)||collator.compare(a.id,b.id)));
   if(!rows.length)continue;
   const section=element('section',undefined,'category'),grid=element('div',undefined,'cards');
   section.append(element('h2',label));
   for(const r of rows){
    const a=element('a',undefined,'item');a.href='#entry/'+encodeURIComponent(r.id);
-   a.append(element('strong',r.name));if(r.english)a.append(element('span',r.english));grid.append(a);
+   a.append(element('strong',r.name));if(core.has(r.id))a.append(element('span','Core','core-pill'));if(r.english)a.append(element('span',r.english));grid.append(a);
   }
   section.append(grid);output.append(section);
  }
 }
-for(const [key,label] of [['all','All'],...groups]){
+for(const [key,label] of [['all','All'],['core','Core'],...groups]){
  const button=element('button',label);button.type='button';button.dataset.category=key;
  button.addEventListener('click',()=>{category=key;draw();});$('filters').append(button);
 }

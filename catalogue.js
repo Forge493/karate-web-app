@@ -1348,3 +1348,6 @@ globalThis.GOJU_CATALOGUE = [
     ]
   }
 ];
+
+// Core membership for local review.
+globalThis.GOJU_CORE_IDS = ["gekisai-dai-ichi","gekisai-dai-ni","saifa","sanchin","heiko-dachi","musubi-dachi","neko-ashi-dachi","sanchin-dachi","shiko-dachi","zenkutsu-dachi","hiji","ryo-shotei-ate","shita-hiji-ate","ura-ken-uchi","yoko-hiji-ate","chudan-uke","gedan-uke","jodan-uke","kake-uke","mawashi-uke","kansetsu-geri","mae-geri","mawashi-geri","sokuto-geri","chudan-tsuki","gedan-tsuki","gyaku-tsuki","heiko-tsuki","jodan-tsuki","foot-surface-josokutei","seiken","shotei","foot-surface-sokko","foot-surface-sokuto","uraken","ura-shuto"];
