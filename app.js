@@ -46,9 +46,9 @@ $('search-form').addEventListener('submit',e=>e.preventDefault());
 $('query').addEventListener('input',draw);
 $('clear').addEventListener('click',()=>{$('query').value='';draw();$('query').focus();});
 function entry(id){
- const pane=$('detail'),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',back=element('a',fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':'‹ Syllabus','back');back.href=fromDojo?'#belts':fromEtiquette?'#etiquette':'#syllabus';pane.replaceChildren(back);
+ const pane=$('detail'),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',back=element('a',fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':'‹ Technique Library','back');back.href=fromDojo?'#belts':fromEtiquette?'#etiquette':'#syllabus';pane.replaceChildren(back);
  const r=byId.get(id),title=element('h1',r?.name??'Entry not found');title.id='entry-title';pane.append(title);
- if(!r){pane.append(element('p','Return to the syllabus to find another entry.'));return;}
+ if(!r){pane.append(element('p','Return to the Technique Library to find another entry.'));return;}
  if(r.english)pane.append(element('p',r.english,'intro'));
  pane.append(element('p',r.categories.map(c=>groupTitle.get(c)).join(' / '),'eyebrow'));
  if(r.cue){
@@ -76,6 +76,6 @@ function route(){
  if(key==='detail'){let id='';try{id=decodeURIComponent(raw.slice(6));}catch{}entry(id);}
  if(key==='syllabus')draw();
  const target=key==='belts'&&raw.startsWith('belts/')?$(raw.slice(6)):null; if(target){target.focus({preventScroll:true});target.scrollIntoView();}else{$('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'&&lastRoute==='detail'?listScroll:0);}lastRoute=key;
- document.title=(key==='detail'?$('entry-title').textContent:key==='syllabus'?'Syllabus':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
+ document.title=(key==='detail'?$('entry-title').textContent:key==='syllabus'?'Technique Library':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
 }
 window.addEventListener('hashchange',route);route();

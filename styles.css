@@ -123,3 +123,10 @@ body:has(#home:not([hidden])) footer {display:none}
 .practice-art{margin:1rem 0 1.5rem;max-width:480px}.practice-art svg{display:block;width:100%;height:auto}.practice-art figcaption{font-weight:700;color:#82241f;margin-top:.5rem}.stance-art{margin:1rem 0;max-width:190px}.stance-art img{display:block;max-width:100%;max-height:180px;width:auto;height:auto;object-fit:contain}.stance-art figcaption{font-size:.9rem;color:var(--sub)}.response-meaning{color:#84231f;font-size:1.08em}.journey{border-left:4px solid #b68f78;margin-left:1rem}.journey li:before{content:"";position:absolute;left:-1.15rem;top:1.15rem;width:.65rem;height:.65rem;border-radius:50%;background:#a52d27;border:2px solid var(--cream,#f6f0e7)}.belt{height:14px;width:48px}.fitness-icons{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}.fitness-icons div{flex:1 1 90px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:.5rem .25rem;font-size:.85rem;font-weight:700}.fitness-icons svg{display:block;width:56px;height:42px;margin:auto;fill:none;stroke:#872c27;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 
 .practice-art img{display:block;width:100%;height:auto;border-radius:16px}
+
+/* Two primary home destinations */
+#home .hub {grid-template-columns:minmax(0,1fr)}
+#home .tile-dojo {display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:.8rem;align-items:center;min-height:88px}
+#home .tile-dojo svg {grid-row:1 / span 2;width:32px;height:32px;color:var(--red)}
+#home .tile-dojo small {grid-column:2}
+#home .tile-dojo:hover {background:#fff5e8;border-color:var(--red)}
