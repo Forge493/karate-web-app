@@ -70,12 +70,12 @@ function entry(id){
  }
 }
 function route(){
- const raw=location.hash.slice(1),key=raw.startsWith('entry/')?'detail':raw==='syllabus'?'syllabus':['dojo','belts','etiquette','equipment'].includes(raw)?raw:'home';
+ const raw=location.hash.slice(1),key=raw.startsWith('entry/')?'detail':raw==='syllabus'?'syllabus':/^belts\/(stage-[1-4]|fitness)$/.test(raw)?'belts':['dojo','belts','etiquette','equipment','practice'].includes(raw)?raw:'home';
  if(lastRoute==='syllabus'&&key==='detail')listScroll=window.scrollY;
- for(const page of ['home','syllabus','dojo','belts','etiquette','equipment','detail'])$(page).hidden=page!==key;
+ for(const page of ['home','syllabus','dojo','belts','etiquette','equipment','practice','detail'])$(page).hidden=page!==key;
  if(key==='detail'){let id='';try{id=decodeURIComponent(raw.slice(6));}catch{}entry(id);}
  if(key==='syllabus')draw();
- $('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'&&lastRoute==='detail'?listScroll:0);lastRoute=key;
- document.title=(key==='detail'?$('entry-title').textContent:key==='syllabus'?'Syllabus':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':'Goju Flow')+(key==='home'?'':' | Goju Flow');
+ const target=key==='belts'&&raw.startsWith('belts/')?$(raw.slice(6)):null; if(target){target.focus({preventScroll:true});target.scrollIntoView();}else{$('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'&&lastRoute==='detail'?listScroll:0);}lastRoute=key;
+ document.title=(key==='detail'?$('entry-title').textContent:key==='syllabus'?'Syllabus':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
 }
 window.addEventListener('hashchange',route);route();
