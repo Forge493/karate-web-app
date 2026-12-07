@@ -46,7 +46,7 @@ $('search-form').addEventListener('submit',e=>e.preventDefault());
 $('query').addEventListener('input',draw);
 $('clear').addEventListener('click',()=>{$('query').value='';draw();$('query').focus();});
 function entry(id){
- const pane=$('detail'),back=element('a','‹ Syllabus','back');back.href='#syllabus';pane.replaceChildren(back);
+ const pane=$('detail'),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',back=element('a',fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':'‹ Syllabus','back');back.href=fromDojo?'#belts':fromEtiquette?'#etiquette':'#syllabus';pane.replaceChildren(back);
  const r=byId.get(id),title=element('h1',r?.name??'Entry not found');title.id='entry-title';pane.append(title);
  if(!r){pane.append(element('p','Return to the syllabus to find another entry.'));return;}
  if(r.english)pane.append(element('p',r.english,'intro'));
@@ -70,12 +70,12 @@ function entry(id){
  }
 }
 function route(){
- const raw=location.hash.slice(1),key=raw.startsWith('entry/')?'detail':raw==='syllabus'?'syllabus':'home';
+ const raw=location.hash.slice(1),key=raw.startsWith('entry/')?'detail':raw==='syllabus'?'syllabus':['dojo','belts','etiquette','equipment'].includes(raw)?raw:'home';
  if(lastRoute==='syllabus'&&key==='detail')listScroll=window.scrollY;
- for(const page of ['home','syllabus','detail'])$(page).hidden=page!==key;
+ for(const page of ['home','syllabus','dojo','belts','etiquette','equipment','detail'])$(page).hidden=page!==key;
  if(key==='detail'){let id='';try{id=decodeURIComponent(raw.slice(6));}catch{}entry(id);}
  if(key==='syllabus')draw();
  $('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'&&lastRoute==='detail'?listScroll:0);lastRoute=key;
- document.title=(key==='detail'?$('entry-title').textContent:key==='syllabus'?'Syllabus':'Goju Flow')+(key==='home'?'':' | Goju Flow');
+ document.title=(key==='detail'?$('entry-title').textContent:key==='syllabus'?'Syllabus':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':'Goju Flow')+(key==='home'?'':' | Goju Flow');
 }
 window.addEventListener('hashchange',route);route();

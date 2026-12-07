@@ -80,3 +80,38 @@ body:has(#home:not([hidden])) footer {display:none}
 @media (max-width:570px) {#syllabus-title {font-size:calc(1.35rem + 3vw)}}
 
 #detail .eyebrow {text-transform:none}
+
+.journey-group {margin-top:2rem}
+.journey-group h2 {font-size:1.45rem}
+.journey {list-style:none;margin:0 0 0 .7rem;padding:0;border-left:2px solid var(--line)}
+.journey li {position:relative;display:flex;align-items:flex-start;gap:1rem;margin:0 0 1rem;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.journey h3 {font-family:var(--title);font-size:1.15rem;margin:0 0 .25rem}
+.journey p,.stripe-note p {margin:0}
+.belt {flex:none;display:block;width:42px;height:12px;margin-top:.4rem;border:1px solid #534d48;border-radius:2px;background:#fff}
+.belt.yellow{background:#e7bb2f}.belt.orange{background:#d77a26}.belt.red{background:#a9322c}.belt.green{background:#477c49}.belt.blue{background:#355d9d}.belt.purple{background:#72528b}.belt.brown,.belt.brown-stripe{background:#795036}.belt.brown-stripe{background:linear-gradient(to bottom,#795036 35%,#fff 35%,#fff 65%,#795036 65%)}.belt.half-black{background:linear-gradient(to bottom,#795036 28%,#222 28%,#222 72%,#795036 72%)}.belt.black{background:#222}
+.stripe-note {margin-top:2rem;padding:1.25rem;border:1px solid var(--line);border-radius:12px;background:#f2ece3}
+.stripe-note h2{font-size:1.3rem}
+@media(max-width:570px){#dojo-title {font-size:calc(1.35rem + 3vw)}}
+
+.journey li>div {min-width:0;overflow-wrap:anywhere} @media(max-width:400px){.journey li {gap:.5rem;padding:.7rem}}
+
+.dojo-menu {display:grid;gap:.75rem}.dojo-menu a {display:block}.dojo-menu a:hover {border-color:var(--red)}
+@media(max-width:570px){#belts-title,#etiquette-title,#equipment-title {font-size:calc(1.35rem + 3vw)}}
+
+.etiquette-list {padding-left:1.5rem}.etiquette-list li {padding:.3rem 0 .65rem}.etiquette-list strong,.etiquette-list span {display:block}
+
+.etiquette-list small {display:block;color:var(--sub);font-size:.875em;overflow-wrap:anywhere}
+
+.response-cards {display:grid;gap:.8rem}.response-card {background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow-wrap:anywhere}.response-card h2 {font-size:1.4rem;margin:.3rem 0}.response-card p {margin:.35rem 0}.pronunciation {color:var(--sub)}
+
+.equipment-illustration{display:block;width:100%;max-width:240px;height:auto;margin:0 0 1rem;border-radius:8px}
+
+.phase-focus{background:#f4ede2;border-left:3px solid #ad302a;padding:.65rem .85rem;margin:0 0 1rem}.phase-focus p{margin:.3rem 0}.phase-focus p+p{margin-top:.65rem}
+
+.grading-fitness{margin:2rem 0}.grading-fitness table{border-collapse:collapse;width:100%;table-layout:fixed}.grading-fitness th,.grading-fitness td{text-align:left;vertical-align:top;padding:.55rem .4rem;border-bottom:1px solid #d6c8b8;overflow-wrap:normal}.grading-fitness th:first-child{width:58%}
+
+.dojo-journey .tile{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}.dojo-journey .journey-number,.stage-label{color:#a52a26;font-weight:700;letter-spacing:.05em}.dojo-journey small{color:#555}.stage-label{font-size:.9rem;margin:0 0 .25rem}.stage-tagline{margin:0 0 .5rem}.journey-group{border-left:2px solid #cdbdaf;padding-left:1rem}
+
+#etiquette .pronunciation span{display:inline-block;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;vertical-align:top}
+
+#belts .journey-group{border-left:0;border-top:2px solid #bba995;padding:1.5rem 0 0;margin-top:2.25rem}#belts .stage-label{color:#24211f;font-family:Georgia,serif;font-size:1.5rem;line-height:1.2;letter-spacing:0;margin:0 0 .45rem}#belts .stage-tagline{color:#4c4039}#belts .phase-focus strong{color:#76201d}#belts .phase-focus p+p{border-top:1px solid #d8cab9;padding-top:.65rem}
