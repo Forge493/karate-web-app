@@ -278,3 +278,5 @@ body:has(#syllabus:not([hidden])) main {max-width:none;padding:0 0 3rem}
 
 /* Home-only blossom accent. */
 #home .home-kicker {position:relative;display:flex;align-items:center;gap:.65rem;color:#f2a49a}
+
+#home .home-kicker::before {content:"";position:absolute;left:-16px;bottom:calc(100% + .15rem);width:160px;height:47px;background:url("media/home-blossom.png") left center/contain no-repeat;pointer-events:none}
