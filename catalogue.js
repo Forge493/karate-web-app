@@ -1169,11 +1169,11 @@ globalThis.GOJU_CATALOGUE = [
     "videos": [
       {
         "url": "https://youtu.be/qBvCNMorOu0",
-        "label": "Watch Sanchin on YouTube · Video 1"
+        "label": "Sanchin: Glanville Road Dojo demonstration"
       },
       {
         "url": "https://youtu.be/8IeC__P11pQ",
-        "label": "Watch Sanchin on YouTube · Video 2"
+        "label": "Sanchin: Introducing Goju-Ryu excerpt"
       }
     ]
   },
