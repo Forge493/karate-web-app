@@ -12,10 +12,14 @@ const kataPrefix=['gekisai-dai-ichi','gekisai-dai-ni','saifa','sanchin'];
 const kataOrder=[...kataPrefix,...records.filter(r=>r.categories.includes('katas')&&!kataPrefix.includes(r.id)).map(r=>r.id)];
 const byId=new Map(records.map(r=>[r.id,r]));
 const searchable=new Map(records.map(r=>[r.id,norm([r.name,r.english,r.script,r.aliases,r.tags,r.classification,r.categories.includes('katas')?'kata':''].join(' '))]));
+const suggestionTerms=new Map(records.map(r=>[r.id,[...new Set(norm([r.name,r.english,r.aliases].join(' ')).split(' '))]]));
+function oneEditApart(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,edits=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++edits>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}return edits+(i<a.length||j<b.length?1:0)<=1;}
+function nearMiss(words,eligible){let candidates=[];for(const r of eligible){const terms=suggestionTerms.get(r.id);let typo=null,valid=true;for(const word of words){if(terms.some(term=>term.includes(word)))continue;if(word.length<5){valid=false;break;}const near=[...new Set(terms.filter(term=>term.length>=5&&oneEditApart(word,term)))];if(near.length!==1||typo){valid=false;break;}typo=near[0];}if(valid&&typo)candidates.push({record:r,exactName:norm(r.name)===typo});}candidates.sort((a,b)=>Number(b.exactName)-Number(a.exactName)||collator.compare(a.record.name,b.record.name)||collator.compare(a.record.id,b.record.id));return candidates[0]?.record??null;}
 let category='all', lastRoute='', listScroll=0;
 function draw(){
  const words=norm($('query').value).split(' ').filter(Boolean);
- const visible=sorted.filter(r=>(category==='all'||r.categories.includes(category))&&(!$('core-only').checked||core.has(r.id))&&words.every(word=>searchable.get(r.id).includes(word)));
+ const eligible=sorted.filter(r=>(category==='all'||r.categories.includes(category))&&(!$('core-only').checked||core.has(r.id)));
+ const visible=eligible.filter(r=>words.every(word=>searchable.get(r.id).includes(word)));
  $('clear').hidden=!$('query').value;
  $('count').textContent=visible.length===1?'1 entry':visible.length+' entries';
  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.category===category));
@@ -23,6 +27,8 @@ function draw(){
  const output=$('results');output.replaceChildren();
  if(!visible.length){
    output.append(element('p',words.length?'No matching entries. Try a different name or clear your search.':$('core-only').checked?'No Core entries in this category.':'No entries in this category.'));
+   const suggestion=words.length?nearMiss(words,eligible):null;
+   if(suggestion){const action=element('button','Did you mean '+suggestion.name+'?','search-suggestion');action.type='button';action.setAttribute('aria-label','Search for '+suggestion.name);action.title='Search for '+suggestion.name;action.addEventListener('click',()=>{$('query').value=suggestion.name;draw();const first=$('results').querySelector('a.item');(first||$('query')).focus();});output.append(action);}
    if(words.length&&category!=='all'){
     const allCategories=element('button','Search all categories','search-all-categories');allCategories.type='button';
     allCategories.addEventListener('click',()=>{category='all';draw();const first=$('results').querySelector('a.item');(first||$('query')).focus();});
