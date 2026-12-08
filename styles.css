@@ -322,3 +322,5 @@ body:has(main > section:not([hidden]) > .dojo-detail-hero){background-color:var(
 /* Keep etiquette commands and the ordered count easy to scan on phones. */
 .response-cards+h2{margin-top:2rem}
 .class-language ul{padding-left:.9rem}.counting-list{grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:.4rem;padding-left:.9rem}@media(max-width:21rem){.counting-list{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:none}}
+/* Keep belt-stage summaries compact; the shared journey divider padding is for sections, not cards. */
+#belts .belt-stage{padding-top:0}
