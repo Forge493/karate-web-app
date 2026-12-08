@@ -270,3 +270,8 @@ body:has(#syllabus:not([hidden])) main {max-width:none;padding:0 0 3rem}
 #syllabus .item .core-pill {right:2rem}
 #syllabus .item::after {content:"›";position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-size:1.45rem;line-height:1;color:#766a60}
 @media(max-width:340px){#syllabus .item{padding-right:6rem}}
+
+/* Full-width Library transition and balanced category grid. */
+#syllabus .library-hero {padding-bottom:2.6rem;background:linear-gradient(to bottom,#1c1c1c 0%,#252525 69%,#5d5a56 83%,#b7b2a9 94%,#f4f0e8 100%)}
+#syllabus .library-hero::after {mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to bottom,#000 65%,transparent 100%);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to bottom,#000 65%,transparent 100%);-webkit-mask-composite:source-in}
+#syllabus .filter-disclosure .filters button:last-child:nth-child(even) {grid-column:1 / -1}

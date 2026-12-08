@@ -36,6 +36,7 @@ function draw(){
  }
 }
 for(const [key,label] of [['all','All'],...groups]){
+ if(key==='footwork'&&!records.some(r=>r.categories.includes('footwork')))continue;
  const button=element('button'); const bilingual={stances:'Dachi',blocks:'Uke',kicks:'Geri',punches:'Tsuki'}; if(bilingual[key]){button.append(element('span',bilingual[key]),element('small','('+label+')'));}else button.textContent=label;button.type='button';button.dataset.category=key;
  button.addEventListener('click',()=>{category=key;draw();$('filter-disclosure').open=false;$('filter-disclosure').querySelector('summary').focus();});$('filters').append(button);
 }
