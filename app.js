@@ -75,7 +75,7 @@ document.querySelectorAll('#belts .belt-stage .stage-content a[href^="#entry/"]'
 });
 $('clear').addEventListener('click',()=>{$('query').value='';draw();$('query').focus();});
 function entry(id){
- const pane=$('detail'),beltReturn=history.state?.gojuBeltStageReturn,validBeltReturn=typeof beltReturn==='string'&&/^#belts\/stage-[1-4]$/.test(beltReturn),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',back=element('a',validBeltReturn||fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':'‹ Technique Library','back');back.href=validBeltReturn?beltReturn:fromDojo?'#belts':fromEtiquette?'#etiquette':'#syllabus';pane.replaceChildren(back);
+ const pane=$('detail'),beltReturn=history.state?.gojuBeltStageReturn,validBeltReturn=typeof beltReturn==='string'&&/^#belts\/stage-[1-4]$/.test(beltReturn),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',fromDrills=lastRoute==='drills',back=element('a',validBeltReturn||fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':fromDrills?'‹ Drills & Combinations':'‹ Technique Library','back');back.href=validBeltReturn?beltReturn:fromDojo?'#belts':fromEtiquette?'#etiquette':fromDrills?'#drills':'#syllabus';pane.replaceChildren(back);
  const r=byId.get(id),title=element('h1',r?.name??'Entry not found');title.id='entry-title';pane.append(title);
  if(!r){pane.append(element('p','Return to the Technique Library to find another entry.'));return;}
  if(r.english)pane.append(element('p',r.english,'intro'));
@@ -99,12 +99,12 @@ function entry(id){
  }
 }
 function route(){
- const raw=location.hash.slice(1),key=raw.startsWith('entry/')?'detail':raw==='syllabus'?'syllabus':/^belts\/(stage-[1-4]|fitness)$/.test(raw)?'belts':['dojo','belts','etiquette','equipment','practice'].includes(raw)?raw:'home';
+ const raw=location.hash.slice(1),key=raw.startsWith('entry/')?'detail':raw==='syllabus'?'syllabus':raw==='drills'?'drills':/^belts\/(stage-[1-4]|fitness)$/.test(raw)?'belts':['dojo','belts','etiquette','equipment','practice'].includes(raw)?raw:'home';
  if(lastRoute==='syllabus'&&key==='detail')listScroll=window.scrollY;
- for(const page of ['home','syllabus','dojo','belts','etiquette','equipment','practice','detail'])$(page).hidden=page!==key;
+ for(const page of ['home','syllabus','drills','dojo','belts','etiquette','equipment','practice','detail'])$(page).hidden=page!==key;
  if(key==='detail'){let id='';try{id=decodeURIComponent(raw.slice(6));}catch{}entry(id);}
  if(key==='syllabus')draw();
  const target=key==='belts'&&raw.startsWith('belts/')?$(raw.slice(6)):null; if(target){if(target.tagName==='DETAILS'){target.open=true;target.querySelector('summary')?.focus({preventScroll:true});}else target.focus({preventScroll:true});target.scrollIntoView();}else{$('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'&&lastRoute==='detail'?listScroll:0);}lastRoute=key;
- document.title=(key==='detail'?$('entry-title').textContent:key==='syllabus'?'Technique Library':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
+ document.title=(key==='detail'?$('entry-title').textContent:key==='syllabus'?'Technique Library':key==='drills'?'Drills & Combinations':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
 }
 window.addEventListener('hashchange',route);route();

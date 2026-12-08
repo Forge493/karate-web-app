@@ -334,3 +334,27 @@ body:has(main > section:not([hidden]) > .dojo-detail-hero){background-color:var(
 #syllabus .core-help {margin:-.45rem max(1rem,calc((100% - 58rem)/2)) .55rem;color:#6d6258;font-size:.78rem;line-height:1.4}
 #syllabus .search-suggestion {display:block;margin:.55rem 0;padding:.5rem .7rem;border:1px solid #cbbfb0;border-radius:10px;background:#fffdf9;color:var(--red);font-family:inherit;font-size:1rem;font-weight:700;line-height:1.3;text-align:left;cursor:pointer}
 #syllabus .search-suggestion:focus-visible {outline:3px solid #802622;outline-offset:2px}
+/* Techniques peer navigation and Drills & Combinations MVP */
+.technique-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;max-width:58rem;margin:0 auto .7rem;padding:.25rem;border:1px solid var(--line);border-radius:12px;background:#e9e2d8}
+.technique-tabs a{display:flex;min-width:0;min-height:44px;align-items:center;justify-content:center;padding:.42rem .48rem;border-radius:9px;text-align:center;text-decoration:none;font-size:.88rem;font-weight:700;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+.technique-tabs a[aria-current="page"]{background:#272524;color:#fff}
+.technique-tabs a:focus-visible{outline-color:#802622;outline-offset:2px}
+#drills{max-width:58rem;margin-inline:auto}
+#drills .drills-hero{margin-bottom:.45rem;padding-bottom:.85rem}
+
+#drills .technique-tabs{margin-bottom:.5rem}
+.drills-note{border-left:3px solid var(--red);padding:.45rem .7rem;margin:.35rem 0 .65rem;color:var(--sub);font-size:.87rem;line-height:1.4}
+.drill-stages{display:grid;gap:.48rem}
+.drill-stage{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.drill-stage summary{list-style:none;display:flex;align-items:center;gap:.58rem;min-height:58px;padding:.52rem .72rem;cursor:pointer}
+.drill-stage summary::-webkit-details-marker{display:none}
+.drill-stage summary:after{content:"+";flex:none;margin-left:auto;color:var(--red);font-size:1.2rem;font-weight:700;line-height:1}
+.drill-stage[open] summary:after{content:"−"}
+.drill-number{flex:none;color:var(--red);font-size:.76rem;font-weight:800;letter-spacing:.06em}
+.drill-summary-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:.08rem}
+.drill-summary-copy strong{font-family:Inter,system-ui,sans-serif;font-size:.98rem;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
+.drill-summary-copy small{color:var(--sub);font-size:.82rem;line-height:1.2}
+.drill-stage-body{border-top:1px solid var(--line);padding:.65rem .82rem .75rem}
+.drill-stage-body p{margin:0;max-width:70ch}
+.drill-stage-body a{text-underline-offset:3px}
+@media(max-width:390px){.drill-stage summary{gap:.42rem;padding-inline:.58rem}.drill-summary-copy strong{font-size:.94rem}}
