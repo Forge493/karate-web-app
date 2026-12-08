@@ -79,7 +79,7 @@ function route(){
  for(const page of ['home','syllabus','dojo','belts','etiquette','equipment','practice','detail'])$(page).hidden=page!==key;
  if(key==='detail'){let id='';try{id=decodeURIComponent(raw.slice(6));}catch{}entry(id);}
  if(key==='syllabus')draw();
- const target=key==='belts'&&raw.startsWith('belts/')?$(raw.slice(6)):null; if(target){target.focus({preventScroll:true});target.scrollIntoView();}else{$('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'&&lastRoute==='detail'?listScroll:0);}lastRoute=key;
+ const target=key==='belts'&&raw.startsWith('belts/')?$(raw.slice(6)):null; if(target){if(target.tagName==='DETAILS'){target.open=true;target.querySelector('summary')?.focus({preventScroll:true});}else target.focus({preventScroll:true});target.scrollIntoView();}else{$('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'&&lastRoute==='detail'?listScroll:0);}lastRoute=key;
  document.title=(key==='detail'?$('entry-title').textContent:key==='syllabus'?'Technique Library':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
 }
 window.addEventListener('hashchange',route);route();
