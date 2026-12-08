@@ -19,6 +19,7 @@ function draw(){
  $('clear').hidden=!$('query').value;
  $('count').textContent=visible.length===1?'1 entry':visible.length+' entries';
  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.category===category));
+ $('filter-current').textContent=category==='all'?'All':groupTitle.get(category);
  const output=$('results');output.replaceChildren();
  if(!visible.length){output.append(element('p',words.length?'No matching entries. Try a different name or clear your search.':$('core-only').checked?'No Core entries in this category.':'No entries in this category.'));return;}
  for(const [key,label] of groups){
@@ -35,9 +36,10 @@ function draw(){
  }
 }
 for(const [key,label] of [['all','All'],...groups]){
- const button=element('button',label);button.type='button';button.dataset.category=key;
- button.addEventListener('click',()=>{category=key;draw();});$('filters').append(button);
+ const button=element('button'); const bilingual={stances:'Dachi',blocks:'Uke',kicks:'Geri',punches:'Tsuki'}; if(bilingual[key]){button.append(element('span',bilingual[key]),element('small','('+label+')'));}else button.textContent=label;button.type='button';button.dataset.category=key;
+ button.addEventListener('click',()=>{category=key;draw();$('filter-disclosure').open=false;$('filter-disclosure').querySelector('summary').focus();});$('filters').append(button);
 }
+$('filter-disclosure').addEventListener('keydown',event=>{if(event.key==='Escape'&&$('filter-disclosure').open){event.preventDefault();$('filter-disclosure').open=false;$('filter-disclosure').querySelector('summary').focus();}});
 document.querySelector('.skip').addEventListener('click',event=>{
  event.preventDefault();
  $('main').focus();
