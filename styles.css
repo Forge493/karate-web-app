@@ -257,3 +257,16 @@ body:has(#syllabus:not([hidden])) main {max-width:none;padding:0 0 3rem}
  #syllabus .filter-disclosure {position:static}
  #syllabus .filter-disclosure .filters {left:1rem;right:1rem;width:auto;top:auto}
 }
+
+/* Library polish: ridgeline, compact status and clear result links. */
+#syllabus .library-hero {padding-top:.75rem;padding-bottom:1.15rem}
+#syllabus .library-hero::after {width:min(52%,20rem);height:95%;opacity:1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20140%22%3E%3Cpath%20fill%3D%22%239b9b98%22%20fill-opacity%3D%22.16%22%20d%3D%22M0%20125L45%2096%2070%20108%20125%2053%20149%2077%20173%2065%20194%2083%20235%2030%20276%2074%20304%2058%20360%20100V140H0Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23d5d3ce%22%20stroke-opacity%3D%22.32%22%20stroke-width%3D%222%22%20d%3D%22M0%20125L45%2096%2070%20108%20125%2053%20149%2077%20173%2065%20194%2083%20235%2030%20276%2074%20304%2058%20360%20100%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23d5d3ce%22%20stroke-opacity%3D%22.12%22%20d%3D%22M120%2059l20%2030%2012-12m78-40%2018%2029%2010-10%22%2F%3E%3C%2Fsvg%3E") right bottom/contain no-repeat;mask-image:linear-gradient(to right,transparent,#000 35%);-webkit-mask-image:linear-gradient(to right,transparent,#000 35%)}
+#syllabus #search-form label {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#syllabus .library-status {font-size:.88rem;font-weight:650;color:#62584f;margin:.15rem auto .25rem}
+#syllabus .filter-disclosure .filters {gap:.3rem;padding:.45rem}
+#syllabus .filter-disclosure .filters button {min-height:46px;padding:.35rem .55rem;border-radius:9px}
+#syllabus .filter-disclosure .filters button[data-category=all] {grid-column:1 / -1;min-height:44px}
+#syllabus .item {padding-right:6.2rem}
+#syllabus .item .core-pill {right:2rem}
+#syllabus .item::after {content:"›";position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-size:1.45rem;line-height:1;color:#766a60}
+@media(max-width:340px){#syllabus .item{padding-right:6rem}}
