@@ -1,360 +1,97 @@
-*{box-sizing:border-box}:root{--paper:#f6f0e6;--card:#fffcf6;--ink:#242120;--sub:#5c534e;--red:#9f302c;--line:#cfc4b6;--title:Georgia,'Times New Roman',serif}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}a{color:var(--red)}button,input{font:inherit}button{color:inherit}a,button,input{touch-action:manipulation}:focus-visible{outline:3px solid #802622;outline-offset:4px}[hidden]{display:none!important}.skip{position:absolute;top:-6rem;left:1rem;background:white;padding:.5rem;z-index:2}.skip:focus{top:1rem}.top{border-bottom:1px solid var(--line);background:var(--card)}.brand{display:flex;gap:.75rem;align-items:center;color:var(--ink);font:700 1.35rem/1.15 var(--title);text-decoration:none;max-width:960px;padding:1rem;margin:auto}.brand img{object-fit:contain}.brand small,.tile small{display:block;font:400 .88rem/1.4 system-ui,sans-serif;color:var(--sub);margin-top:.28rem}main{max-width:960px;margin:auto;padding:clamp(1rem,5vw,3rem) 1rem 3rem;min-height:75vh}main:focus{outline:none}h1,h2{font-family:var(--title);line-height:1.12;margin:.25rem 0 1rem}h1{font-size:clamp(2.35rem,7vw,4rem)}h2{font-size:1.65rem}.eyebrow{color:var(--red);text-transform:uppercase;letter-spacing:.13em;font-size:.8rem;font-weight:750;margin:0}.intro{max-width:54ch;color:var(--sub);margin-bottom:1.55rem}.hub,.cards,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.tile,.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;color:var(--ink);text-decoration:none;min-width:0;overflow-wrap:anywhere}.tile strong,.item strong{font-family:var(--title);font-size:1.3rem}.tile-live{border-color:var(--red);border-left:5px solid var(--red);grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.tile-live>span:last-child{color:var(--red);font-size:1.9rem}.item:hover,.tile-live:hover{background:#fff5e8;border-color:var(--red)}.item span{display:block;color:var(--sub);margin-top:.2rem}.back{display:inline-flex;min-height:44px;align-items:center;margin-bottom:.5rem;text-underline-offset:4px}.search-row{display:flex;align-items:center;gap:.5rem;margin:.3rem 0 1rem}label{font-weight:700}input{width:100%;min-width:0;border:1px solid #9e9085;background:var(--card);border-radius:.55rem;padding:.72rem;color:var(--ink)}button{min-height:44px;cursor:pointer;border:1px solid #a59788;background:var(--card);border-radius:2rem;padding:.42rem .75rem}.filters{display:flex;flex-wrap:wrap;gap:.45rem}.filters button[aria-pressed=true]{background:var(--red);color:white;border-color:var(--red)}.muted{color:var(--sub)}.category{margin-top:1.65rem}.gallery{margin:1.3rem 0}.gallery img{width:100%;height:auto;max-height:480px;object-fit:contain;display:block;background:white;border:1px solid var(--line);border-radius:12px}.links{display:flex;gap:.6rem;flex-wrap:wrap}.links a{display:inline-flex;align-items:center;min-height:44px;border-radius:2rem;border:1px solid var(--red);padding:.4rem .9rem;text-underline-offset:3px}footer{padding:1rem;text-align:center;color:var(--sub);border-top:1px solid var(--line);font-size:.85rem}@media(max-width:570px){.hub,.cards,.gallery{grid-template-columns:minmax(0,1fr)}}
-
-/* Home hub */
-.top {background:var(--paper);border:0}
-.brand {gap:.55rem;padding-top:1.5rem;padding-bottom:.5rem;font:700 1.2rem/1.2 system-ui,sans-serif}
-.brand img {width:32px;height:32px}
-#home {max-width:48rem;margin-inline:auto}
-#home-title {margin:0 0 1.6rem;font-size:clamp(2.15rem,6vw,3.6rem)}
-.style-name {white-space:nowrap}
-.hub {container-type:inline-size;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(9.75rem,calc((100% - .75rem)/2))),1fr));gap:.75rem}
-.hub .tile {overflow-wrap:normal}
-@media (max-width:570px) {
-  main {padding-inline:min(1rem,4vw)}
-  #entry-title {font-size:calc(1.35rem + 3vw)}
-  .filters button {max-width:100%}
-}
-.hub .tile {background:#fbf6ef;border:1px solid var(--line);border-radius:14px}
-.hub svg {width:27px;height:27px;display:block}
-.hub .tile-live {display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;min-height:108px}
-.tile-live svg {width:56px;height:48px;padding-right:14px;border-right:1px solid var(--line)}
-.tile-live strong {font-size:1.7rem}
-.future {display:grid;grid-template-columns:1fr auto;align-content:start;min-height:136px}
-.future strong,.future small {grid-column:1/-1}
-.future strong {margin-top:.6rem;font-size:1.15rem;line-height:1.2}
-.later {align-self:center;color:var(--sub);font-size:.75rem}
-body:has(#home:not([hidden])) .brand,body:has(#home:not([hidden])) main {max-width:50rem}
-body:has(#home:not([hidden])) footer {display:none}
-
-@container (max-width:19rem) {
-  .hub .tile-live {grid-template-columns:1fr auto;gap:.5rem}
-  .tile-live svg {grid-column:1/-1}
-}
-
-.clubs {margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1.4rem}
-.clubs h2 {font-size:1.2rem;margin-bottom:1rem}
-.club-list {display:flex;flex-wrap:wrap;gap:1rem 2rem}
-.club {display:flex;align-items:center;gap:.75rem;flex:1 1 15rem;min-width:0;font-weight:600}
-.club img {width:64px;height:64px;object-fit:contain;border-radius:50%;flex:none}
-
-.club-list {min-width:0}
-.club {flex-basis:min(100%,15rem)}
-
-@media (max-width:570px) {#home-title {font-size:clamp(1.35rem,7vw,2.15rem)}}
-
-.clubs {margin:0 0 1.3rem;padding:0;border:0}
-.club-list {display:flex;flex-wrap:wrap;gap:.5rem 1rem}
-.club-compact {display:flex;align-items:center;gap:.4rem;min-width:0;font-size:.8rem;font-weight:600}
-.club-compact img {width:36px;height:36px;max-width:36px;max-height:36px;flex:none;object-fit:contain;border-radius:50%}
-
-/* Home hierarchy */
-.top .brand {padding-top:1rem;padding-bottom:.25rem}
-#home .clubs {margin:0 0 1.35rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
-#home .club-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.6rem 1rem}
-#home .club-compact {font-size:.875rem;font-weight:600;line-height:1.25}
-.home-kicker {margin:0 0 .35rem;color:var(--red);text-transform:uppercase;font-size:.75rem;font-weight:750;letter-spacing:.12em}
-#home-title {margin-bottom:1.15rem}
-#home .hub {gap:.6rem}
-#home .tile-live {grid-template-columns:36px minmax(0,1fr) auto;gap:.8rem;min-height:88px;background:#292626;color:#fff;border:0;border-left:5px solid #be4841}
-#home .tile-live:hover {background:#393333}
-#home .tile-live svg {width:32px;height:32px;padding:0;border:0}
-#home .tile-live small {color:#eee5dc}
-#home .tile-live>span:last-child {color:#fff}
-#home .future {min-height:112px;padding:.8rem;background:#f2ece3}
-#home .future strong {margin-top:.35rem}
-#home .later {font-size:.75rem;color:#514841}
-#home .tile-live:focus-visible {outline:3px solid #9f302c;outline-offset:4px}
-
-#home .tile-live svg {grid-column:auto}
-
-@container (max-width:19rem) {#home .tile-live {grid-template-columns:minmax(0,1fr) auto} #home .tile-live svg {display:none}}
-
-#home .club-list {display:flex;flex-wrap:wrap;gap:.5rem 1rem}
-
-.item {position:relative}
-
-.item .core-pill {float:right;display:inline-block;margin:0 0 .3rem .6rem;padding:.12rem .5rem;border:1px solid #9f302c;border-radius:1rem;color:#802622;font-size:.72rem;line-height:1.4;font-weight:700}
-
-.item strong,.item span,.filters button {overflow-wrap:anywhere}
-
-@media (max-width:570px) {#syllabus-title {font-size:calc(1.35rem + 3vw)}}
-
-#detail .eyebrow {text-transform:none}
-
-.journey-group {margin-top:2rem}
-.journey-group h2 {font-size:1.45rem}
-.journey {list-style:none;margin:0 0 0 .7rem;padding:0;border-left:2px solid var(--line)}
-.journey li {position:relative;display:flex;align-items:flex-start;gap:1rem;margin:0 0 1rem;padding:1rem;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.journey h3 {font-family:var(--title);font-size:1.15rem;margin:0 0 .25rem}
-.journey p,.stripe-note p {margin:0}
-.belt {flex:none;display:block;width:42px;height:12px;margin-top:.4rem;border:1px solid #534d48;border-radius:2px;background:#fff}
-.belt.yellow{background:#e7bb2f}.belt.orange{background:#d77a26}.belt.red{background:#a9322c}.belt.green{background:#477c49}.belt.blue{background:#355d9d}.belt.purple{background:#72528b}.belt.brown,.belt.brown-stripe{background:#795036}.belt.brown-stripe{background:linear-gradient(to bottom,#795036 35%,#fff 35%,#fff 65%,#795036 65%)}.belt.half-black{background:linear-gradient(to bottom,#795036 28%,#222 28%,#222 72%,#795036 72%)}.belt.black{background:#222}
-.stripe-note {margin-top:2rem;padding:1.25rem;border:1px solid var(--line);border-radius:12px;background:#f2ece3}
-.stripe-note h2{font-size:1.3rem}
-@media(max-width:570px){#dojo-title {font-size:calc(1.35rem + 3vw)}}
-
-.journey li>div {min-width:0;overflow-wrap:anywhere} @media(max-width:400px){.journey li {gap:.5rem;padding:.7rem}}
-
-.dojo-menu {display:grid;gap:.75rem}.dojo-menu a {display:block}.dojo-menu a:hover {border-color:var(--red)}
-@media(max-width:570px){#belts-title,#etiquette-title,#equipment-title {font-size:calc(1.35rem + 3vw)}}
-
-.etiquette-list {padding-left:1.5rem}.etiquette-list li {padding:.3rem 0 .65rem}.etiquette-list strong,.etiquette-list span {display:block}
-
-.etiquette-list small {display:block;color:var(--sub);font-size:.875em;overflow-wrap:anywhere}
-
-.response-cards {display:grid;gap:.8rem}.response-card {background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow-wrap:anywhere}.response-card h2 {font-size:1.4rem;margin:.3rem 0}.response-card p {margin:.35rem 0}.pronunciation {color:var(--sub)}
-
-.equipment-illustration{display:block;width:100%;max-width:240px;height:auto;margin:0 0 1rem;border-radius:8px}
-
-.phase-focus{background:#f4ede2;border-left:3px solid #ad302a;padding:.65rem .85rem;margin:0 0 1rem}.phase-focus p{margin:.3rem 0}.phase-focus p+p{margin-top:.65rem}
-
-.grading-fitness{margin:2rem 0}.grading-fitness table{border-collapse:collapse;width:100%;table-layout:fixed}.grading-fitness th,.grading-fitness td{text-align:left;vertical-align:top;padding:.55rem .4rem;border-bottom:1px solid #d6c8b8;overflow-wrap:normal}.grading-fitness th:first-child{width:58%}
-
-.dojo-journey .tile{display:flex;flex-direction:column;align-items:flex-start;gap:.2rem}.dojo-journey .journey-number,.stage-label{color:#a52a26;font-weight:700;letter-spacing:.05em}.dojo-journey small{color:#555}.stage-label{font-size:.9rem;margin:0 0 .25rem}.stage-tagline{margin:0 0 .5rem}.journey-group{border-left:2px solid #cdbdaf;padding-left:1rem}
-
-#etiquette .pronunciation span{display:inline-block;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;vertical-align:top}
-
-#belts .journey-group{border-left:0;border-top:2px solid #bba995;padding:1.5rem 0 0;margin-top:2.25rem}#belts .stage-label{color:#24211f;font-family:Georgia,serif;font-size:1.5rem;line-height:1.2;letter-spacing:0;margin:0 0 .45rem}#belts .stage-tagline{color:#4c4039}#belts .phase-focus strong{color:#76201d}#belts .phase-focus p+p{border-top:1px solid #d8cab9;padding-top:.65rem}
-
-.belt-shortcuts{display:grid;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1.25rem 0}.belt-shortcuts div{display:grid;gap:.45rem}.belt-shortcuts a{width:fit-content}.belt-shortcuts .fitness-jump{font-weight:700;color:var(--red);margin-top:.3rem}#practice blockquote{border-left:3px solid var(--red);margin:1.5rem 0;padding:.5rem 1rem;font-family:var(--title);font-weight:700}
-
-#practice{overflow-wrap:anywhere}
-
-.practice-art{margin:1rem 0 1.5rem;max-width:480px}.practice-art svg{display:block;width:100%;height:auto}.practice-art figcaption{font-weight:700;color:#82241f;margin-top:.5rem}.stance-art{margin:1rem 0;max-width:190px}.stance-art img{display:block;max-width:100%;max-height:180px;width:auto;height:auto;object-fit:contain}.stance-art figcaption{font-size:.9rem;color:var(--sub)}.response-meaning{color:#84231f;font-size:1.08em}.journey{border-left:4px solid #b68f78;margin-left:1rem}.journey li:before{content:"";position:absolute;left:-1.15rem;top:1.15rem;width:.65rem;height:.65rem;border-radius:50%;background:#a52d27;border:2px solid var(--cream,#f6f0e7)}.belt{height:14px;width:48px}.fitness-icons{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}.fitness-icons div{flex:1 1 90px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:.5rem .25rem;font-size:.85rem;font-weight:700}.fitness-icons svg{display:block;width:56px;height:42px;margin:auto;fill:none;stroke:#872c27;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-
-.practice-art img{display:block;width:100%;height:auto;border-radius:16px}
-
-/* Two primary home destinations */
-#home .hub {grid-template-columns:minmax(0,1fr)}
-#home .tile-dojo {display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:.8rem;align-items:center;min-height:88px}
-#home .tile-dojo svg {grid-row:1 / span 2;width:32px;height:32px;color:var(--red)}
-#home .tile-dojo small {grid-column:2}
-#home .tile-dojo:hover {background:#fff5e8;border-color:var(--red)}
-
-.core-toggle {display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin:0 0 .65rem;cursor:pointer;font-weight:700}
-.core-toggle input {width:1.25rem;height:1.25rem;margin:0;accent-color:#9f302c;flex:none}
-.core-toggle input:focus-visible {outline:3px solid #802622;outline-offset:3px}
-
-:root{--paper:#f4f0e8;--ink:#202020;--red:#a52a27;--line:#e5ded2;--title:system-ui,sans-serif}body{background:var(--paper)}.top{background:#1c1c1c;border:0}.brand{color:#f8f5ef;padding: .75rem 1rem}.brand img{width:42px;height:42px}.brand small{color:#eee}main{padding-top:1rem}body:has(#home:not([hidden])) main{max-width:none;padding:0 0 3rem}#home .clubs{background:#1c1c1c;color:#f8f5ef;margin:0;padding:.65rem max(1rem,calc((100vw - 930px)/2));border:0}#home .club-list{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}#home .club-compact{font-size:.76rem;line-height:1.2;overflow-wrap:normal}#home .hero{position:relative;min-height:330px;padding:3rem max(1rem,calc((100vw - 930px)/2)) 3.5rem;background:linear-gradient(90deg,rgba(28,28,28,.88),rgba(28,28,28,.13)),linear-gradient(0deg,#f4f0e8,transparent 10%),url(media/goju-hero-original.jpg) center center/cover no-repeat;color:white}#home .hero h1{font-size:clamp(2rem,7vw,3.5rem);max-width:9em;position:relative}#home .hero .intro{color:white;max-width:24ch;font-size:.95rem;text-shadow:0 1px 5px black}.home-kicker{color:#f6c2b8;font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.72rem}#home .hub{max-width:930px;margin:-1rem auto 0;padding:0 1rem;display:grid;gap:.65rem;position:relative;grid-template-columns:1fr}.hub .tile{display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;border-radius:12px;border:1px solid #ded6ca;min-height:76px}.hub .tile svg{width:27px;height:27px;flex:none}.hub .tile>span:nth-child(2){flex:1;min-width:0}.hub .tile strong{font:700 1.05rem/1.25 system-ui}.hub .tile small{font-size:.82rem;margin-top:.15rem}.hub .tile-live{color:white;background:#242424;border-color:#242424}.hub .tile-live small{color:#ddd}.hub .tile-live>span:last-child{color:white}.hub .tile-dojo{background:#fffcf6}.hub .tile-dojo>span:last-child{font-size:1.7rem}.filters button span,.filters button small{display:block;line-height:1.2}.filters button small{font-size:.75em}.filters button{white-space:normal}.preview-banner{background:#f1d9b7;color:#33291f;text-align:center;font-size:.75rem;padding:.25rem} @media(max-width:370px){#home .hero{background-position:56% center;min-height:310px}.club-compact img{width:30px!important;height:30px!important}}
-
-/* Private preview refinement: fog, normal-flow cards and header logo mask. */
-.brand img { border-radius:50%; }
-#home .hero::after { content:""; display:block; position:absolute; z-index:0; pointer-events:none; left:0; right:0; bottom:0; height:145px; background: radial-gradient(ellipse 46% 65% at 14% 100%, rgba(244,240,232,.95) 0%, rgba(244,240,232,.55) 48%, transparent 100%), radial-gradient(ellipse 50% 80% at 60% 112%, rgba(244,240,232,.98) 0%, rgba(244,240,232,.48) 50%, transparent 100%), radial-gradient(ellipse 40% 60% at 94% 100%, rgba(244,240,232,.95) 0%, rgba(244,240,232,.5) 48%, transparent 100%), linear-gradient(to bottom, transparent 0%, rgba(244,240,232,.14) 25%, rgba(244,240,232,.64) 68%, #f4f0e8 100%); }
-#home .hero > * { position:relative; z-index:1; }
-#home .hub { margin:0 auto; padding-top:1rem; }
-#home .hub .tile { display:grid; grid-template-columns:27px minmax(0,1fr) auto; align-items:center; column-gap:.8rem; }
-#home .hub .tile > span:nth-child(2) { min-width:0; }
-#home .hub .tile > span:last-child { grid-column:3; grid-row:1; }
-
-/* Align the right edge of the artwork within the mobile crop. */
-#home .hero { background-position: center, center, right center; }
-
-#home .club-names { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:.45rem; row-gap:.2rem; color:#f8f5ef; font-size:.875rem; font-weight:600; line-height:1.35; }
-#home .club-names span { white-space:normal; min-width:0; }
-#home .club-names span + span::before { content:"Â·"; display:inline-block; margin-right:.45rem; color:#c0b8b0; }
-@media(max-width:570px){ #home .hub { padding-top:0; } }
-
-#home .hub .tile { column-gap:1.1rem; }
-
-#home .hero::after{height:75px;background:radial-gradient(ellipse 46% 55% at 14% 112%,rgba(244,240,232,.9) 0%,rgba(244,240,232,.3) 55%,transparent 100%),radial-gradient(ellipse 48% 65% at 63% 116%,rgba(244,240,232,.9) 0%,rgba(244,240,232,.25) 55%,transparent 100%),radial-gradient(ellipse 38% 60% at 96% 110%,rgba(244,240,232,.85) 0%,rgba(244,240,232,.25) 55%,transparent 100%),linear-gradient(to bottom,transparent 0%,rgba(244,240,232,.15) 48%,#f4f0e8 100%)}
-#home .hub .tile{position:relative;isolation:isolate;overflow:hidden}
-#home .hub .tile::after{content:"";position:absolute;z-index:-1;bottom:0;right:0;width:100px;height:45px;background-repeat:no-repeat;background-position:right bottom;pointer-events:none}
-#home .hub .tile-live::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%2242%22%20viewBox%3D%220%200%20100%2042%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b7b1a9%22%20stroke-opacity%3D%22.22%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%2040%20Q10%2020%2020%2040%20Q30%2020%2040%2040%20Q50%2020%2060%2040%20Q70%2020%2080%2040%20Q90%2020%20100%2040%20M-10%2029%20Q0%209%2010%2029%20Q20%209%2030%2029%20Q40%209%2050%2029%20Q60%209%2070%2029%20Q80%209%2090%2029%20Q100%209%20110%2029%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
-#home .hub .tile-dojo::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%2245%22%20viewBox%3D%220%200%20100%2045%22%3E%3Cpath%20fill%3D%22%23a79f93%22%20fill-opacity%3D%22.19%22%20d%3D%22M0%2045%20L29%2017%20L43%2029%20L60%206%20L100%2045%20Z%22%2F%3E%3Cpath%20fill%3D%22%23a79f93%22%20fill-opacity%3D%22.10%22%20d%3D%22M32%2045%20L70%2016%20L100%2045%20Z%22%2F%3E%3C%2Fsvg%3E")}
-
-#home .hub .tile { padding-top:.5rem; padding-bottom:.5rem; min-height:64px; }
-
-/* Wider screens: reset the inherited 48rem home wrapper before viewport-based padding. */
-@media (min-width:700px) {
- #home { max-width:none; width:100%; }
- #home .clubs { padding:.65rem max(1rem,calc((100% - 928px)/2)); }
- #home .club-names { justify-content:flex-start; }
- #home .hero { min-height:360px; padding:3rem max(1rem,calc((100% - 928px)/2)) 4rem; background-color:#1c1c1c; background-size:auto,auto,auto 100%; background-position:center,center,calc(50% + 230px) center; }
- #home .hero h1 { max-width:8em; font-size:clamp(2.4rem,4vw,3.5rem); }
- #home .hero .intro { max-width:32ch; }
- #home .hub { grid-template-columns:repeat(2,minmax(0,1fr)); }
- #home .hub .tile-live { grid-column:auto; }
-}
-
-/* Technique Library visual preview. */
-#syllabus {max-width:58rem;margin-inline:auto}
-#syllabus h1 {font:800 clamp(2.05rem,5vw,3.25rem)/1.08 system-ui,sans-serif;letter-spacing:-.035em;margin:.25rem 0 1.3rem}
-#syllabus .back {font-weight:650;color:#5b524b;text-decoration:none}
-#syllabus #search-form label {display:block;font-size:.9rem;margin-bottom:.35rem}
-#syllabus .search-row {margin:0 0 .8rem}
-#syllabus #query {background:#fffdf9;border:1px solid #c9beb0;border-radius:12px;min-height:50px;padding:.8rem 1rem}
-#syllabus .core-toggle {background:#fffdf9;border:1px solid #d8cec1;border-radius:12px;padding:.4rem .8rem;min-height:48px;margin-bottom:1rem}
-#syllabus .filters {display:flex;flex-wrap:wrap;gap:.5rem}
-#syllabus .filters button {min-width:4.7rem;max-width:100%;min-height:48px;padding:.45rem .8rem;border:1px solid #cbbfb0;border-radius:12px;background:#fffdf9;font-weight:700;line-height:1.25;overflow-wrap:normal}
-#syllabus .filters button small {font-size:.78em;font-weight:500;margin-top:.15rem}
-#syllabus .filters button[aria-pressed=true] {background:#292626;color:#fff;border-color:#292626;box-shadow:inset 0 -3px #c95048}
-#syllabus .filters button[aria-pressed=true]::before {content:"âœ“ ";font-weight:800}
-#syllabus #count {font-size:.9rem;margin:1.25rem 0;color:#62584f}
-#syllabus .category {margin-top:1.65rem}
-#syllabus .category h2 {font:750 1.2rem/1.2 system-ui,sans-serif;border-bottom:1px solid #ded5ca;padding-bottom:.6rem;margin-bottom:.7rem}
-#syllabus .cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.65rem}
-#syllabus .item {position:relative;display:block;background:#fffdf9;border:1px solid #ded5ca;border-radius:12px;padding:.85rem 4.9rem .85rem 1rem;min-width:0;overflow-wrap:normal}
-#syllabus .item strong {display:block;font:700 1.02rem/1.3 system-ui,sans-serif;overflow-wrap:normal}
-#syllabus .item span:not(.core-pill) {font-size:.88rem;line-height:1.35;overflow-wrap:normal}
-#syllabus .item .core-pill {float:none;position:absolute;top:.8rem;right:.75rem;margin:0;padding:.13rem .45rem;border-color:#b24940;color:#842b26;background:#fff8f4;font-size:.7rem}
-#syllabus .item:hover {background:#fff6ed;border-color:#b24940}
-@media(max-width:340px){#syllabus .item{padding-right:4.5rem}}
-
-/* Soften the left edge of the desktop artwork only. */
-
-
-/* Desktop: one charcoal plane, feather the artwork itself; the full-width mist remains above it. */
-@media (min-width:700px){
- #home .hero { background:#1c1c1c; }
- #home .hero::before { content:"";position:absolute;pointer-events:none;z-index:0;top:0;bottom:0;left:calc(50% - 90px);height:100%;aspect-ratio:16 / 9;background-image:url(media/goju-hero-original.jpg);background-repeat:no-repeat;background-position:center;background-size:100% 100%;-webkit-mask-image:linear-gradient(to right,transparent 0%,black 18%,black 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,black 8%,black 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,black 18%,black 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,black 8%,black 100%);mask-composite:intersect; }
- #home .hero::after {z-index:0;}
-}
-
-@media (min-width:700px) { #home .hero { overflow:clip; } }
-
-/* Compact Library header and category disclosure. */
-#syllabus .library-hero {position:relative;isolation:isolate;overflow:hidden;background:#252525;color:#faf7f1;border-radius:14px;padding:1.1rem 1.15rem;margin:.15rem 0 1rem}
-#syllabus .library-hero::after {content:"";position:absolute;z-index:-1;right:0;bottom:0;width:42%;height:75%;opacity:.13;background:linear-gradient(140deg,transparent 44%,#c4c0ba 45% 68%,transparent 69%),linear-gradient(40deg,transparent 44%,#aaa59e 45% 70%,transparent 71%)}
-#syllabus .library-eyebrow {font-size:.68rem;font-weight:800;letter-spacing:.14em;color:#f0b7af;margin:0 0 .35rem}
-#syllabus .library-hero h1 {color:#fff;font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 .35rem}
-#syllabus .library-hero p:last-child {margin:0;color:#e6e0d8;font-size:.9rem}
-#syllabus #query {padding-left:2.6rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c534e' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='m15 15 5 5'/%3E%3C/svg%3E");background-size:19px;background-position:.9rem center;background-repeat:no-repeat}
-#syllabus .filter-disclosure {display:inline-block;vertical-align:top;margin:0 0 .65rem .5rem;max-width:100%}
-#syllabus .filter-disclosure summary {cursor:pointer;min-height:48px;display:flex;align-items:center;gap:.35rem;padding:.5rem .85rem;border:1px solid #cbbfb0;border-radius:12px;background:#fffdf9;font-weight:700;list-style:none}
-#syllabus .filter-disclosure summary::-webkit-details-marker {display:none}
-#syllabus .filter-disclosure summary::after {content:"âŒ„";margin-left:.35rem}
-#syllabus .filter-disclosure[open] summary::after {content:"âŒƒ"}
-#syllabus .filter-disclosure summary:focus-visible {outline:3px solid #802622;outline-offset:3px}
-#syllabus .filters {padding:.7rem 0;max-width:100%}
-#syllabus #count {margin:.5rem 0}
-@media(max-width:360px){#syllabus .filter-disclosure{margin-left:.25rem}}
-
-/* Matching home actions and continuous Library masthead. */
-#home .hub .tile-dojo svg {grid-row:auto;width:27px;height:27px}
-#home .hub .tile-dojo small {grid-column:auto}
-#home .hub .tile {min-height:76px;padding:.65rem 1rem}
-body:has(#syllabus:not([hidden])) main {max-width:none;padding:0 0 3rem}
-#syllabus {max-width:none}
-#syllabus > :not(.library-hero) {margin-left:auto;margin-right:auto;width:min(100% - 2rem, 58rem)}
-#syllabus .library-hero {border-radius:0;margin:0 0 1rem;padding:1rem max(1rem,calc((100% - 58rem)/2)) 1.6rem;background:linear-gradient(to bottom,#1c1c1c 0%,#252525 85%,#393633 100%)}
-#syllabus .library-hero .back {color:#f8f5ef;margin:0 0 .45rem;min-height:38px}
-#syllabus .library-hero::after {right:max(1rem,calc((100% - 58rem)/2));width:min(36%,18rem)}
-#syllabus .core-toggle {width:auto;margin-left:max(1rem,calc((100% - 58rem)/2));margin-right:0}
-#syllabus .filter-disclosure {position:relative;display:inline-block;width:8.5rem;margin:0 0 .65rem .5rem;vertical-align:top}
-#syllabus .filter-disclosure summary {width:100%;height:48px;justify-content:space-between;white-space:nowrap}
-#syllabus .filter-disclosure .filters {position:absolute;z-index:5;left:0;top:calc(100% + .3rem);width:min(29rem,calc(100vw - 2rem));max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;padding:.6rem;background:#f4f0e8;border:1px solid #cbbfb0;border-radius:12px;box-shadow:0 8px 22px #0003}
-#syllabus .filter-disclosure .filters button {min-width:0;min-height:58px;height:100%;overflow-wrap:normal}
-#syllabus .filter-selected {display:block;font-size:.85rem;color:#5c534e;margin-top:0;margin-bottom:.35rem}
-#syllabus #count {margin-top:.25rem}
-@media(max-width:380px){#syllabus .filter-disclosure .filters{left:auto;right:0}}
-
-#home .hub .tile svg {display:block;grid-column:1;grid-row:1}
-#home .hub .tile > span:nth-child(2) {grid-column:2;grid-row:1}
-
-#syllabus #count {margin:.25rem auto}
-@media(max-width:570px){
- #syllabus {position:relative}
- #syllabus .filter-disclosure {position:static}
- #syllabus .filter-disclosure .filters {left:1rem;right:1rem;width:auto;top:auto}
-}
-
-#syllabus .search-all-categories {margin-top:.5rem;border-color:var(--red);color:var(--red);font-weight:700}
-
-/* Library polish: ridgeline, compact status and clear result links. */
-#syllabus .library-hero {padding-top:.75rem;padding-bottom:1.15rem}
-#syllabus .library-hero::after {width:min(52%,20rem);height:95%;opacity:1;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20140%22%3E%3Cpath%20fill%3D%22%239b9b98%22%20fill-opacity%3D%22.16%22%20d%3D%22M0%20125L45%2096%2070%20108%20125%2053%20149%2077%20173%2065%20194%2083%20235%2030%20276%2074%20304%2058%20360%20100V140H0Z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23d5d3ce%22%20stroke-opacity%3D%22.32%22%20stroke-width%3D%222%22%20d%3D%22M0%20125L45%2096%2070%20108%20125%2053%20149%2077%20173%2065%20194%2083%20235%2030%20276%2074%20304%2058%20360%20100%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23d5d3ce%22%20stroke-opacity%3D%22.12%22%20d%3D%22M120%2059l20%2030%2012-12m78-40%2018%2029%2010-10%22%2F%3E%3C%2Fsvg%3E") right bottom/contain no-repeat;mask-image:linear-gradient(to right,transparent,#000 35%);-webkit-mask-image:linear-gradient(to right,transparent,#000 35%)}
-#syllabus #search-form label {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-#syllabus .library-status {font-size:.88rem;font-weight:650;color:#62584f;margin:.15rem auto .25rem}
-#syllabus .filter-disclosure .filters {gap:.3rem;padding:.45rem}
-#syllabus .filter-disclosure .filters button {min-height:46px;padding:.35rem .55rem;border-radius:9px}
-#syllabus .filter-disclosure .filters button[data-category=all] {grid-column:1 / -1;min-height:44px}
-#syllabus .item {padding-right:6.2rem}
-#syllabus .item .core-pill {right:2rem}
-#syllabus .item::after {content:"â€º";position:absolute;right:.8rem;top:50%;transform:translateY(-50%);font-size:1.45rem;line-height:1;color:#766a60}
-@media(max-width:340px){#syllabus .item{padding-right:6rem}}
-
-/* Full-width Library transition and balanced category grid. */
-#syllabus .library-hero {padding-bottom:2.6rem;background:linear-gradient(to bottom,#1c1c1c 0%,#252525 69%,#5d5a56 83%,#b7b2a9 94%,#f4f0e8 100%)}
-#syllabus .library-hero::after {mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to bottom,#000 65%,transparent 100%);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 35%),linear-gradient(to bottom,#000 65%,transparent 100%);-webkit-mask-composite:source-in}
-#syllabus .filter-disclosure .filters button:last-child:nth-child(even) {grid-column:1 / -1}
-
-/* Home-only blossom accent. */
-#home .home-kicker {position:relative;display:flex;align-items:center;gap:.65rem;color:#f2a49a}
-
-#home .home-kicker::before {content:"";position:absolute;left:-16px;bottom:calc(100% + .15rem);width:160px;height:47px;background:url("media/home-blossom.png") left center/contain no-repeat;pointer-events:none}
-
-/* Dojo hub */
-body:has(#dojo:not([hidden])) main{max-width:none;padding:0 0 3rem}
-#dojo .dojo-hero{position:relative;overflow:hidden;color:#f8f5ef;padding:1rem max(1rem,calc((100vw - 930px)/2)) 3.4rem;background:linear-gradient(to bottom,#1c1c1c 0%,#252525 68%,#706c66 85%,#f4f0e8 100%)}
-#dojo .dojo-hero .back{position:relative;z-index:1;color:#f8f5ef;display:inline-block;margin:0 0 1rem}
-#dojo .dojo-eyebrow{position:relative;color:#f2a49a;font-weight:800;letter-spacing:.14em;font-size:.72rem;margin:0 0 .35rem}
-#dojo .dojo-hero h1{position:relative;margin:0;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15}
-#dojo .dojo-ornament{position:absolute;width:150px;right:max(1rem,calc((100vw - 930px)/2));top:2rem;color:#ece5db;opacity:.14;pointer-events:none}
-#dojo .dojo-menu{max-width:930px;margin:0 auto;padding:0 1rem;display:grid;gap:.6rem}
-#dojo .dojo-journey .tile{display:grid;grid-template-columns:2rem minmax(0,1fr) 1rem;align-items:center;gap:.65rem;padding:.8rem 1rem;min-height:68px;border-radius:11px;background:#fffcf6;border:1px solid #ded6ca;text-decoration:none}
-#dojo .journey-number{font-size:.8rem;color:#9f302c}
-#dojo .dojo-card-copy{min-width:0;display:flex;flex-direction:column;gap:.1rem}
-#dojo .dojo-card-copy strong{color:#242120;line-height:1.25}
-#dojo .dojo-card-copy small{color:#5c534e;line-height:1.3}
-#dojo .dojo-chevron{font-size:1.5rem;line-height:1;color:#6e625b}
-@media(min-width:700px){#dojo .dojo-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* Locally hosted Inter for the Home, Library and Dojo hub. */
-@font-face{font-family:"Goju Inter";src:url("media/InterVariable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
-body:has(#home:not([hidden])),body:has(#syllabus:not([hidden])),body:has(#dojo:not([hidden])){font-family:"Goju Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-body:has(#home:not([hidden])) :is(.brand,#home .tile strong),body:has(#syllabus:not([hidden])) :is(.brand,#syllabus h1,#syllabus button,#syllabus input),body:has(#dojo:not([hidden])) :is(.brand,#dojo h1,#dojo .tile){font-family:"Goju Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-#syllabus .library-hero h1,#dojo .dojo-hero h1{font-weight:700;letter-spacing:.005em}
-#syllabus .library-hero,#dojo .dojo-hero{background:linear-gradient(to bottom,#1c1c1c 0%,#222 57%,#383735 72%,#68655f 83%,#b4afa7 94%,#f4f0e8 100%)}
-
-#home .hero h1{font-family:"Goju Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-
-#home .hero h1{font-size:min(clamp(2rem,7vw,3.5rem),calc((100vw - 2rem)/5.5))}
-.belt-stage{border:1px solid #e5ded2;border-radius:12px;background:#fffcf6;margin:.8rem 0;overflow:hidden}.belt-stage summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:.2rem;padding:1rem;font-weight:700;position:relative;padding-right:3rem}.belt-stage summary::-webkit-details-marker{display:none}.belt-stage summary::after{content:"+";position:absolute;right:1.1rem}.belt-stage[open] summary::after{content:"âˆ’"}.belt-stage summary strong{font-size:1.02rem}.belt-stage summary span{color:#6b625b;font-weight:500}.belt-stage .stage-content{padding:.25rem 1rem 1rem}.beginner-footer{display:flex;justify-content:space-between;gap:1rem;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid #e5ded2;flex-wrap:wrap}.beginner-footer a{min-height:44px;display:inline-flex;align-items:center}.class-language{margin-top:2rem;padding-top:1rem;border-top:1px solid #e5ded2}.counting-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem 1.2rem;padding-left:1.5rem}
-/* Shared compact detail header: one full-width page gradient, no boxed banner. */
-body:has(main > section:not([hidden]) > .dojo-detail-hero){background-color:var(--paper);background-image:linear-gradient(to bottom,#1c1c1c 0,#222 78px,#383735 110px,#68655f 144px,#b4afa7 174px,#f4f0e8 206px);background-repeat:no-repeat;background-size:100% 214px}
-.dojo-detail-hero{position:relative;margin:calc(-1 * clamp(1rem,5vw,3rem)) 0 .75rem;padding:.78rem 0 1.35rem;color:#f8f5ef}
-.dojo-detail-hero .back{position:relative;color:#f8f5ef;display:inline-flex;min-height:38px;align-items:center;margin:0 0 .42rem;text-underline-offset:4px}
-.dojo-detail-eyebrow,.dojo-detail-hero>.eyebrow{position:relative;color:#f2a49a;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:800;margin:0 0 .35rem}
-.dojo-detail-hero h1{position:relative;color:#f8f5ef;font-family:Inter,system-ui,sans-serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;line-height:1.15;letter-spacing:.005em;margin:0;word-break:normal;overflow-wrap:normal}
-@media(max-width:18rem){body:has(main > section:not([hidden]) > .dojo-detail-hero){background-image:linear-gradient(to bottom,#1c1c1c 0,#222 145px,#383735 173px,#68655f 202px,#b4afa7 231px,#f4f0e8 260px);background-size:100% 268px}}
-
-/* A quiet tapered finish beneath the four-step hub. */
-#dojo .dojo-journey::after{content:"";display:block;grid-column:1/-1;justify-self:center;width:7.5rem;height:4px;margin:.45rem 0 0;background:linear-gradient(90deg,transparent 0%,rgba(165,42,39,.16) 18%,rgba(165,42,39,.32) 50%,rgba(165,42,39,.16) 82%,transparent 100%);clip-path:polygon(0 42%,35% 34%,48% 0,52% 0,65% 34%,100% 42%,100% 58%,65% 66%,52% 100%,48% 100%,35% 66%,0 58%)}
-
-/* Keep etiquette commands and the ordered count easy to scan on phones. */
-.response-cards+h2{margin-top:2rem}
-.class-language ul{padding-left:.9rem}.counting-list{grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:.4rem;padding-left:.9rem}@media(max-width:21rem){.counting-list{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:none}}
-/* Keep belt-stage summaries compact; the shared journey divider padding is for sections, not cards. */
-#belts .belt-stage{padding-top:0}
-
-.practice-quote{margin:1.5rem 0}#practice blockquote{margin:0}.practice-quote figcaption,.practice-quote .quote-aside{margin-left:1rem}.practice-quote figcaption{margin-top:.5rem;font-weight:700}.practice-quote cite{font-style:normal}.practice-quote .quote-aside{margin-top:.25rem;color:var(--sub);font-size:.92rem}
-
-#belts .belt-stage summary{flex-direction:row;align-items:center;gap:.65rem}#belts .belt-stage .stage-summary-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:.2rem}#belts .belt-stage .stage-belt-swatches{display:flex;flex:none;width:18px;flex-direction:column;align-items:stretch;justify-content:center;gap:2px}#belts .belt-stage .stage-belt-swatch{position:relative;display:block;box-sizing:border-box;width:18px;height:7px;border:1px solid #534d48;border-radius:4px;background:#fff}#belts .belt-stage .swatch-white{background:#fff;border-color:#aaa}#belts .belt-stage .swatch-yellow{background:#e7bb2f}#belts .belt-stage .swatch-orange{background:#d77a26}#belts .belt-stage .swatch-red{background:#a9322c}#belts .belt-stage .swatch-green{background:#477c49}#belts .belt-stage .swatch-blue{background:#355d9d}#belts .belt-stage .swatch-purple{background:#72528b}#belts .belt-stage .swatch-brown,#belts .belt-stage .swatch-brown-white,#belts .belt-stage .swatch-half-black{background:#795036}#belts .belt-stage .swatch-black{background:#222}#belts .belt-stage .swatch-brown-white::after,#belts .belt-stage .swatch-half-black::after{position:absolute;content:"";left:2px;right:2px;top:50%;height:2px;transform:translateY(-50%);border-radius:2px;background:#fff}#belts .belt-stage .swatch-half-black::after{background:#222}
-
-#syllabus .core-help {margin:-.45rem max(1rem,calc((100% - 58rem)/2)) .55rem;color:#6d6258;font-size:.78rem;line-height:1.4}
-#syllabus .search-suggestion {display:block;margin:.55rem 0;padding:.5rem .7rem;border:1px solid #cbbfb0;border-radius:10px;background:#fffdf9;color:var(--red);font-family:inherit;font-size:1rem;font-weight:700;line-height:1.3;text-align:left;cursor:pointer}
-#syllabus .search-suggestion:focus-visible {outline:3px solid #802622;outline-offset:2px}
-/* Techniques peer navigation and Drills & Combinations MVP */
-.technique-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;max-width:58rem;margin:0 auto .7rem;padding:.25rem;border:1px solid var(--line);border-radius:12px;background:#e9e2d8}
-.technique-tabs a{display:flex;min-width:0;min-height:44px;align-items:center;justify-content:center;padding:.42rem .48rem;border-radius:9px;text-align:center;text-decoration:none;font-size:.88rem;font-weight:700;line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
-.technique-tabs a[aria-current="page"]{background:#272524;color:#fff}
-.technique-tabs a:focus-visible{outline-color:#802622;outline-offset:2px}
-#drills{max-width:58rem;margin-inline:auto}
-#drills .drills-hero{margin-bottom:.45rem;padding-bottom:.85rem}
-
-#drills .technique-tabs{margin-bottom:.5rem}
-.drills-note{border-left:3px solid var(--red);padding:.45rem .7rem;margin:.35rem 0 .65rem;color:var(--sub);font-size:.87rem;line-height:1.4}
-.drill-stages{display:grid;gap:.48rem}
-.drill-stage{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
-.drill-stage summary{list-style:none;display:flex;align-items:center;gap:.58rem;min-height:58px;padding:.52rem .72rem;cursor:pointer}
-.drill-stage summary::-webkit-details-marker{display:none}
-.drill-stage summary:after{content:"+";flex:none;margin-left:auto;color:var(--red);font-size:1.2rem;font-weight:700;line-height:1}
-.drill-stage[open] summary:after{content:"âˆ’"}
-.drill-number{flex:none;color:var(--red);font-size:.76rem;font-weight:800;letter-spacing:.06em}
-.drill-summary-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:.08rem}
-.drill-summary-copy strong{font-family:Inter,system-ui,sans-serif;font-size:.98rem;line-height:1.2;font-weight:700;overflow-wrap:anywhere}
-.drill-summary-copy small{color:var(--sub);font-size:.82rem;line-height:1.2}
-.drill-stage-body{border-top:1px solid var(--line);padding:.65rem .82rem .75rem}
-.drill-stage-body p{margin:0;max-width:70ch}
-.drill-stage-body a{text-underline-offset:3px}
-@media(max-width:390px){.drill-stage summary{gap:.42rem;padding-inline:.58rem}.drill-summary-copy strong{font-size:.94rem}}
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×uÙ:-jZ.¶›­–)Þ³R§¶&÷‚×6—¦–æs¦&÷&FW"Ö&÷‡Ó§&ö÷G²Ò×W#¢6cfcSc²ÒÖ6&C¢6fff6cc²ÒÖ–æ³¢3#C##²Ò×7V#¢3V3S3FS²Ò×&VC¢3–c3&3²ÒÖÆ–æS¢66f3F#c²Ò×F—FÆS¤vV÷&v–ÂuF–ÖW2æWr&öÖârÇ6W&–gÖ&öG—¶Ö&v–ã£¶&6¶w&÷VæC§f"‚Ò×W"“¶6öÆ÷#§f"‚ÒÖ–æ²“¶föçC£&VÒóãR7—7FVÒ×V’Ç6ç2×6W&–gÖ¶6öÆ÷#§f"‚Ò×&VB—Ö'WGFöâÆ–çWG¶föçC¦–æ†W&—GÖ'WGFöç¶6öÆ÷#¦–æ†W&—GÖÆ'WGFöâÆ–çWG·F÷V6‚Ö7F–öã¦Öæ—VÆF–öçÓ¦fö7W2×f—6–&ÆW¶÷WFÆ–æS£7‚6öÆ–B3ƒ#c##¶÷WFÆ–æRÖöfg6WC£G‡Õ¶†–FFVå×¶F—7Æ“¦æöæR–×÷'FçGÒç6¶—·÷6—F–öã¦'6öÇWFS·F÷¢Óg&VÓ¶ÆVgC£&VÓ¶&6¶w&÷VæC§v†—FS·FF–æs¢ãW&VÓ·¢Ö–æFWƒ£'Òç6¶—¦fö7W7·F÷£&V×ÒçF÷¶&÷&FW"Ö&÷GFöÓ£‚6öÆ–Bf"‚ÒÖÆ–æR“¶&6¶w&÷VæC§f"‚ÒÖ6&B—Òæ'&æG¶F—7Æ“¦fÆWƒ¶v¢ãsW&VÓ¶Æ–vâÖ—FV×3¦6VçFW#¶6öÆ÷#§f"‚ÒÖ–æ²“¶föçC£sã3W&VÒóãRf"‚Ò×F—FÆR“·FW‡BÖFV6÷&F–öã¦æöæS¶Ö‚×v–GFƒ£“cƒ·FF–æs£&VÓ¶Ö&v–ã¦WF÷Òæ'&æB–Öw¶ö&¦V7BÖf—C¦6öçF–çÒæ'&æB6ÖÆÂÂçF–ÆR6ÖÆÇ¶F—7Æ“¦&Æö6³¶föçC£Cãƒ‡&VÒóãB7—7FVÒ×V’Ç6ç2×6W&–c¶6öÆ÷#§f"‚Ò×7V"“¶Ö&v–â×F÷¢ã#‡&V×ÖÖ–ç¶Ö‚×v–GFƒ£“cƒ¶Ö&v–ã¦WFó·FF–æs¦6Æ×ƒ&VÒÃWgrÃ7&VÒ’&VÒ7&VÓ¶Ö–âÖ†V–v‡C£sWf‡ÖÖ–ã¦fö7W7¶÷WFÆ–æS¦æöæWÖƒÆƒ'¶föçBÖfÖ–Ç“§f"‚Ò×F—FÆR“¶Æ–æRÖ†V–v‡C£ã#¶Ö&v–ã¢ã#W&VÒ&V×Öƒ¶föçB×6—¦S¦6Æ×ƒ"ã3W&VÒÃwgrÃG&VÒ—Öƒ'¶föçB×6—¦S£ãcW&V×ÒæW–V'&÷w¶6öÆ÷#§f"‚Ò×&VB“·FW‡B×G&ç6f÷&Ó§WW&66S¶ÆWGFW"×76–æs¢ã6VÓ¶föçB×6—¦S¢ã‡&VÓ¶föçB×vV–v‡C£sS¶Ö&v–ã£Òæ–çG&÷¶Ö‚×v–GFƒ£SF6ƒ¶6öÆ÷#§f"‚Ò×7V"“¶Ö&v–âÖ&÷GFöÓ£ãSW&V×Òæ‡V"Âæ6&G2ÂævÆÆW'—¶F—7Æ“¦w&–C¶w&–B×FV×ÆFRÖ6öÇVÖç3§&WVBƒ"ÆÖ–æÖ‚ƒÃg"’“¶v¢ã‡&V×ÒçF–ÆRÂæ—FV×¶&6¶w&÷VæC§f"‚ÒÖ6&B“¶&÷&FW#£‚6öÆ–Bf"‚ÒÖÆ–æR“¶&÷&FW"×&F—W3£Gƒ·FF–æs£&VÓ¶6öÆ÷#§f"‚ÒÖ–æ²“·FW‡BÖFV6÷&F–öã¦æöæS¶Ö–â×v–GFƒ£¶÷fW&fÆ÷r×w&¦ç—v†W&WÒçF–ÆR7G&öærÂæ—FVÒ7G&öæw¶föçBÖfÖ–Ç“§f"‚Ò×F—FÆR“¶föçB×6—¦S£ã7&V×ÒçF–ÆRÖÆ—fW¶&÷&FW"Ö6öÆ÷#§f"‚Ò×&VB“¶&÷&FW"ÖÆVgC£W‚6öÆ–Bf"‚Ò×&VB“¶w&–BÖ6öÇVÖã£òÓ¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶§W7F–g’Ö6öçFVçC§76RÖ&WGvVVçÒçF–ÆRÖÆ—fSç7ã¦Æ7BÖ6†–ÆG¶6öÆ÷#§f"‚Ò×&VB“¶föçB×6—¦S£ã—&V×Òæ—FVÓ¦†÷fW"ÂçF–ÆRÖÆ—fS¦†÷fW'¶&6¶w&÷VæC¢6ffcVSƒ¶&÷&FW"Ö6öÆ÷#§f"‚Ò×&VB—Òæ—FVÒ7ç¶F—7Æ“¦&Æö6³¶6öÆ÷#§f"‚Ò×7V"“¶Ö&v–â×F÷¢ã'&V×Òæ&6·¶F—7Æ“¦–æÆ–æRÖfÆWƒ¶Ö–âÖ†V–v‡C£CGƒ¶Æ–vâÖ—FV×3¦6VçFW#¶Ö&v–âÖ&÷GFöÓ¢ãW&VÓ·FW‡B×VæFW&Æ–æRÖöfg6WC£G‡Òç6V&6‚×&÷w¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶v¢ãW&VÓ¶Ö&v–ã¢ã7&VÒ&V×ÖÆ&VÇ¶föçB×vV–v‡C£sÖ–çWG·v–GFƒ£S¶Ö–â×v–GFƒ£¶&÷&FW#£‚6öÆ–B3–S“ƒS¶&6¶w&÷VæC§f"‚ÒÖ6&B“¶&÷&FW"×&F—W3¢ãSW&VÓ·FF–æs¢ãs'&VÓ¶6öÆ÷#§f"‚ÒÖ–æ²—Ö'WGFöç¶Ö–âÖ†V–v‡C£CGƒ¶7W'6÷#§ö–çFW#¶&÷&FW#£‚6öÆ–B6S“sƒƒ¶&6¶w&÷VæC§f"‚ÒÖ6&B“¶&÷&FW"×&F—W3£'&VÓ·FF–æs¢ãC'&VÒãsW&V×Òæf–ÇFW'7¶F—7Æ“¦fÆWƒ¶fÆW‚×w&§w&¶v¢ãCW&V×Òæf–ÇFW'2'WGFöå¶&–×&W76VC×G'VU×¶&6¶w&÷VæC§f"‚Ò×&VB“¶6öÆ÷#§v†—FS¶&÷&FW"Ö6öÆ÷#§f"‚Ò×&VB—Òæ×WFVG¶6öÆ÷#§f"‚Ò×7V"—Òæ6FVv÷'—¶Ö&v–â×F÷£ãcW&V×ÒævÆÆW'—¶Ö&v–ã£ã7&VÒÒævÆÆW'’–Öw·v–GFƒ£S¶†V–v‡C¦WFó¶Ö‚Ö†V–v‡C£Cƒƒ¶ö&¦V7BÖf—C¦6öçF–ã¶F—7Æ“¦&Æö6³¶&6¶w&÷VæC§v†—FS¶&÷&FW#£‚6öÆ–Bf"‚ÒÖÆ–æR“¶&÷&FW"×&F—W3£'‡ÒæÆ–æ·7¶F—7Æ“¦fÆWƒ¶v¢ãg&VÓ¶fÆW‚×w&§w&ÒæÆ–æ·2¶F—7Æ“¦–æÆ–æRÖfÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶Ö–âÖ†V–v‡C£CGƒ¶&÷&FW"×&F—W3£'&VÓ¶&÷&FW#£‚6öÆ–Bf"‚Ò×&VB“·FF–æs¢ãG&VÒã—&VÓ·FW‡B×VæFW&Æ–æRÖöfg6WC£7‡Öfö÷FW'·FF–æs£&VÓ·FW‡BÖÆ–vã¦6VçFW#¶6öÆ÷#§f"‚Ò×7V"“¶&÷&FW"×F÷£‚6öÆ–Bf"‚ÒÖÆ–æR“¶föçB×6—¦S¢ãƒW&V×ÔÖVF–†Ö‚×v–GFƒ£Ss‚—²æ‡V"Âæ6&G2ÂævÆÆW'—¶w&–B×FV×ÆFRÖ6öÇVÖç3¦Ö–æÖ‚ƒÃg"—×ÐÐ Ð¢ò¢†öÖR‡V"¢ðÐ¢çF÷¶&6¶w&÷VæC§f"‚Ò×W"“¶&÷&FW#£ÐÐ¢æ'&æB¶v¢ãSW&VÓ·FF–ær×F÷£ãW&VÓ·FF–ærÖ&÷GFöÓ¢ãW&VÓ¶föçC£sã'&VÒóã"7—7FVÒ×V’Ç6ç2×6W&–gÐÐ¢æ'&æB–Ör·v–GFƒ£3'ƒ¶†V–v‡C£3'‡ÐÐ¢6†öÖR¶Ö‚×v–GFƒ£C‡&VÓ¶Ö&v–âÖ–æÆ–æS¦WF÷ÐÐ¢6†öÖR×F—FÆR¶Ö&v–ã£ãg&VÓ¶föçB×6—¦S¦6Æ×ƒ"ãW&VÒÃggrÃ2ãg&VÒ—ÐÐ¢ç7G–ÆRÖæÖR·v†—FR×76S¦æ÷w&ÐÐ¢æ‡V"¶6öçF–æW"×G—S¦–æÆ–æR×6—¦S¶w&–B×FV×ÆFRÖ6öÇVÖç3§&WVB†WFòÖf—BÆÖ–æÖ‚†Ö–âƒRÆÖ‚ƒ’ãsW&VÒÆ6Æ2‚ƒRÒãsW&VÒ’ó"’’’Ãg"’“¶v¢ãsW&V×ÐÐ¢æ‡V"çF–ÆR¶÷fW&fÆ÷r×w&¦æ÷&ÖÇÐÐ¤ÖVF–†Ö‚×v–GFƒ£Ss‚’°Ð¢Ö–â·FF–ærÖ–æÆ–æS¦Ö–âƒ&VÒÃGgr—ÐÐ¢6VçG'’×F—FÆR¶föçB×6—¦S¦6Æ2ƒã3W&VÒ²7gr—ÐÐ¢æf–ÇFW'2'WGFöâ¶Ö‚×v–GFƒ£WÐÐ§ÐÐ¢æ‡V"çF–ÆR¶&6¶w&÷VæC¢6f&cfVc¶&÷&FW#£‚6öÆ–Bf"‚ÒÖÆ–æR“¶&÷&FW"×&F—W3£G‡ÐÐ¢æ‡V"7fr·v–GFƒ£#wƒ¶†V–v‡C£#wƒ¶F—7Æ“¦&Æö6·ÐÐ¢æ‡V"çF–ÆRÖÆ—fR¶F—7Æ“¦w&–C¶w&–B×FV×ÆFRÖ6öÇVÖç3¦WFòg"WFó¶v£&VÓ¶Æ–vâÖ—FV×3¦6VçFW#¶Ö–âÖ†V–v‡C£‡‡ÐÐ¢çF–ÆRÖÆ—fR7fr·v–GFƒ£Sgƒ¶†V–v‡C£C‡ƒ·FF–ær×&–v‡C£Gƒ¶&÷&FW"×&–v‡C£‚6öÆ–Bf"‚ÒÖÆ–æR—ÐÐ¢çF–ÆRÖÆ—fR7G&öær¶föçB×6—¦S£ãw&V×ÐÐ¢ægWGW&R¶F—7Æ“¦w&–C¶w&–B×FV×ÆFRÖ6öÇVÖç3£g"WFó¶Æ–vâÖ6öçFVçC§7F'C¶Ö–âÖ†V–v‡C£3g‡ÐÐ¢ægWGW&R7G&öærÂægWGW&R6ÖÆÂ¶w&–BÖ6öÇVÖã£òÓÐÐ¢ægWGW&R7G&öær¶Ö&v–â×F÷¢ãg&VÓ¶föçB×6—¦S£ãW&VÓ¶Æ–æRÖ†V–v‡C£ã'ÐÐ¢æÆFW"¶Æ–vâ×6VÆc¦6VçFW#¶6öÆ÷#§f"‚Ò×7V"“¶föçB×6—¦S¢ãsW&V×ÐÐ¦&öG“¦†2‚6†öÖS¦æ÷B…¶†–FFVåÒ’’æ'&æBÆ&öG“¦†2‚6†öÖS¦æ÷B…¶†–FFVåÒ’’Ö–â¶Ö‚×v–GFƒ£S&V×ÐÐ¦&öG“¦†2‚6†öÖS¦æ÷B…¶†–FFVåÒ’’fö÷FW"¶F—7Æ“¦æöæWÐÐ Ð¤6öçF–æW"†Ö‚×v–GFƒ£—&VÒ’°Ð¢æ‡V"çF–ÆRÖÆ—fR¶w&–B×FV×ÆFRÖ6öÇVÖç3£g"WFó¶v¢ãW&V×ÐÐ¢çF–ÆRÖÆ—fR7fr¶w&–BÖ6öÇVÖã£òÓÐÐ§ÐÐ Ð¢æ6ÇV'2¶Ö&v–â×F÷£"ãW&VÓ¶&÷&FW"×F÷£‚6öÆ–Bf"‚ÒÖÆ–æR“·FF–ær×F÷£ãG&V×ÐÐ¢æ6ÇV'2ƒ"¶föçB×6—¦S£ã'&VÓ¶Ö&v–âÖ&÷GFöÓ£&V×ÐÐ¢æ6ÇV"ÖÆ—7B¶F—7Æ“¦fÆWƒ¶fÆW‚×w&§w&¶v£&VÒ'&V×ÐÐ¢æ6ÇV"¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶v¢ãsW&VÓ¶fÆWƒ£W&VÓ¶Ö–â×v–GFƒ£¶föçB×vV–v‡C£cÐÐ¢æ6ÇV"–Ör·v–GFƒ£cGƒ¶†V–v‡C£cGƒ¶ö&¦V7BÖf—C¦6öçF–ã¶&÷&FW"×&F—W3£SS¶fÆWƒ¦æöæWÐÐ Ð¢æ6ÇV"ÖÆ—7B¶Ö–â×v–GFƒ£ÐÐ¢æ6ÇV"¶fÆW‚Ö&6—3¦Ö–âƒRÃW&VÒ—ÐÐ Ð¤ÖVF–†Ö‚×v–GFƒ£Ss‚’²6†öÖR×F—FÆR¶föçB×6—¦S¦6Æ×ƒã3W&VÒÃwgrÃ"ãW&VÒ—×ÐÐ Ð¢æ6ÇV'2¶Ö&v–ã£ã7&VÓ·FF–æs£¶&÷&FW#£ÐÐ¢æ6ÇV"ÖÆ—7B¶F—7Æ“¦fÆWƒ¶fÆW‚×w&§w&¶v¢ãW&VÒ&V×ÐÐ¢æ6ÇV"Ö6ö×7B¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶v¢ãG&VÓ¶Ö–â×v–GFƒ£¶föçB×6—¦S¢ã‡&VÓ¶föçB×vV–v‡C£cÐÐ¢æ6ÇV"Ö6ö×7B–Ör·v–GFƒ£3gƒ¶†V–v‡C£3gƒ¶Ö‚×v–GFƒ£3gƒ¶Ö‚Ö†V–v‡C£3gƒ¶fÆWƒ¦æöæS¶ö&¦V7BÖf—C¦6öçF–ã¶&÷&FW"×&F—W3£SWÐÐ Ð¢ò¢†öÖR†–W&&6‡’¢ðÐ¢çF÷æ'&æB·FF–ær×F÷£&VÓ·FF–ærÖ&÷GFöÓ¢ã#W&V×ÐÐ¢6†öÖRæ6ÇV'2¶Ö&v–ã£ã3W&VÓ·FF–æs¢ãcW&VÒ¶&÷&FW"Ö&÷GFöÓ£‚6öÆ–Bf"‚ÒÖÆ–æR—ÐÐ¢6†öÖRæ6ÇV"ÖÆ—7B¶F—7Æ“¦w&–C¶w&–B×FV×ÆFRÖ6öÇVÖç3§&WVB†WFòÖf—BÆÖ–æÖ‚†Ö–âƒRÃ'&VÒ’Ãg"’“¶v¢ãg&VÒ&V×ÐÐ¢6†öÖRæ6ÇV"Ö6ö×7B¶föçB×6—¦S¢ãƒsW&VÓ¶föçB×vV–v‡C£c¶Æ–æRÖ†V–v‡C£ã#WÐÐ¢æ†öÖRÖ¶–6¶W"¶Ö&v–ã£ã3W&VÓ¶6öÆ÷#§f"‚Ò×&VB“·FW‡B×G&ç6f÷&Ó§WW&66S¶föçB×6—¦S¢ãsW&VÓ¶föçB×vV–v‡C£sS¶ÆWGFW"×76–æs¢ã&V×ÐÐ¢6†öÖR×F—FÆR¶Ö&v–âÖ&÷GFöÓ£ãW&V×ÐÐ¢6†öÖRæ‡V"¶v¢ãg&V×ÐÐ¢6†öÖRçF–ÆRÖÆ—fR¶w&–B×FV×ÆFRÖ6öÇVÖç3£3g‚Ö–æÖ‚ƒÃg"’WFó¶v¢ã‡&VÓ¶Ö–âÖ†V–v‡C£ƒ‡ƒ¶&6¶w&÷VæC¢3#“#c#c¶6öÆ÷#¢6ffc¶&÷&FW#£¶&÷&FW"ÖÆVgC£W‚6öÆ–B6&SCƒCÐÐ¢6†öÖRçF–ÆRÖÆ—fS¦†÷fW"¶&6¶w&÷VæC¢33“3337ÐÐ¢6†öÖRçF–ÆRÖÆ—fR7fr·v–GFƒ£3'ƒ¶†V–v‡C£3'ƒ·FF–æs£¶&÷&FW#£ÐÐ¢6†öÖRçF–ÆRÖÆ—fR6ÖÆÂ¶6öÆ÷#¢6VVSVF7ÐÐ¢6†öÖRçF–ÆRÖÆ—fSç7ã¦Æ7BÖ6†–ÆB¶6öÆ÷#¢6ffgÐÐ¢6†öÖRægWGW&R¶Ö–âÖ†V–v‡C£'ƒ·FF–æs¢ã‡&VÓ¶&6¶w&÷VæC¢6c&V6S7ÐÐ¢6†öÖRægWGW&R7G&öær¶Ö&v–â×F÷¢ã3W&V×ÐÐ¢6†öÖRæÆFW"¶föçB×6—¦S¢ãsW&VÓ¶6öÆ÷#¢3SCƒCÐÐ¢6†öÖRçF–ÆRÖÆ—fS¦fö7W2×f—6–&ÆR¶÷WFÆ–æS£7‚6öÆ–B3–c3&3¶÷WFÆ–æRÖöfg6WC£G‡ÐÐ Ð¢6†öÖRçF–ÆRÖÆ—fR7fr¶w&–BÖ6öÇVÖã¦WF÷ÐÐ Ð¤6öçF–æW"†Ö‚×v–GFƒ£—&VÒ’²6†öÖRçF–ÆRÖÆ—fR¶w&–B×FV×ÆFRÖ6öÇVÖç3¦Ö–æÖ‚ƒÃg"’WF÷Ò6†öÖRçF–ÆRÖÆ—fR7fr¶F—7Æ“¦æöæW×ÐÐ Ð¢6†öÖRæ6ÇV"ÖÆ—7B¶F—7Æ“¦fÆWƒ¶fÆW‚×w&§w&¶v¢ãW&VÒ&V×ÐÐ Ð¢æ—FVÒ·÷6—F–öã§&VÆF—fWÐÐ Ð¢æ—FVÒæ6÷&R×–ÆÂ¶fÆöC§&–v‡C¶F—7Æ“¦–æÆ–æRÖ&Æö6³¶Ö&v–ã£ã7&VÒãg&VÓ·FF–æs¢ã'&VÒãW&VÓ¶&÷&FW#£‚6öÆ–B3–c3&3¶&÷&FW"×&F—W3£&VÓ¶6öÆ÷#¢3ƒ#c##¶föçB×6—¦S¢ãs'&VÓ¶Æ–æRÖ†V–v‡C£ãC¶föçB×vV–v‡C£sÐÐ Ð¢æ—FVÒ7G&öærÂæ—FVÒ7âÂæf–ÇFW'2'WGFöâ¶÷fW&fÆ÷r×w&¦ç—v†W&WÐÐ Ð¤ÖVF–†Ö‚×v–GFƒ£Ss‚’²77–ÆÆ'W2×F—FÆR¶föçB×6—¦S¦6Æ2ƒã3W&VÒ²7gr—×ÐÐ Ð¢6FWF–ÂæW–V'&÷r·FW‡B×G&ç6f÷&Ó¦æöæWÐÐ Ð¢æ¦÷W&æW’Öw&÷W¶Ö&v–â×F÷£'&V×ÐÐ¢æ¦÷W&æW’Öw&÷Wƒ"¶föçB×6—¦S£ãCW&V×ÐÐ¢æ¦÷W&æW’¶Æ—7B×7G–ÆS¦æöæS¶Ö&v–ã£ãw&VÓ·FF–æs£¶&÷&FW"ÖÆVgC£'‚6öÆ–Bf"‚ÒÖÆ–æR—ÐÐ¢æ¦÷W&æW’Æ’·÷6—F–öã§&VÆF—fS¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦fÆW‚×7F'C¶v£&VÓ¶Ö&v–ã£&VÓ·FF–æs£&VÓ¶&6¶w&÷VæC§f"‚ÒÖ6&B“¶&÷&FW#£‚6öÆ–Bf"‚ÒÖÆ–æR“¶&÷&FW"×&F—W3£'‡ÐÐ¢æ¦÷W&æW’ƒ2¶föçBÖfÖ–Ç“§f"‚Ò×F—FÆR“¶föçB×6—¦S£ãW&VÓ¶Ö&v–ã£ã#W&V×ÐÐ¢æ¦÷W&æW’Âç7G&—RÖæ÷FR¶Ö&v–ã£ÐÐ¢æ&VÇB¶fÆWƒ¦æöæS¶F—7Æ“¦&Æö6³·v–GFƒ£C'ƒ¶†V–v‡C£'ƒ¶Ö&v–â×F÷¢ãG&VÓ¶&÷&FW#£‚6öÆ–B3S3FCCƒ¶&÷&FW"×&F—W3£'ƒ¶&6¶w&÷VæC¢6ffgÐÐ¢æ&VÇBç–VÆÆ÷w¶&6¶w&÷VæC¢6Sv&#&gÒæ&VÇBæ÷&ævW¶&6¶w&÷VæC¢6Csv#gÒæ&VÇBç&VG¶&6¶w&÷VæC¢6“3#&7Òæ&VÇBæw&VVç¶&6¶w&÷VæC¢3Csv3C—Òæ&VÇBæ&ÇVW¶&6¶w&÷VæC¢33SVC–GÒæ&VÇBçW'ÆW¶&6¶w&÷VæC¢3s#S#†'Òæ&VÇBæ'&÷vâÂæ&VÇBæ'&÷vâ×7G&—W¶&6¶w&÷VæC¢3s“S3gÒæ&VÇBæ'&÷vâ×7G&—W¶&6¶w&÷VæC¦Æ–æV"Öw&F–VçB‡Fò&÷GFöÒÂ3s“S3b3RRÂ6ffb3RRÂ6ffbcRRÂ3s“S3bcRR—Òæ&VÇBæ†ÆbÖ&Æ6·¶&6¶w&÷VæC¦Æ–æV"Öw&F–VçB‡Fò&÷GFöÒÂ3s“S3b#‚RÂ3##"#‚RÂ3##"s"RÂ3s“S3bs"R—Òæ&VÇBæ&Æ6·¶&6¶w&÷VæC¢3##'ÐÐ¢ç7G&—RÖæ÷FR¶Ö&v–â×F÷£'&VÓ·FF–æs£ã#W&VÓ¶&÷&FW#£‚6öÆ–Bf"‚ÒÖÆ–æR“¶&÷&FW"×&F—W3£'ƒ¶&6¶w&÷VæC¢6c&V6S7ÐÐ¢ç7G&—RÖæ÷FRƒ'¶föçB×6—¦S£ã7&V×ÐÐ¤ÖVF–†Ö‚×v–GFƒ£Ss‚—²6Fö¦ò×F—FÆR¶föçB×6—¦S¦6Æ2ƒã3W&VÒ²7gr—×ÐÐ Ð¢æ¦÷W&æW’Æ“æF—b¶Ö–â×v–GFƒ£¶÷fW&fÆ÷r×w&¦ç—v†W&WÒÖVF–†Ö‚×v–GFƒ£C‚—²æ¦÷W&æW’Æ’¶v¢ãW&VÓ·FF–æs¢ãw&V××ÐÐ Ð¢æFö¦òÖÖVçR¶F—7Æ“¦w&–C¶v¢ãsW&V×ÒæFö¦òÖÖVçR¶F—7Æ“¦&Æö6·ÒæFö¦òÖÖVçR¦†÷fW"¶&÷&FW"Ö6öÆ÷#§f"‚Ò×&VB—ÐÐ¤ÖVF–†Ö‚×v–GFƒ£Ss‚—²6&VÇG2×F—FÆRÂ6WF—VWGFR×F—FÆRÂ6WV—ÖVçB×F—FÆR¶föçB×6—¦S¦6Æ2ƒã3W&VÒ²7gr—×ÐÐ Ð¢æWF—VWGFRÖÆ—7B·FF–ærÖÆVgC£ãW&V×ÒæWF—VWGFRÖÆ—7BÆ’·FF–æs¢ã7&VÒãcW&V×ÒæWF—VWGFRÖÆ—7B7G&öærÂæWF—VWGFRÖÆ—7B7â¶F—7Æ“¦&Æö6·ÐÐ Ð¢æWF—VWGFRÖÆ—7B6ÖÆÂ¶F—7Æ“¦&Æö6³¶6öÆ÷#§f"‚Ò×7V"“¶föçB×6—¦S¢ãƒsVVÓ¶÷fW&fÆ÷r×w&¦ç—v†W&WÐÐ Ð¢ç&W7öç6RÖ6&G2¶F—7Æ“¦w&–C¶v¢ã‡&V×Òç&W7öç6RÖ6&B¶&6¶w&÷VæC§f"‚ÒÖ6&B“¶&÷&FW#£‚6öÆ–Bf"‚ÒÖÆ–æR“¶&÷&FW"×&F—W3£'ƒ·FF–æs£&VÓ¶÷fW&fÆ÷r×w&¦ç—v†W&WÒç&W7öç6RÖ6&Bƒ"¶föçB×6—¦S£ãG&VÓ¶Ö&v–ã¢ã7&VÒÒç&W7öç6RÖ6&B¶Ö&v–ã¢ã3W&VÒÒç&öçVæ6–F–öâ¶6öÆ÷#§f"‚Ò×7V"—ÐÐ Ð¢æWV—ÖVçBÖ–ÆÇW7G&F–öç¶F—7Æ“¦&Æö6³·v–GFƒ£S¶Ö‚×v–GFƒ£#Cƒ¶†V–v‡C¦WFó¶Ö&v–ã£&VÓ¶&÷&FW"×&F—W3£‡‡ÐÐ Ð¢ç†6RÖfö7W7¶&6¶w&÷VæC¢6cFVFS#¶&÷&FW"ÖÆVgC£7‚6öÆ–B6C3&·FF–æs¢ãcW&VÒãƒW&VÓ¶Ö&v–ã£&V×Òç†6RÖfö7W2¶Ö&v–ã¢ã7&VÒÒç†6RÖfö7W2·¶Ö&v–â×F÷¢ãcW&V×ÐÐ Ð¢æw&F–ærÖf—FæW77¶Ö&v–ã£'&VÒÒæw&F–ærÖf—FæW72F&ÆW¶&÷&FW"Ö6öÆÆ6S¦6öÆÆ6S·v–GFƒ£S·F&ÆRÖÆ–÷WC¦f—†VGÒæw&F–ærÖf—FæW72F‚Âæw&F–ærÖf—FæW72FG·FW‡BÖÆ–vã¦ÆVgC·fW'F–6ÂÖÆ–vã§F÷·FF–æs¢ãSW&VÒãG&VÓ¶&÷&FW"Ö&÷GFöÓ£‚6öÆ–B6Cf3†#ƒ¶÷fW&fÆ÷r×w&¦æ÷&ÖÇÒæw&F–ærÖf—FæW72Fƒ¦f—'7BÖ6†–ÆG·v–GFƒ£S‚WÐÐ Ð¢æFö¦òÖ¦÷W&æW’çF–ÆW¶F—7Æ“¦fÆWƒ¶fÆW‚ÖF—&V7F–öã¦6öÇVÖã¶Æ–vâÖ—FV×3¦fÆW‚×7F'C¶v¢ã'&V×ÒæFö¦òÖ¦÷W&æW’æ¦÷W&æW’ÖçVÖ&W"Âç7FvRÖÆ&VÇ¶6öÆ÷#¢6S&#c¶föçB×vV–v‡C£s¶ÆWGFW"×76–æs¢ãVV×ÒæFö¦òÖ¦÷W&æW’6ÖÆÇ¶6öÆ÷#¢3SSWÒç7FvRÖÆ&VÇ¶föçB×6—¦S¢ã—&VÓ¶Ö&v–ã£ã#W&V×Òç7FvR×FvÆ–æW¶Ö&v–ã£ãW&V×Òæ¦÷W&æW’Öw&÷W¶&÷&FW"ÖÆVgC£'‚6öÆ–B66F&Fc·FF–ærÖÆVgC£&V×ÐÐ Ð¢6WF—VWGFRç&öçVæ6–F–öâ7ç¶F—7Æ“¦–æÆ–æRÖ&Æö6³¶Ö‚×v–GFƒ£S·v†—FR×76S¦æ÷&ÖÂ–×÷'FçC¶÷fW&fÆ÷r×w&¦ç—v†W&S·fW'F–6ÂÖÆ–vã§F÷ÐÐ Ð¢6&VÇG2æ¦÷W&æW’Öw&÷W¶&÷&FW"ÖÆVgC£¶&÷&FW"×F÷£'‚6öÆ–B6&&““S·FF–æs£ãW&VÒ¶Ö&v–â×F÷£"ã#W&V×Ò6&VÇG2ç7FvRÖÆ&VÇ¶6öÆ÷#¢3#C#c¶föçBÖfÖ–Ç“¤vV÷&v–Ç6W&–c¶föçB×6—¦S£ãW&VÓ¶Æ–æRÖ†V–v‡C£ã#¶ÆWGFW"×76–æs£¶Ö&v–ã£ãCW&V×Ò6&VÇG2ç7FvR×FvÆ–æW¶6öÆ÷#¢3F3C3—Ò6&VÇG2ç†6RÖfö7W27G&öæw¶6öÆ÷#¢3sc#GÒ6&VÇG2ç†6RÖfö7W2·¶&÷&FW"×F÷£‚6öÆ–B6C†6#“·FF–ær×F÷¢ãcW&V×ÐÐ Ð¢æ&VÇB×6†÷'F7WG7¶F—7Æ“¦w&–C¶v¢ãg&VÓ¶&6¶w&÷VæC§f"‚ÒÖ6&B“¶&÷&FW#£‚6öÆ–Bf"‚ÒÖÆ–æR“¶&÷&FW"×&F—W3£'ƒ·FF–æs£&VÓ¶Ö&v–ã£ã#W&VÒÒæ&VÇB×6†÷'F7WG2F—g¶F—7Æ“¦w&–C¶v¢ãCW&V×Òæ&VÇB×6†÷'F7WG2·v–GFƒ¦f—BÖ6öçFVçGÒæ&VÇB×6†÷'F7WG2æf—FæW72Ö§V×¶föçB×vV–v‡C£s¶6öÆ÷#§f"‚Ò×&VB“¶Ö&v–â×F÷¢ã7&V×Ò7&7F–6R&Æö6·V÷FW¶&÷&FW"ÖÆVgC£7‚6öÆ–Bf"‚Ò×&VB“¶Ö&v–ã£ãW&VÒ·FF–æs¢ãW&VÒ&VÓ¶föçBÖfÖ–Ç“§f"‚Ò×F—FÆR“¶föçB×vV–v‡C£sÐÐ Ð¢7&7F–6W¶÷fW&fÆ÷r×w&¦ç—v†W&WÐÐ Ð¢ç&7F–6RÖ'G¶Ö&v–ã£&VÒãW&VÓ¶Ö‚×v–GFƒ£Cƒ‡Òç&7F–6RÖ'B7fw¶F—7Æ“¦&Æö6³·v–GFƒ£S¶†V–v‡C¦WF÷Òç&7F–6RÖ'Bf–v6F–öç¶föçB×vV–v‡C£s¶6öÆ÷#¢3ƒ##Cc¶Ö&v–â×F÷¢ãW&V×Òç7Fæ6RÖ'G¶Ö&v–ã£&VÒ¶Ö‚×v–GFƒ£“‡Òç7Fæ6RÖ'B–Öw¶F—7Æ“¦&Æö6³¶Ö‚×v–GFƒ£S¶Ö‚Ö†V–v‡C£ƒƒ·v–GFƒ¦WFó¶†V–v‡C¦WFó¶ö&¦V7BÖf—C¦6öçF–çÒç7Fæ6RÖ'Bf–v6F–öç¶föçB×6—¦S¢ã—&VÓ¶6öÆ÷#§f"‚Ò×7V"—Òç&W7öç6RÖÖVæ–æw¶6öÆ÷#¢3ƒC#3c¶föçB×6—¦S£ã†V×Òæ¦÷W&æW—¶&÷&FW"ÖÆVgC£G‚6öÆ–B6#c†csƒ¶Ö&v–âÖÆVgC£&V×Òæ¦÷W&æW’Æ“¦&Vf÷&W¶6öçFVçC¢"#·÷6—F–öã¦'6öÇWFS¶ÆVgC¢ÓãW&VÓ·F÷£ãW&VÓ·v–GFƒ¢ãcW&VÓ¶†V–v‡C¢ãcW&VÓ¶&÷&FW"×&F—W3£SS¶&6¶w&÷VæC¢6S&C#s¶&÷&FW#£'‚6öÆ–Bf"‚ÒÖ7&VÒÂ6cfcSr—Òæ&VÇG¶†V–v‡C£Gƒ·v–GFƒ£C‡‡Òæf—FæW72Ö–6öç7¶F—7Æ“¦fÆWƒ¶v¢ãW&VÓ¶Ö&v–ã£&VÒ¶fÆW‚×w&§w&Òæf—FæW72Ö–6öç2F—g¶fÆWƒ£“ƒ·FW‡BÖÆ–vã¦6VçFW#¶&6¶w&÷VæC§f"‚ÒÖ6&B“¶&÷&FW#£‚6öÆ–Bf"‚ÒÖÆ–æR“¶&÷&FW"×&F—W3£—ƒ·FF–æs¢ãW&VÒã#W&VÓ¶föçB×6—¦S¢ãƒW&VÓ¶föçB×vV–v‡C£sÒæf—FæW72Ö–6öç27fw¶F—7Æ“¦&Æö6³·v–GFƒ£Sgƒ¶†V–v‡C£C'ƒ¶Ö&v–ã¦WFó¶f–ÆÃ¦æöæS·7G&ö¶S¢3ƒs&3#s·7G&ö¶R×v–GFƒ£3·7G&ö¶RÖÆ–æV6§&÷VæC·7G&ö¶RÖÆ–æV¦ö–ã§&÷VæGÐÐ Ð¢ç&7F–6RÖ'B–Öw¶F—7Æ“¦&Æö6³·v–GFƒ£S¶†V–v‡C¦WFó¶&÷&FW"×&F—W3£g‡ÐÐ Ð¢ò¢Gvò&–Ö'’†öÖRFW7F–æF–öç2¢ðÐ¢6†öÖRæ‡V"¶w&–B×FV×ÆFRÖ6öÇVÖç3¦Ö–æÖ‚ƒÃg"—ÐÐ¢6†öÖRçF–ÆRÖFö¦ò¶F—7Æ“¦w&–C¶w&–B×FV×ÆFRÖ6öÇVÖç3£3g‚Ö–æÖ‚ƒÃg"“¶6öÇVÖâÖv¢ã‡&VÓ¶Æ–vâÖ—FV×3¦6VçFW#¶Ö–âÖ†V–v‡C£ƒ‡‡ÐÐ¢6†öÖRçF–ÆRÖFö¦ò7fr¶w&–B×&÷s£ò7â#·v–GFƒ£3'ƒ¶†V–v‡C£3'ƒ¶6öÆ÷#§f"‚Ò×&VB—ÐÐ¢6†öÖRçF–ÆRÖFö¦ò6ÖÆÂ¶w&–BÖ6öÇVÖã£'ÐÐ¢6†öÖRçF–ÆRÖFö¦ó¦†÷fW"¶&6¶w&÷VæC¢6ffcVSƒ¶&÷&FW"Ö6öÆ÷#§f"‚Ò×&VB—ÐÐ Ð¢æ6÷&R×FövvÆR¶F—7Æ“¦–æÆ–æRÖfÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶v¢ãW&VÓ¶Ö–âÖ†V–v‡C£CGƒ¶Ö&v–ã£ãcW&VÓ¶7W'6÷#§ö–çFW#¶föçB×vV–v‡C£sÐÐ¢æ6÷&R×FövvÆR–çWB·v–GFƒ£ã#W&VÓ¶†V–v‡C£ã#W&VÓ¶Ö&v–ã£¶66VçBÖ6öÆ÷#¢3–c3&3¶fÆWƒ¦æöæWÐÐ¢æ6÷&R×FövvÆR–çWC¦fö7W2×f—6–&ÆR¶÷WFÆ–æS£7‚6öÆ–B3ƒ#c##¶÷WFÆ–æRÖöfg6WC£7‡ÐÐ Ð£§&ö÷G²Ò×W#¢6cFcSƒ²ÒÖ–æ³¢3###²Ò×&VC¢6S&#s²ÒÖÆ–æS¢6SVFVC#²Ò×F—FÆS§7—7FVÒ×V’Ç6ç2×6W&–gÖ&öG—¶&6¶w&÷VæC§f"‚Ò×W"—ÒçF÷¶&6¶w&÷VæC¢3333¶&÷&FW#£Òæ'&æG¶6öÆ÷#¢6c†cVVc·FF–æs¢ãsW&VÒ&V×Òæ'&æB–Öw·v–GFƒ£C'ƒ¶†V–v‡C£C'‡Òæ'&æB6ÖÆÇ¶6öÆ÷#¢6VVWÖÖ–ç·FF–ær×F÷£&V×Ö&öG“¦†2‚6†öÖS¦æ÷B…¶†–FFVåÒ’’Ö–ç¶Ö‚×v–GFƒ¦æöæS·FF–æs£7&V×Ò6†öÖRæ6ÇV'7¶&6¶w&÷VæC¢3333¶6öÆ÷#¢6c†cVVc¶Ö&v–ã£·FF–æs¢ãcW&VÒÖ‚ƒ&VÒÆ6Æ2‚ƒgrÒ“3‚’ó"’“¶&÷&FW#£Ò6†öÖRæ6ÇV"ÖÆ—7G¶F—7Æ“¦w&–C¶w&–B×FV×ÆFRÖ6öÇVÖç3£g"g#¶v¢ãW&V×Ò6†öÖRæ6ÇV"Ö6ö×7G¶föçB×6—¦S¢ãsg&VÓ¶Æ–æRÖ†V–v‡C£ã#¶÷fW&fÆ÷r×w&¦æ÷&ÖÇÒ6†öÖRæ†W&÷·÷6—F–öã§&VÆF—fS¶Ö–âÖ†V–v‡C£33ƒ·FF–æs£7&VÒÖ‚ƒ&VÒÆ6Æ2‚ƒgrÒ“3‚’ó"’’2ãW&VÓ¶&6¶w&÷VæC¦Æ–æV"Öw&F–VçBƒ“FVrÇ&v&ƒ#‚Ã#‚Ã#‚Âãƒ‚’Ç&v&ƒ#‚Ã#‚Ã#‚Âã2’’ÆÆ–æV"Öw&F–VçBƒFVrÂ6cFcS‚ÇG&ç7&VçBR’ÇW&Â†ÖVF–övö§RÖ†W&òÖ÷&–v–æÂæ§r’6VçFW"6VçFW"ö6÷fW"æò×&WVC¶6öÆ÷#§v†—FWÒ6†öÖRæ†W&òƒ¶föçB×6—¦S¦6Æ×ƒ'&VÒÃwgrÃ2ãW&VÒ“¶Ö‚×v–GFƒ£–VÓ·÷6—F–öã§&VÆF—fWÒ6†öÖRæ†W&òæ–çG&÷¶6öÆ÷#§v†—FS¶Ö‚×v–GFƒ£#F6ƒ¶föçB×6—¦S¢ã“W&VÓ·FW‡B×6†F÷s£‚W‚&Æ6·Òæ†öÖRÖ¶–6¶W'¶6öÆ÷#¢6cf3&#ƒ¶föçB×vV–v‡C£ƒ¶ÆWGFW"×76–æs¢ãVVÓ·FW‡B×G&ç6f÷&Ó§WW&66S¶föçB×6—¦S¢ãs'&V×Ò6†öÖRæ‡V'¶Ö‚×v–GFƒ£“3ƒ¶Ö&v–ã¢Ó&VÒWFò·FF–æs£&VÓ¶F—7Æ“¦w&–C¶v¢ãcW&VÓ·÷6—F–öã§&VÆF—fS¶w&–B×FV×ÆFRÖ6öÇVÖç3£g'Òæ‡V"çF–ÆW¶F—7Æ“¦fÆWƒ¶Æ–vâÖ—FV×3¦6VçFW#¶v¢ã‡&VÓ·FF–æs¢ã—&VÒ&VÓ¶&÷&FW"×&F—W3£'ƒ¶&÷&FW#£‚6öÆ–B6FVCf6¶Ö–âÖ†V–v‡C£sg‡Òæ‡V"çF–ÆR7fw·v–GFƒ£#wƒ¶†V–v‡C£#wƒ¶fÆWƒ¦æöæWÒæ‡V"çF–ÆSç7ã¦çF‚Ö6†–ÆBƒ"—¶fÆWƒ£¶Ö–â×v–GFƒ£Òæ‡V"çF–ÆR7G&öæw¶föçC£sãW&VÒóã#R7—7FVÒ×V—Òæ‡V"çF–ÆR6ÖÆÇ¶föçB×6—¦S¢ãƒ'&VÓ¶Ö&v–â×F÷¢ãW&V×Òæ‡V"çF–ÆRÖÆ—fW¶6öÆ÷#§v†—FS¶&6¶w&÷VæC¢3#C#C#C¶&÷&FW"Ö6öÆ÷#¢3#C#C#GÒæ‡V"çF–ÆRÖÆ—fR6ÖÆÇ¶6öÆ÷#¢6FFGÒæ‡V"çF–ÆRÖÆ—fSç7ã¦Æ7BÖ6†–ÆG¶6öÆ÷#§v†—FWÒæ‡V"çF–ÆRÖFö¦÷¶&6¶w&÷VæC¢6fff6cgÒæ‡V"çF–ÆRÖFö¦óç7ã¦Æ7BÖ6†–ÆG¶föçB×6—¦S£ãw&V×Òæf–ÇFW'2'WGFöâ7âÂæf–ÇFW'2'WGFöâ6ÖÆÇ¶F—7Æ“¦&Æö6³¶Æ–æRÖ†V–v‡C£ã'Òæf–ÇFW'2'WGFöâ6ÖÆÇ¶föçB×6—¦S¢ãsVV×Òæf–ÇFW'2'WGFöç·v†—FR×76S¦æ÷&ÖÇÒç&Wf–WrÖ&ææW'¶&6¶w&÷VæC¢6cC–#s¶6öÆ÷#¢333#“c·FW‡BÖÆ–vã¦6VçFW#¶föçB×6—¦S¢ãsW&VÓ·FF–æs¢ã#W&V×ÒÖVF–†Ö‚×v–GFƒ£3s‚—²6†öÖRæ†W&÷¶&6¶w&÷VæB×÷6—F–öã£SbR6VçFW#¶Ö–âÖ†V–v‡C£3‡Òæ6ÇV"Ö6ö×7B–Öw·v–GFƒ£3‚–×÷'FçC¶†V–v‡C£3‚–×÷'FçG×ÐÐ Ð¢ò¢&—fFR&Wf–Wr&Vf–æVÖVçC¢förÂæ÷&ÖÂÖfÆ÷r6&G2æB†VFW"ÆövòÖ6²â¢ðÐ¢æ'&æB–Ör²&÷&FW"×&F—W3£SS²ÐÐ¢6†öÖRæ†W&ó£¦gFW"²6öçFVçC¢"#²F—7Æ“¦&Æö6³²÷6—F–öã¦'6öÇWFS²¢Ö–æFWƒ£²ö–çFW"ÖWfVçG3¦æöæS²ÆVgC£²&–v‡C£²&÷GFöÓ£²†V–v‡C£CWƒ²&6¶w&÷VæC¢&F–ÂÖw&F–VçB†VÆÆ—6RCbRcRRBBRRÂ&v&ƒ#CBÃ#CÃ#3"Âã“R’RÂ&v&ƒ#CBÃ#CÃ#3"ÂãSR’C‚RÂG&ç7&VçBR’Â&F–ÂÖw&F–VçB†VÆÆ—6RSRƒRBcR"RÂ&v&ƒ#CBÃ#CÃ#3"Âã“‚’RÂ&v&ƒ#CBÃ#CÃ#3"ÂãC‚’SRÂG&ç7&VçBR’Â&F–ÂÖw&F–VçB†VÆÆ—6RCRcRB“BRRÂ&v&ƒ#CBÃ#CÃ#3"Âã“R’RÂ&v&ƒ#CBÃ#CÃ#3"ÂãR’C‚RÂG&ç7&VçBR’ÂÆ–æV"Öw&F–VçB‡Fò&÷GFöÒÂG&ç7&VçBRÂ&v&ƒ#CBÃ#CÃ#3"ÂãB’#RRÂ&v&ƒ#CBÃ#CÃ#3"ÂãcB’c‚RÂ6cFcS‚R“²ÐÐ¢6†öÖRæ†W&òâ¢²÷6—F–öã§&VÆF—fS²¢Ö–æFWƒ£²ÐÐ¢6†öÖRæ‡V"²Ö&v–ã£WFó²FF–ær×F÷£&VÓ²ÐÐ¢6†öÖRæ‡V"çF–ÆR²F—7Æ“¦w&–C²w&–B×FV×ÆFRÖ6öÇVÖç3£#w‚Ö–æÖ‚ƒÃg"’WFó²Æ–vâÖ—FV×3¦6VçFW#²6öÇVÖâÖv¢ã‡&VÓ²ÐÐ¢6†öÖRæ‡V"çF–ÆRâ7ã¦çF‚Ö6†–ÆBƒ"’²Ö–â×v–GFƒ£²ÐÐ¢6†öÖRæ‡V"çF–ÆRâ7ã¦Æ7BÖ6†–ÆB²w&–BÖ6öÇVÖã£3²w&–B×&÷s£²ÐÐ Ð¢ò¢Æ–vâF†R&–v‡BVFvRöbF†R'Gv÷&²v—F†–âF†RÖö&–ÆR7&÷â¢ðÐ¢6†öÖRæ†W&ò²&6¶w&÷VæB×÷6—F–öã¢6VçFW"Â6VçFW"Â&–v‡B6VçFW#²ÐÐ Ð¢6†öÖRæ6ÇV"ÖæÖW2²F—7Æ“¦fÆWƒ²fÆW‚×w&§w&²§W7F–g’Ö6öçFVçC¦6VçFW#²Æ–vâÖ—FV×3¦6VçFW#²6öÇVÖâÖv¢ãCW&VÓ²&÷rÖv¢ã'&VÓ²6öÆ÷#¢6c†cVVc²föçB×6—¦S¢ãƒsW&VÓ²föçB×vV–v‡C£c²Æ–æRÖ†V–v‡C£ã3S²ÐÐ¢6†öÖRæ6ÇV"ÖæÖW27â²v†—FR×76S¦æ÷&ÖÃ²Ö–â×v–GFƒ£²ÐÐ¢6†öÖRæ6ÇV"ÖæÖW27â²7ã£¦&Vf÷&R²6öçFVçC¢,+r#²F—7Æ“¦–æÆ–æRÖ&Æö6³²Ö&v–â×&–v‡C¢ãCW&VÓ²6öÆ÷#¢63#†#²ÐÐ¤ÖVF–†Ö‚×v–GFƒ£Ss‚—²6†öÖRæ‡V"²FF–ær×F÷£²ÒÐÐ Ð¢6†öÖRæ‡V"çF–ÆR²6öÇVÖâÖv£ã&VÓ²ÐÐ Ð¢6†öÖRæ†W&ó£¦gFW'¶†V–v‡C£sWƒ¶&6¶w&÷VæC§&F–ÂÖw&F–VçB†VÆÆ—6RCbRSRRBBR"RÇ&v&ƒ#CBÃ#CÃ#3"Âã’’RÇ&v&ƒ#CBÃ#CÃ#3"Âã2’SRRÇG&ç7&VçBR’Ç&F–ÂÖw&F–VçB†VÆÆ—6RC‚RcRRBc2RbRÇ&v&ƒ#CBÃ#CÃ#3"Âã’’RÇ&v&ƒ#CBÃ#CÃ#3"Âã#R’SRRÇG&ç7&VçBR’Ç&F–ÂÖw&F–VçB†VÆÆ—6R3‚RcRB“bRRÇ&v&ƒ#CBÃ#CÃ#3"ÂãƒR’RÇ&v&ƒ#CBÃ#CÃ#3"Âã#R’SRRÇG&ç7&VçBR’ÆÆ–æV"Öw&F–VçB‡Fò&÷GFöÒÇG&ç7&VçBRÇ&v&ƒ#CBÃ#CÃ#3"ÂãR’C‚RÂ6cFcS‚R—ÐÐ¢6†öÖRæ‡V"çF–ÆW·÷6—F–öã§&VÆF—fS¶—6öÆF–öã¦—6öÆFS¶÷fW&fÆ÷s¦†–FFVçÐÐ¢6†öÖRæ‡V"çF–ÆS£¦gFW'¶6öçFVçC¢"#·÷6—F–öã¦'6öÇWFS·¢Ö–æFWƒ¢Ó¶&÷GFöÓ£·&–v‡C£·v–GMµ×kh‘éì¶»§q«^uHŠNØ˜XÚÙÜ›Ý[™\Ú^™NŒN\Ø˜XÚÙÜ›Ý[™\ÜÚ][ÛŽ‹Ž\™[HÙ[\ŽØ˜XÚÙÜ›Ý[™\™\X]››Ë\™\X]CBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™HÙ\Ü^Nš[›[™KX›ØÚÎÝ™\XØ[X[YÛŽÜÛX\™Ú[ŽŒ\™[H\™[NÛX^]ÚYŒL	_CBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™HÝ[[X\žHØÝ\œÛÜŽœÚ[\ŽÛZ[‹ZZYÚÙ\Ü^N™›^Ø[YÛ‹Z][\Î˜Ù[\ŽÙØ\‹ŒÍ\™[NÜY[™Î‹\™[HŽ\™[NØ›Ü™\ŽŒ\ÛÛYØØ˜™˜ŒØ›Ü™\‹\˜Y]\ÎŒLœØ˜XÚÙÜ›Ý[™ˆÙ™™™ŽNÙ›Û]ÙZYÚÌÛ\Ý\Ý[N››Û™_CBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™HÝ[[X\žNŽ‹]ÙXšÚ]Y]Z[Ë[X\šÙ\ˆÙ\Ü^N››Û™_CBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™HÝ[[X\žNŽ˜Y\ˆØÛÛ[ˆ¸£!ŽÛX\™Ú[‹[Y‹ŒÍ\™[_CBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™VÛÜ[—HÝ[[X\žNŽ˜Y\ˆØÛÛ[ˆ¸£ ÈŸCBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™HÝ[[X\žN™›ØÝ\Ë]š\ÚX›HÛÝ][™NŒÜÛÛYÎŒŒŽÛÝ][™K[Ù™œÙ]ŒÜCBˆÜÞ[X\È™š[\œÈÜY[™Î‹Ü™[HÛX^]ÚYŒL	_CBˆÜÞ[X\ÈØÛÝ[ÛX\™Ú[Ž‹\™[HCBYYXJX^]ÚYŒÍŒ
+^ÈÜÞ[X\È™š[\‹Y\ØÛÜÝ\™^ÛX\™Ú[‹[Y‹Œ\™[__CBƒB‹ÊˆX]Ú[™ÈÛYHXÝ[ÛœÈ[™ÛÛ[[Ý\ÈXœ˜\žHX\ÝXYˆ
+‹ÃBˆÚÛYHšXˆ[KYÚ›ÈÝ™ÈÙÜšY\›ÝÎ˜]]ÎÝÚYŒÜÚZYÚŒÜCBˆÚÛYHšXˆ[KYÚ›ÈÛX[ÙÜšYXÛÛ[[Ž˜]]ßCBˆÚÛYHšXˆ[HÛZ[‹ZZYÚÍœÜY[™Î‹\™[H\™[_CB˜›ÙNš\ÊÜÞ[X\Î››Ý
+ÚY[—JJHXZ[ˆÛX^]ÚY››Û™NÜY[™ÎŒÜ™[_CBˆÜÞ[X\ÈÛX^]ÚY››Û™_CBˆÜÞ[X\Èˆ››Ý
+›Xœ˜\žKZ\›ÊHÛX\™Ú[‹[Y˜]]ÎÛX\™Ú[‹\šYÚ˜]]ÎÝÚY›Z[ŠL	HHœ™[KN™[J_CBˆÜÞ[X\È›Xœ˜\žKZ\›ÈØ›Ü™\‹\˜Y]\ÎŒÛX\™Ú[ŽŒ\™[NÜY[™ÎŒ\™[HX^
+\™[KØ[Ê
+L	HHN™[JKÌŠJHKœ™[NØ˜XÚÙÜ›Ý[™›[™X\‹YÜ˜YY[
+È›ÝÛKÌXÌXÌXÈ	KÌLLHIKÌÎLÍŒÌÈL	J_CBˆÜÞ[X\È›Xœ˜\žKZ\›È˜˜XÚÈØÛÛÜŽˆÙŽYYŽÛX\™Ú[ŽŒ\™[NÛZ[‹ZZYÚŒÎCBˆÜÞ[X\È›Xœ˜\žKZ\›ÎŽ˜Y\ˆÜšYÚ›X^
+\™[KØ[Ê
+L	HHN™[JKÌŠJNÝÚY›Z[ŠÍ‰KN™[J_CBˆÜÞ[X\È˜ÛÜ™K]ÙÙÛHÝÚY˜]]ÎÛX\™Ú[‹[Y›X^
+\™[KØ[Ê
+L	HHN™[JKÌŠJNÛX\™Ú[‹\šYÚŒCBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™HÜÜÚ][ÛŽœ™[]]™NÙ\Ü^Nš[›[™KX›ØÚÎÝÚYŽ\™[NÛX\™Ú[ŽŒ\™[H\™[NÝ™\XØ[X[YÛŽÜCBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™HÝ[[X\žHÝÚYŒL	NÚZYÚÚ\ÝYžKXÛÛ[œÜXÙKX™]ÙY[ŽÝÚ]K\ÜXÙN››ÝÜ˜\CBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™H™š[\œÈÜÜÚ][ÛŽ˜XœÛÛ]NÞ‹Z[™^NÛYŒÝÜ˜Ø[ÊL	H
+ÈŒÜ™[JNÝÚY›Z[ŠŽ\™[KØ[ÊLÈHœ™[JJNÛX^]ÚY››Û™NÙ\Ü^N™ÜšYÙÜšY][\]KXÛÛ[[œÎœ™\X]
+‹Z[›X^
+YœŠJNÙØ\‹™[NÜY[™Î‹œ™[NØ˜XÚÙÜ›Ý[™ˆÙŒNØ›Ü™\ŽŒ\ÛÛYØØ˜™˜ŒØ›Ü™\‹\˜Y]\ÎŒLœØ›Þ\ÚYÝÎŒŒœÌßCBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™H™š[\œÈ]ÛˆÛZ[‹]ÚYŒÛZ[‹ZZYÚNÚZYÚŒL	NÛÝ™\™›ÝË]Ü˜\››Ü›X[CBˆÜÞ[X\È™š[\‹\Ù[XÝYÙ\Ü^N˜›ØÚÎÙ›Û\Ú^™N‹Ž\™[NØÛÛÜŽˆÍXÍLÍNÛX\™Ú[‹]ÜŒÛX\™Ú[‹X›ÝÛN‹ŒÍ\™[_CBˆÜÞ[X\ÈØÛÝ[ÛX\™Ú[‹]Ü‹Œ\™[_CBYYXJX^]ÚYŒÎ
+^ÈÜÞ[X\È™š[\‹Y\ØÛÜÝ\™H™š[\œÞÛY˜]]ÎÜšYÚŒ_CBƒBˆÚÛYHšXˆ[HÝ™ÈÙ\Ü^N˜›ØÚÎÙÜšYXÛÛ[[ŽŒNÙÜšY\›ÝÎŒ_CBˆÚÛYHšXˆ[HˆÜ[Ž›XÚ[
+ŠHÙÜšYXÛÛ[[ŽŒŽÙÜšY\›ÝÎŒ_CBƒBˆÜÞ[X\ÈØÛÝ[ÛX\™Ú[Ž‹Œ\™[H]]ßCBYYXJX^]ÚYMÌ
+^ÃBˆÜÞ[X\ÈÜÜÚ][ÛŽœ™[]]™_CBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™HÜÜÚ][ÛŽœÝ]XßCBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™H™š[\œÈÛYŒ\™[NÜšYÚŒ\™[NÝÚY˜]]ÎÝÜ˜]]ßCBŸCBƒBˆÜÞ[X\ÈœÙX\˜ÚX[XØ]YÛÜšY\ÈÛX\™Ú[‹]Ü‹\™[NØ›Ü™\‹XÛÛÜŽ˜\ŠK\™Y
+NØÛÛÜŽ˜\ŠK\™Y
+NÙ›Û]ÙZYÚÌCBƒB‹ÊˆXœ˜\žHÛ\ÚˆšYÙ[[™KÛÛ\XÝÝ]\È[™ÛX\ˆ™\Ý[[šÜËˆ
+‹ÃBˆÜÞ[X\È›Xœ˜\žKZ\›ÈÜY[™Ë]Ü‹Í\™[NÜY[™ËX›ÝÛNŒKŒM\™[_CBˆÜÞ[X\È›Xœ˜\žKZ\›ÎŽ˜Y\ˆÝÚY›Z[ŠL‰KŒ™[JNÚZYÚŽMINÛÜXÚ]NŒNØ˜XÚÙÜ›Ý[™\›
+™]Nš[XYÙKÜÝ™ÊÞ[	LÐÜÝ™ÉLŒ[œÉLÑ	LŒš	LÐIL‘‰L‘ÝÝËÌË›Ü™ÉL‘ŒŒ	L‘œÝ™ÉLŒ‰LŒšY]Ð›Þ	LÑ	LŒŒ	LŒ	LŒÍŒ	LŒM	LŒ‰LÑILÐÜ]	LŒš[	LÑ	LŒ‰LŒÎXŽXŽN	LŒ‰LŒš[[ÜXÚ]ILÑ	LŒ‹ŒM‰LŒ‰LŒ	LÑ	LŒ“L	LŒLSILŒM‰LŒÌ	LŒL	LŒLILŒLÉLŒMILŒÍÉLŒMÌÉLŒILŒNM	LŒÉLŒŒÍILŒÌ	LŒÍ‰LŒÍ	LŒÌ	LŒN	LŒÍŒ	LŒLŒM‰LŒ‰L‘‰LÑILÐÜ]	LŒš[	LÑ	LŒ››Û™ILŒ‰LŒÝ›ÚÙILÑ	LŒ‰LŒÙYØÙILŒ‰LŒÝ›ÚÙK[ÜXÚ]ILÑ	LŒ‹ŒÌ‰LŒ‰LŒÝ›ÚÙK]ÚY	LÑ	LŒŒ‰LŒ‰LŒ	LÑ	LŒ“L	LŒLSILŒM‰LŒÌ	LŒL	LŒLILŒLÉLŒMILŒÍÉLŒMÌÉLŒILŒNM	LŒÉLŒŒÍILŒÌ	LŒÍ‰LŒÍ	LŒÌ	LŒN	LŒÍŒ	LŒL	LŒ‰L‘‰LÑILÐÜ]	LŒš[	LÑ	LŒ››Û™ILŒ‰LŒÝ›ÚÙILÑ	LŒ‰LŒÙYØÙILŒ‰LŒÝ›ÚÙK[ÜXÚ]ILÑ	LŒ‹ŒL‰LŒ‰LŒ	LÑ	LŒ“LLŒ	LŒN[Œ	LŒÌ	LŒL‹LL›MÎM	LŒN	LŒŽILŒLLL	LŒ‰L‘‰LÑILÐÉL‘œÝ™ÉLÑHŠHšYÚ›ÝÛKØÛÛZ[ˆ›Ë\™\X]ÛX\ÚËZ[XYÙN›[™X\‹YÜ˜YY[
+ÈšYÚ˜[œÜ\™[ÌÍIJNË]ÙXšÚ][X\ÚËZ[XYÙN›[™X\‹YÜ˜YY[
+ÈšYÚ˜[œÜ\™[ÌÍIJ_CBˆÜÞ[X\ÈÜÙX\˜ÚY›Ü›HX™[ÜÜÚ][ÛŽ˜XœÛÛ]NÝÚYŒ\ÚZYÚŒ\ÜY[™ÎŒÛX\™Ú[Ž‹L\ÛÝ™\™›ÝÎšY[ŽØÛ\œ™XÝ
+
+NÝÚ]K\ÜXÙN››ÝÜ˜\Ø›Ü™\ŽŒCBˆÜÞ[X\È›Xœ˜\žK\Ý]\ÈÙ›Û\Ú^™N‹Ž™[NÙ›Û]ÙZYÚLØÛÛÜŽˆÍŒNŽÛX\™Ú[Ž‹ŒM\™[H]]ÈŒ\™[_CBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™H™š[\œÈÙØ\‹ŒÜ™[NÜY[™Î‹\™[_CBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™H™š[\œÈ]ÛˆÛZ[‹ZZYÚœÜY[™Î‹ŒÍ\™[HM\™[NØ›Ü™\‹\˜Y]\ÎŽ\CBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™H™š[\œÈ]Û–Ù]KXØ]YÛÜžOX[HÙÜšYXÛÛ[[ŽŒHÈLNÛZ[‹ZZYÚCBˆÜÞ[X\Èš][HÜY[™Ë\šYÚ‹Œœ™[_CBˆÜÞ[X\Èš][H˜ÛÜ™K\[ÜšYÚŒœ™[_CBˆÜÞ[X\Èš][NŽ˜Y\ˆØÛÛ[ˆ¸ .ˆŽÜÜÚ][ÛŽ˜XœÛÛ]NÜšYÚ‹Ž™[NÝÜL	NÝ˜[œÙ›Ü›N˜[œÛ]VJML	JNÙ›Û\Ú^™NŒK\™[NÛ[™KZZYÚŒNØÛÛÜŽˆÍÍ˜MŒCBYYXJX^]ÚYŒÍ
+^ÈÜÞ[X\Èš][^ÜY[™Ë\šYÚœ™[__CBƒB‹Êˆ[]ÚYXœ˜\žH˜[œÚ][Ûˆ[™˜[[˜ÙYØ]YÛÜžHÜšYˆ
+‹ÃBˆÜÞ[X\È›Xœ˜\žKZ\›ÈÜY[™ËX›ÝÛNŒ‹œ™[NØ˜XÚÙÜ›Ý[™›[™X\‹YÜ˜YY[
+È›ÝÛKÌXÌXÌXÈ	KÌLLHŽIKÍYXMMˆÉKØØŒ˜NHM	KÙŒNL	J_CBˆÜÞ[X\È›Xœ˜\žKZ\›ÎŽ˜Y\ˆÛX\ÚËZ[XYÙN›[™X\‹YÜ˜YY[
+ÈšYÚ˜[œÜ\™[ÌÍIJK[™X\‹YÜ˜YY[
+È›ÝÛKÌIK˜[œÜ\™[L	JNÛX\ÚËXÛÛ\ÜÚ]Nš[\œÙXÝË]ÙXšÚ][X\ÚËZ[XYÙN›[™X\‹YÜ˜YY[
+ÈšYÚ˜[œÜ\™[ÌÍIJK[™X\‹YÜ˜YY[
+È›ÝÛKÌIK˜[œÜ\™[L	JNË]ÙXšÚ][X\ÚËXÛÛ\ÜÚ]NœÛÝ\˜ÙKZ[ŸCBˆÜÞ[X\È™š[\‹Y\ØÛÜÝ\™H™š[\œÈ]ÛŽ›\ÝXÚ[›XÚ[
+]™[ŠHÙÜšYXÛÛ[[ŽŒHÈL_CBƒB‹ÊˆÛYK[Û›H›ÜÜÛÛHXØÙ[ˆ
+‹ÃBˆÚÛYHšÛYKZÚXÚÙ\ˆÜÜÚ][ÛŽœ™[]]™NÙ\Ü^N™›^Ø[YÛ‹Z][\Î˜Ù[\ŽÙØ\‹\™[NØÛÛÜŽˆÙŒ˜MX_CBƒBˆÚÛYHšÛYKZÚXÚÙ\ŽŽ˜™Y›Ü™HØÛÛ[ˆˆŽÜÜÚ][ÛŽ˜XœÛÛ]NÛY‹LMœØ›ÝÛN˜Ø[ÊL	H
+ÈŒM\™[JNÝÚYŒMŒÚZYÚÜØ˜XÚÙÜ›Ý[™\›
+›YYXKÚÛYKX›ÜÜÛÛKœ™ÈŠHYÙ[\‹ØÛÛZ[ˆ›Ë\™\X]ÜÚ[\‹Y]™[Î››Û™_CBƒB‹ÊˆÚ›ÈXˆ
+‹ÃB˜›ÙNš\ÊÙÚ›Î››Ý
+ÚY[—JJHXZ[žÛX^]ÚY››Û™NÜY[™ÎŒÜ™[_CBˆÙÚ›È™Ú›ËZ\›ÞÜÜÚ][ÛŽœ™[]]™NÛÝ™\™›ÝÎšY[ŽØÛÛÜŽˆÙŽYYŽÜY[™ÎŒ\™[HX^
+\™[KØ[Ê
+LÈHLÌ
+KÌŠJHË™[NØ˜XÚÙÜ›Ý[™›[™X\‹YÜ˜YY[
+È›ÝÛKÌXÌXÌXÈ	KÌLLHŽ	KÍÌ˜ÍˆIKÙŒNL	J_CBˆÙÚ›È™Ú›ËZ\›È˜˜XÚÞÜÜÚ][ÛŽœ™[]]™NÞ‹Z[™^ŒNØÛÛÜŽˆÙŽYYŽÙ\Ü^Nš[›[™KX›ØÚÎÛX\™Ú[ŽŒ\™[_CBˆÙÚ›È™Ú›ËY^YXœ›ÝÞÜÜÚ][ÛŽœ™[]]™NØÛÛÜŽˆÙŒ˜MXNÙ›Û]ÙZYÚŽÛ]\‹\ÜXÚ[™Î‹ŒM[NÙ›Û\Ú^™N‹Ìœ™[NÛX\™Ú[ŽŒŒÍ\™[_CBˆÙÚ›È™Ú›ËZ\›È^ÜÜÚ][ÛŽœ™[]]™NÛX\™Ú[ŽŒÙ›Û\Ú^™N˜Û[\
+KŽ™[K]Ë‹œ™[JNÛ[™KZZYÚŒKŒM_CBˆÙÚ›È™Ú›Ë[Ü›˜[Y[ÜÜÚ][ÛŽ˜XœÛÛ]NÝÚYŒMLÜšYÚ›X^
+\™[KØ[Ê
+LÈHLÌ
+KÌŠJNÝÜŒœ™[NØÛÛÜŽˆÙXÙMYŽÛÜXÚ]N‹ŒMÜÚ[\‹Y]™[Î››Û™_CBˆÙÚ›È™Ú›Ë[Y[^ÛX^]ÚYŽLÌÛX\™Ú[ŽŒ]]ÎÜY[™ÎŒ\™[NÙ\Ü^N™ÜšYÙØ\‹œ™[_CBˆÙÚ›È™Ú›ËZ›Ý\›™^H[^Ù\Ü^N™ÜšYÙÜšY][\]KXÛÛ[[œÎŒœ™[HZ[›X^
+YœŠH\™[NØ[YÛ‹Z][\Î˜Ù[\ŽÙØ\‹\™[NÜY[™Î‹Ž™[H\™[NÛZ[‹ZZYÚŽØ›Ü™\‹\˜Y]\ÎŒL\Ø˜XÚÙÜ›Ý[™ˆÙ™™˜ÙŽØ›Ü™\ŽŒ\ÛÛYÙY˜ØNÝ^YXÛÜ˜][ÛŽ››Û™_CBˆÙÚ›Èš›Ý\›™^K[[X™\žÙ›Û\Ú^™N‹Ž™[NØÛÛÜŽˆÎYŒÌ˜ßCBˆÙÚ›È™Ú›ËXØ\™XÛÜ^ÛZ[‹]ÚYŒÙ\Ü^N™›^Ù›^Y\™XÝ[ÛŽ˜ÛÛ[[ŽÙØ\‹Œ\™[_CBˆÙÚ›È™Ú›ËXØ\™XÛÜHÝ›Û™ÞØÛÛÜŽˆÌŒLŒÛ[™KZZYÚŒKŒ_CBˆÙÚ›È™Ú›ËXØ\™XÛÜHÛX[ØÛÛÜŽˆÍXÍLÍNÛ[™KZZYÚŒKŒßCBˆÙÚ›È™Ú›ËXÚ]œ›ÛžÙ›Û\Ú^™NŒK\™[NÛ[™KZZYÚŒNØÛÛÜŽˆÍ™MŒXŸCBYYXJZ[‹]ÚYÌ
+^ÈÙÚ›È™Ú›Ë[Y[^ÙÜšY][\]KXÛÛ[[œÎœ™\X]
+‹Z[›X^
+YœŠJ__CBƒB‹ÊˆØØ[HÜÝY[\ˆ›ÜˆHÛYKXœ˜\žH[™Ú›ÈX‹ˆ
+‹ÃB›ÛY˜XÙ^Ù›ÛY˜[Z[Nˆ‘ÛÚH[\ˆŽÜÜ˜Î\›
+›YYXKÒ[\•˜\šXX›KÛÙ™ŒˆŠH›Ü›X]
+ÛÙ™ŒˆŠNÙ›Û\Ý[N››Ü›X[Ù›Û]ÙZYÚŒLLÙ›ÛY\Ü^NœÝØ\CB˜›ÙNš\ÊÚÛYN››Ý
+ÚY[—JJK›ÙNš\ÊÜÞ[X\Î››Ý
+ÚY[—JJK›ÙNš\ÊÙÚ›Î››Ý
+ÚY[—JJ^Ù›ÛY˜[Z[Nˆ‘ÛÚH[\ˆ‹Þ\Ý[K]ZKX\K\Þ\Ý[K”ÙYÛÙHRH‹Ø[œË\Ù\šYŸCB˜›ÙNš\ÊÚÛYN››Ý
+ÚY[—JJHš\Ê˜œ˜[™ÚÛYH[HÝ›Û™ÊK›ÙNš\ÊÜÞ[X\Î››Ý
+ÚY[—JJHš\Ê˜œ˜[™ÜÞ[X\ÈKÜÞ[X\È]Û‹ÜÞ[X\È[œ]
+K›ÙNš\ÊÙÚ›Î››Ý
+ÚY[—JJHš\Ê˜œ˜[™ÙÚ›ÈKÙÚ›È[J^Ù›ÛY˜[Z[Nˆ‘ÛÚH[\ˆ‹Þ\Ý[K]ZKX\K\Þ\Ý[K”ÙYÛÙHRH‹Ø[œË\Ù\šYŸCBˆÜÞ[X\È›Xœ˜\žKZ\›ÈKÙÚ›È™Ú›ËZ\›È^Ù›Û]ÙZYÚÌÛ]\‹\ÜXÚ[™Î‹ŒY[_CBˆÜÞ[X\È›Xœ˜\žKZ\›ËÙÚ›È™Ú›ËZ\›ÞØ˜XÚÙÜ›Ý[™›[™X\‹YÜ˜YY[
+È›ÝÛKÌXÌXÌXÈ	KÌŒŒˆMÉKÌÎÍÌÍHÌ‰KÍŽMYˆÉKØY˜MÈM	KÙŒNL	J_CBƒBˆÚÛYHš\›È^Ù›ÛY˜[Z[Nˆ‘ÛÚH[\ˆ‹Þ\Ý[K]ZKX\K\Þ\Ý[K”ÙYÛÙHRH‹Ø[œË\Ù\šYŸCBƒBˆÚÛYHš\›È^Ù›Û\Ú^™N›Z[ŠÛ[\
+œ™[KÝËË\™[JKØ[Ê
+LÈHœ™[JKÍKJJ_CB‹˜™[\ÝYÙ^Ø›Ü™\ŽŒ\ÛÛYÙMYYŽØ›Ü™\‹\˜Y]\ÎŒLœØ˜XÚÙÜ›Ý[™ˆÙ™™˜ÙŽÛX\™Ú[Ž‹Ž™[HÛÝ™\™›ÝÎšY[ŸK˜™[\ÝYÙHÝ[[X\ž^ØÝ\œÛÜŽœÚ[\ŽÛ\Ý\Ý[N››Û™NÙ\Ü^N™›^Ù›^Y\™XÝ[ÛŽ˜ÛÛ[[ŽÙØ\‹Œœ™[NÜY[™ÎŒ\™[NÙ›Û]ÙZYÚÌÜÜÚ][ÛŽœ™[]]™NÜY[™Ë\šYÚŒÜ™[_K˜™[\ÝYÙHÝ[[X\žNŽ‹]ÙXšÚ]Y]Z[Ë[X\šÙ\žÙ\Ü^N››Û™_K˜™[\ÝYÙHÝ[[X\žNŽ˜Y\žØÛÛ[ˆŠÈŽÜÜÚ][ÛŽ˜XœÛÛ]NÜšYÚŒKŒ\™[_K˜™[\ÝYÙVÛÜ[—HÝ[[X\žNŽ˜Y\žØÛÛ[ˆ¸¢$ˆŸK˜™[\ÝYÙHÝ[[X\žHÝ›Û™ÞÙ›Û\Ú^™NŒKŒœ™[_K˜™[\ÝYÙHÝ[[X\žHÜ[žØÛÛÜŽˆÍ˜ŒXŽÙ›Û]ÙZYÚLK˜™[\ÝYÙHœÝYÙKXÛÛ[ÜY[™Î‹Œ\™[H\™[H\™[_K˜™YÚ[›™\‹Y›ÛÝ\žÙ\Ü^N™›^Ú\ÝYžKXÛÛ[œÜXÙKX™]ÙY[ŽÙØ\Œ\™[NÛX\™Ú[ŽŒœ™[H\™[NÜY[™Ë]ÜŒ\™[NØ›Ü™\‹]ÜŒ\ÛÛYÙMYYŽÙ›^]Ü˜\Ü˜\K˜™YÚ[›™\‹Y›ÛÝ\ˆ^ÛZ[‹ZZYÚÙ\Ü^Nš[›[™KY›^Ø[YÛ‹Z][\Î˜Ù[\ŸK˜Û\ÜË[[™ÝXYÙ^ÛX\™Ú[‹]ÜŒœ™[NÜY[™Ë]ÜŒ\™[NØ›Ü™\‹]ÜŒ\ÛÛYÙMYYŸK˜ÛÝ[[™Ë[\ÝÙ\Ü^N™ÜšYÙÜšY][\]KXÛÛ[[œÎœ™\X]
+‹Z[›X^
+YœŠJNÙØ\‹ŒÜ™[HKŒœ™[NÜY[™Ë[YŒK\™[_CB‹ÊˆÚ\™YÛÛ\XÝ]Z[XY\ŽˆÛ™H[]ÚYYÙHÜ˜YY[›È›ÞY˜[›™\‹ˆ
+‹ÃB˜›ÙNš\ÊXZ[ˆˆÙXÝ[ÛŽ››Ý
+ÚY[—JHˆ™Ú›ËY]Z[Z\›Ê^Ø˜XÚÙÜ›Ý[™XÛÛÜŽ˜\ŠK\\\ŠNØ˜XÚÙÜ›Ý[™Z[XYÙN›[™X\‹YÜ˜YY[
+È›ÝÛKÌXÌXÌXÈÌŒŒˆÎÌÎÍÌÍHLLÍŽMYˆMØY˜MÈMÍÙŒNŒœ
+NØ˜XÚÙÜ›Ý[™\™\X]››Ë\™\X]Ø˜XÚÙÜ›Ý[™\Ú^™NŒL	HŒMCB‹™Ú›ËY]Z[Z\›ÞÜÜÚ][ÛŽœ™[]]™NÛX\™Ú[Ž˜Ø[ÊLH
+ˆÛ[\
+\™[K]ËÜ™[JJHÍ\™[NÜY[™Î‹Î™[HKŒÍ\™[NØÛÛÜŽˆÙŽYYŸCB‹™Ú›ËY]Z[Z\›È˜˜XÚÞÜÜÚ][ÛŽœ™[]]™NØÛÛÜŽˆÙŽYYŽÙ\Ü^Nš[›[™KY›^ÛZ[‹ZZYÚŒÎØ[YÛ‹Z][\Î˜Ù[\ŽÛX\™Ú[ŽŒœ™[NÝ^][™\›[™K[Ù™œÙ]CB‹™Ú›ËY]Z[Y^YXœ›ÝË™Ú›ËY]Z[Z\›Ï‹™^YXœ›ÝÞÜÜÚ][ÛŽœ™[]]™NØÛÛÜŽˆÙŒ˜MXNÝ^]˜[œÙ›Ü›N\\˜Ø\ÙNÛ]\‹\ÜXÚ[™Î‹ŒM[NÙ›Û\Ú^™N‹Ìœ™[NÙ›Û]ÙZYÚŽÛX\™Ú[ŽŒŒÍ\™[_CB‹™Ú›ËY]Z[Z\›È^ÜÜÚ][ÛŽœ™[]]™NØÛÛÜŽˆÙŽYYŽÙ›ÛY˜[Z[N’[\‹Þ\Ý[K]ZKØ[œË\Ù\šYŽÙ›Û\Ú^™N˜Û[\
+KŽ™[K]Ë‹œ™[JNÙ›Û]ÙZYÚÌÛ[™KZZYÚŒKŒMNÛ]\‹\ÜXÚ[™Î‹ŒY[NÛX\™Ú[ŽŒÝÛÜ™Xœ™XZÎ››Ü›X[ÛÝ™\™›ÝË]Ü˜\››Ü›X[CBYYXJX^]ÚYŒN™[J^Ø›ÙNš\ÊXZ[ˆˆÙXÝ[ÛŽ››Ý
+ÚY[—JHˆ™Ú›ËY]Z[Z\›Ê^Ø˜XÚÙÜ›Ý[™Z[XYÙN›[™X\‹YÜ˜YY[
+È›ÝÛKÌXÌXÌXÈÌŒŒˆM\ÌÎÍÌÍHMÌÜÍŽMYˆŒœØY˜MÈŒÌ\ÙŒNŒ
+NØ˜XÚÙÜ›Ý[™\Ú^™NŒL	HŽ_CBƒB‹ÊˆH]ZY]\\™Yš[š\Ú™[™X]H›Ý\‹\Ý\X‹ˆ
+‹ÃBˆÙÚ›È™Ú›ËZ›Ý\›™^NŽ˜Y\žØÛÛ[ˆˆŽÙ\Ü^N˜›ØÚÎÙÜšYXÛÛ[[ŽŒKËLNÚ\ÝYžK\Ù[Ž˜Ù[\ŽÝÚYË\™[NÚZYÚÛX\™Ú[Ž‹\™[HØ˜XÚÙÜ›Ý[™›[™X\‹YÜ˜YY[
+LYË˜[œÜ\™[	K™Ø˜JMK‹ÎKŒMŠHN	K™Ø˜JMK‹ÎKŒÌŠHL	K™Ø˜JMK‹ÎKŒMŠH‰K˜[œÜ\™[L	JNØÛ\\]œÛYÛÛŠ‰KÍIHÍ	K	HL‰HIHÍ	KL	H‰KL	HN	KIH‰KL‰HL	K	HL	KÍIH‰KN	J_CBƒB‹ÊˆÙY\]\]Y]HÛÛ[X[™È[™HÜ™\™YÛÝ[X\ÞHÈØØ[ˆÛˆÛ™\Ëˆ
+‹ÃB‹œ™\ÜÛœÙKXØ\™ÊÚžÛX\™Ú[‹]ÜŒœ™[_CB‹˜Û\ÜË[[™ÝXYÙH[ÜY[™Ë[Y‹Ž\™[_K˜ÛÝ[[™Ë[\ÝÙÜšYX]]ËY›ÝÎ˜ÛÛ[[ŽÙÜšY][\]K\›ÝÜÎœ™\X]
+K]]ÊNØÛÛ[[‹YØ\‹™[NÜY[™Ë[Y‹Ž\™[_PYYXJX^]ÚYŒŒ\™[J^Ë˜ÛÝ[[™Ë[\ÝÙÜšYX]]ËY›ÝÎœ›ÝÎÙÜšY][\]KXÛÛ[[œÎŒYœŽÙÜšY][\]K\›ÝÜÎ››Û™__CB‹ÊˆÙY\™[\ÝYÙHÝ[[X\šY\ÈÛÛ\XÝÈHÚ\™Y›Ý\›™^H]šY\ˆY[™È\È›ÜˆÙXÝ[ÛœË›ÝØ\™Ëˆ
+‹ÃBˆØ™[È˜™[\ÝYÙ^ÜY[™Ë]ÜŒCBƒB‹œ˜XÝXÙK\][Ý^ÛX\™Ú[ŽŒK\™[HHÜ˜XÝXÙH›ØÚÜ][Ý^ÛX\™Ú[ŽŒKœ˜XÝXÙK\][ÝHšYØØ\[Û‹œ˜XÝXÙK\][ÝHœ][ÝKX\ÚY^ÛX\™Ú[‹[YŒ\™[_Kœ˜XÝXÙK\][ÝHšYØØ\[ÛžÛX\™Ú[‹]Ü‹\™[NÙ›Û]ÙZYÚÌKœ˜XÝXÙK\][ÝHÚ]^Ù›Û\Ý[N››Ü›X[Kœ˜XÝXÙK\][ÝHœ][ÝKX\ÚY^ÛX\™Ú[‹]Ü‹Œ\™[NØÛÛÜŽ˜\ŠK\ÝXŠNÙ›Û\Ú^™N‹ŽLœ™[_CBƒBˆØ™[È˜™[\ÝYÙHÝ[[X\ž^Ù›^Y\™XÝ[ÛŽœ›ÝÎØ[YÛ‹Z][\Î˜Ù[\ŽÙØ\‹\™[_HØ™[È˜™[\ÝYÙHœÝYÙK\Ý[[X\žKXÛÜ^Ù\Ü^N™›^Ù›^ŒNÛZ[‹]ÚYŒÙ›^Y\™XÝ[ÛŽ˜ÛÛ[[ŽÙØ\‹Œœ™[_HØ™[È˜™[\ÝYÙHœÝYÙKX™[\ÝØ]Ú\ÞÙ\Ü^N™›^Ù›^››Û™NÝÚYŒNÙ›^Y\™XÝ[ÛŽ˜ÛÛ[[ŽØ[YÛ‹Z][\ÎœÝ™]ÚÚ\ÝYžKXÛÛ[˜Ù[\ŽÙØ\ŒœHØ™[È˜™[\ÝYÙHœÝYÙKX™[\ÝØ]ÚÜÜÚ][ÛŽœ™[]]™NÙ\Ü^N˜›ØÚÎØ›Þ\Ú^š[™Î˜›Ü™\‹X›ÞÝÚYŒNÚZYÚÜØ›Ü™\ŽŒ\ÛÛYÍLÍØ›Ü™\‹\˜Y]\ÎØ˜XÚÙÜ›Ý[™ˆÙ™™ŸHØ™[È˜™[\ÝYÙHœÝØ]Ú]Ú]^Ø˜XÚÙÜ›Ý[™ˆÙ™™ŽØ›Ü™\‹XÛÛÜŽˆØXX_HØ™[È˜™[\ÝYÙHœÝØ]Ú^Y[ÝÞØ˜XÚÙÜ›Ý[™ˆÙMØ˜Œ™ŸHØ™[È˜™[\ÝYÙHœÝØ]Ú[Ü˜[™Ù^Ø˜XÚÙÜ›Ý[™ˆÙÍØLŸHØ™[È˜™[\ÝYÙHœÝØ]Ú\™YØ˜XÚÙÜ›Ý[™ˆØNLÌŒ˜ßHØ™[È˜™[\ÝYÙHœÝØ]ÚYÜ™Y[žØ˜XÚÙÜ›Ý[™ˆÍÍØÍ_HØ™[È˜™[\ÝYÙHœÝØ]ÚX›Y^Ø˜XÚÙÜ›Ý[™ˆÌÍMYYHØ™[È˜™[\ÝYÙHœÝØ]Ú\\œ^Ø˜XÚÙÜ›Ý[™ˆÍÌLŽŸHØ™[È˜™[\ÝYÙHœÝØ]ÚXœ›ÝÛ‹Ø™[È˜™[\ÝYÙHœÝØ]ÚXœ›ÝÛ‹]Ú]KØ™[È˜™[\ÝYÙHœÝØ]ÚZ[‹X›XÚÞØ˜XÚÙÜ›Ý[™ˆÍÎMLÍŸHØ™[È˜™[\ÝYÙHœÝØ]ÚX›XÚÞØ˜XÚÙÜ›Ý[™ˆÌŒŒŸHØ™[È˜™[\ÝYÙHœÝØ]ÚXœ›ÝÛ‹]Ú]NŽ˜Y\‹Ø™[È˜™[\ÝYÙHœÝØ]ÚZ[‹X›XÚÎŽ˜Y\žÜÜÚ][ÛŽ˜XœÛÛ]NØÛÛ[ˆˆŽÛYŒœÜšYÚŒœÝÜL	NÚZYÚŒœÝ˜[œÙ›Ü›N˜[œÛ]VJML	JNØ›Ü™\‹\˜Y]\ÎŒœØ˜XÚÙÜ›Ý[™ˆÙ™™ŸHØ™[È˜™[\ÝYÙHœÝØ]ÚZ[‹X›XÚÎŽ˜Y\žØ˜XÚÙÜ›Ý[™ˆÌŒŒŸCBƒBˆÜÞ[X\È˜ÛÜ™KZ[ÛX\™Ú[Ž‹K\™[HX^
+\™[KØ[Ê
+L	HHN™[JKÌŠJHM\™[NØÛÛÜŽˆÍ™ŒNÙ›Û\Ú^™N‹Î™[NÛ[™KZZYÚŒKCBˆÜÞ[X\ÈœÙX\˜Ú\ÝYÙÙ\Ý[ÛˆÙ\Ü^N˜›ØÚÎÛX\™Ú[Ž‹M\™[HÜY[™Î‹\™[HÜ™[NØ›Ü™\ŽŒ\ÛÛYØØ˜™˜ŒØ›Ü™\‹\˜Y]\ÎŒLØ˜XÚÙÜ›Ý[™ˆÙ™™™ŽNØÛÛÜŽ˜\ŠK\™Y
+NÙ›ÛY˜[Z[Nš[š\š]Ù›Û\Ú^™NŒ\™[NÙ›Û]ÙZYÚÌÛ[™KZZYÚŒKŒÎÝ^X[YÛŽ›YØÝ\œÛÜŽœÚ[\ŸCBˆÜÞ[X\ÈœÙX\˜Ú\ÝYÙÙ\Ý[ÛŽ™›ØÝ\Ë]š\ÚX›HÛÝ][™NŒÜÛÛYÎŒŒŽÛÝ][™K[Ù™œÙ]ŒœCB‹ÊˆXÚš\]Y\ÈY\ˆ˜]šYØ][Ûˆ[™š[È	ˆÛÛXš[˜][ÛœÈU”
+‹Â‹XÚš\]YK]XœÞÙ\Ü^N™ÜšYÙÜšY][\]KXÛÛ[[œÎœ™\X]
+‹Z[›X^
+YœŠJNÙØ\‹ŒÍ\™[NÛX^]ÚYN™[NÛX\™Ú[ŽŒ]]ÈÜ™[NÜY[™Î‹Œ\™[NØ›Ü™\ŽŒ\ÛÛY˜\ŠK[[™JNØ›Ü™\‹\˜Y]\ÎŒLœØ˜XÚÙÜ›Ý[™ˆÙNYL™B‹XÚš\]YK]XœÈ^Ù\Ü^N™›^ÛZ[‹]ÚYŒÛZ[‹ZZYÚØ[YÛ‹Z][\Î˜Ù[\ŽÚ\ÝYžKXÛÛ[˜Ù[\ŽÜY[™Î‹œ™[H™[NØ›Ü™\‹\˜Y]\ÎŽ\Ý^X[YÛŽ˜Ù[\ŽÝ^YXÛÜ˜][ÛŽ››Û™NÙ›Û\Ú^™N‹Ž™[NÙ›Û]ÙZYÚÌÛ[™KZZYÚŒKŒŽØÛÛÜŽ˜\ŠKZ[šÊNÛÝ™\™›ÝË]Ü˜\˜[ž]Ú\™_B‹XÚš\]YK]XœÈVØ\šXKXÝ\œ™[HœYÙH—^Ø˜XÚÙÜ›Ý[™ˆÌÌLØÛÛÜŽˆÙ™™ŸB‹XÚš\]YK]XœÈN™›ØÝ\Ë]š\ÚX›^ÛÝ][™KXÛÛÜŽˆÎŒŒŽÛÝ][™K[Ù™œÙ]ŒœBˆÙš[ÞÛX^]ÚYN™[NÛX\™Ú[‹Z[›[™N˜]]ßBˆÙš[È™š[ËZ\›ÞÛX\™Ú[‹X›ÝÛN‹\™[NÜY[™ËX›ÝÛN‹Ž\™[_B‚ˆÙš[ÈXÚš\]YK]XœÞÛX\™Ú[‹X›ÝÛN‹\™[_B‹™š[Ë[›Ý^Ø›Ü™\‹[YŒÜÛÛY˜\ŠK\™Y
+NÜY[™Î‹\™[HÜ™[NÛX\™Ú[Ž‹ŒÍ\™[H\™[NØÛÛÜŽ˜\ŠK\ÝXŠNÙ›Û\Ú^™N‹ŽÜ™[NÛ[™KZZYÚŒKB‹™š[\ÝYÙ\ÞÙ\Ü^N™ÜšYÙØ\‹™[_B‹™š[\ÝYÙ^ÛX\™Ú[ŽŒØ›Ü™\ŽŒ\ÛÛY˜\ŠK[[™JNØ›Ü™\‹\˜Y]\ÎŒLœØ˜XÚÙÜ›Ý[™˜\ŠKXØ\™
+NÛÝ™\™›ÝÎšY[ŸB‹™š[\ÝYÙHÝ[[X\ž^Û\Ý\Ý[N››Û™NÙ\Ü^N™›^Ø[YÛ‹Z][\Î˜Ù[\ŽÙØ\‹N™[NÛZ[‹ZZYÚNÜY[™Î‹Lœ™[HÌœ™[NØÝ\œÛÜŽœÚ[\ŸB‹™š[\ÝYÙHÝ[[X\žNŽ‹]ÙXšÚ]Y]Z[Ë[X\šÙ\žÙ\Ü^N››Û™_B‹™š[\ÝYÙHÝ[[X\žN˜Y\žØÛÛ[ˆŠÈŽÙ›^››Û™NÛX\™Ú[‹[Y˜]]ÎØÛÛÜŽ˜\ŠK\™Y
+NÙ›Û\Ú^™NŒKŒœ™[NÙ›Û]ÙZYÚÌÛ[™KZZYÚŒ_B‹™š[\ÝYÙVÛÜ[—HÝ[[X\žN˜Y\žØÛÛ[ˆ¸¢$ˆŸB‹™š[[[X™\žÙ›^››Û™NØÛÛÜŽ˜\ŠK\™Y
+NÙ›Û\Ú^™N‹Íœ™[NÙ›Û]ÙZYÚŽÛ]\‹\ÜXÚ[™Î‹Œ™[_B‹™š[\Ý[[X\žKXÛÜ^Ù\Ü^N™›^Ù›^ŒNÛZ[‹]ÚYŒÙ›^Y\™XÝ[ÛŽ˜ÛÛ[[ŽÙØ\‹Œ™[_B‹™š[\Ý[[X\žKXÛÜHÝ›Û™ÞÙ›ÛY˜[Z[N’[\‹Þ\Ý[K]ZKØ[œË\Ù\šYŽÙ›Û\Ú^™N‹ŽN™[NÛ[™KZZYÚŒKŒŽÙ›Û]ÙZYÚÌÛÝ™\™›ÝË]Ü˜\˜[ž]Ú\™_B‹™š[\Ý[[X\žKXÛÜHÛX[ØÛÛÜŽ˜\ŠK\ÝXŠNÙ›Û\Ú^™N‹Žœ™[NÛ[™KZZYÚŒKŒŸB‹™š[\ÝYÙKX›Ù^Ø›Ü™\‹]ÜŒ\ÛÛY˜\ŠK[[™JNÜY[™Î‹\™[HŽœ™[HÍ\™[_B‹™š[\ÝYÙKX›ÙHÛX\™Ú[ŽŒÛX^]ÚYÌÚB‹™š[\ÝYÙKX›ÙH^Ý^][™\›[™K[Ù™œÙ]ŒÜBYYXJX^]ÚYŒÎL
+^Ë™š[\ÝYÙHÝ[[X\ž^ÙØ\‹œ™[NÜY[™ËZ[›[™N‹N™[_K™š[\Ý[[X\žKXÛÜHÝ›Û™ÞÙ›Û\Ú^™N‹ŽM™[__CBƒB‹ÊˆÚ\™YXÚš\]Y\È˜]šYØ][ÛˆØØÝ\Y\ÈHØ[YHÛÝÛˆXœ˜\žH[™š[Ëˆ
+‹ÃBˆÝXÚš\]YK]XœÞÝÚYŒL	NÛX^]ÚY››Û™NÛX\™Ú[ŽŒÜY[™Î‹™[HX^
+\™[KØ[Ê
+L	HHN™[JKÌŠJNØ›Ü™\ŽŒØ›Ü™\‹\˜Y]\ÎŒØ˜XÚÙÜ›Ý[™ˆÌXÌXÌXßCBˆÝXÚš\]YK]XœÈ^Ø˜XÚÙÜ›Ý[™ˆÌÍÌŒÌØÛÛÜŽˆÙŽYYŸCBˆÝXÚš\]YK]XœÈVØ\šXKXÝ\œ™[\YÙW^Ø˜XÚÙÜ›Ý[™ˆÙŒNØÛÛÜŽˆÌXÌXÌXßCBˆÝXÚš\]YK]XœÈN™›ØÝ\Ë]š\ÚX›^ÛÝ][™NŒÜÛÛYÙL˜LNXNÛÝ][™K[Ù™œÙ]ŒœCBˆÝXÚš\]YK]XœÖÚY[—^Ù\Ü^N››Û™HZ[\Ü[CBƒB‹ÊˆXœ˜\žK\Ý[K[H\X›HØ\™ÈÜ[ˆ[™]šYX[š[YÙ\Ëˆ
+‹ÃB‹™š[\ÝYÙKX›Ù^Ù\Ü^N™ÜšYÙØ\‹M\™[_CB‹™š[XØ\™ÜÜÚ][ÛŽœ™[]]™NÙ\Ü^N™ÜšYÙÜšY][\]KXÛÛ[[œÎ›Z[›X^
+YœŠH]]ÎØ[YÛ‹Z][\Î˜Ù[\ŽÙØ\‹ŒM\™[HÜ™[NÛZ[‹]ÚYŒÜY[™Î‹Î™[HŽ\™[NØ›Ü™\ŽŒ\ÛÛYÙYXØNØ›Ü™\‹\˜Y]\ÎŒL\Ø˜XÚÙÜ›Ý[™ˆÙ™™™ŽNØÛÛÜŽ˜\ŠKZ[šÊNÝ^YXÛÜ˜][ÛŽ››Û™NÝ˜[œÚ][ÛŽ˜›Ü™\‹XÛÛÜˆŒM\ÈX\ÙK˜XÚÙÜ›Ý[™XÛÛÜˆŒM\ÈX\Ù_CB‹™š[XØ\™šÝ™\žØ›Ü™\‹XÛÛÜŽˆØŒMØ˜XÚÙÜ›Ý[™ˆÙ™™ŽŒ_CB‹™š[XØ\™™›ØÝ\Ë]š\ÚX›^ÛÝ][™NŒÜÛÛYÎŒŒŽÛÝ][™K[Ù™œÙ]ŒœCB‹™š[XØ\™XÛÜ^Ù\Ü^N™›^ÛZ[‹]ÚYŒÙ›^Y\™XÝ[ÛŽ˜ÛÛ[[ŽÙØ\‹ŒN™[_CB‹™š[XØ\™XÛÜHÝ›Û™ÞÙ›ÛÌ\™[KÌKŒH‘ÛÚH[\ˆ‹Þ\Ý[K]ZKØ[œË\Ù\šYŽÛÝ™\™›ÝË]Ü˜\˜[ž]Ú\™_CB‹™š[XØ\™XÛÜHÛX[ØÛÛÜŽ˜\ŠK\ÝXŠNÙ›Û\Ú^™N‹ŽÜ™[NÛ[™KZZYÚŒKŒÎÛÝ™\™›ÝË]Ü˜\˜[ž]Ú\™_CB‹™š[XØ\™XÛÜH™š[XØ\™ZÚ[™ØÛÛÜŽˆÎL˜ÌÎÙ›Û\Ú^™N‹Ìœ™[NÙ›Û]ÙZYÚÌÛ]\‹\ÜXÚ[™Î‹ŒY[_CB‹™š[XØ\™X\œ›ÝÞÙÜšYXÛÛ[[ŽŒŽÙÜšY\›ÝÎŒHÈÜ[ˆÎØÛÛÜŽˆÍÍÍ˜ÍŒÎÙ›Û\Ú^™NŒK™[NÛ[™KZZYÚŒ_CBˆÙš[Y]Z[ÛX^]ÚYN™[NÛX\™Ú[‹Z[›[™N˜]]ßCBˆÙš[Y]Z[™Ú›ËY]Z[Z\›ÞÛX\™Ú[‹X›ÝÛN‹Í\™[_CBˆÙš[Y]Z[‹™^YXœ›ÝÞÛX\™Ú[‹]ÜŒ\™[_CBˆÙš[Y]Z[œ›\ÝXÚ[ÛX^]ÚYÌÚÛ[™KZZYÚŒKŸ
