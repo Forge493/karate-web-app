@@ -380,3 +380,6 @@ body:has(main > section:not([hidden]) > .dojo-detail-hero){background-color:var(
 #drill-detail .dojo-detail-hero{margin-bottom:.75rem}
 #drill-detail>.eyebrow{margin-top:1rem}
 #drill-detail>p:last-child{max-width:70ch;line-height:1.6}
+
+/* Keep the shared technique tabs in the same slot when page height changes. */
+html { overflow-y: scroll; }
