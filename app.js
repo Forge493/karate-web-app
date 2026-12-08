@@ -15,7 +15,7 @@ const searchable=new Map(records.map(r=>[r.id,norm([r.name,r.english,r.script,r.
 const suggestionTerms=new Map(records.map(r=>[r.id,[...new Set(norm([r.name,r.english,r.aliases].join(' ')).split(' '))]]));
 function oneEditApart(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,edits=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++edits>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}return edits+(i<a.length||j<b.length?1:0)<=1;}
 function nearMiss(words,eligible){let candidates=[];for(const r of eligible){const terms=suggestionTerms.get(r.id);let typo=null,valid=true;for(const word of words){if(terms.some(term=>term.includes(word)))continue;if(word.length<5){valid=false;break;}const near=[...new Set(terms.filter(term=>term.length>=5&&oneEditApart(word,term)))];if(near.length!==1||typo){valid=false;break;}typo=near[0];}if(valid&&typo)candidates.push({record:r,exactName:norm(r.name)===typo});}candidates.sort((a,b)=>Number(b.exactName)-Number(a.exactName)||collator.compare(a.record.name,b.record.name)||collator.compare(a.record.id,b.record.id));return candidates[0]?.record??null;}
-let category='all', lastRoute='', listScroll=0, recallListScroll=0, recallIndex=0, recallRevealed=false, recallComplete=false, lastDrillDetailId='', lastDrillOrigin=null;
+let category='all', lastRoute='', listScroll=0, recallListScroll=0, lastDrillDetailId='', lastDrillOrigin=null;
 const drillPatterns={
  'one-technique-per-step':{stageId:'drill-stage-1',cardId:'drill-card-one-technique',title:'One technique per step',kind:'Suggested drill',segments:['Repeat one technique per step: move forward in ',['Sanchin-dachi (hourglass stance)','sanchin-dachi'],' with ',['Jodan Uke (upper block)','jodan-uke'],'.']},
  'link-two-techniques':{stageId:'drill-stage-2',cardId:'drill-card-two-techniques',title:'Link two techniques',kind:'Suggested drill',segments:['From ',['Sanchin-dachi (hourglass stance)','sanchin-dachi'],', link ',['Jodan Uke (upper block)','jodan-uke'],' with ',['Chudan-Uke (middle block)','chudan-uke'],', then step into the next Sanchin-dachi.']},
@@ -67,37 +67,43 @@ function draw(){
   section.append(grid);output.append(section);
  }
 }
-const recallCards=globalThis.GOJU_CORE_IDS.map(id=>byId.get(id)).filter(record=>record&&!record.categories.includes('katas'));
+const recallCoreCards=globalThis.GOJU_CORE_IDS.map(id=>byId.get(id)).filter(record=>record&&!record.categories.includes('katas')&&record.images?.length);
+const dojoJapaneseCards=[
+ {prompt:'Say the number in Japanese: 1',name:'Ichi',phonetic:'ee-chee'},
+ {prompt:'Say the number in Japanese: 2',name:'Ni',phonetic:'nee'},
+ {prompt:'Say the number in Japanese: 3',name:'San',phonetic:'sahn'},
+ {prompt:'Say the number in Japanese: 4',name:'Shi',phonetic:'shee'},
+ {prompt:'Say the number in Japanese: 5',name:'Go',phonetic:'goh'},
+ {prompt:'Say the number in Japanese: 6',name:'Roku',phonetic:'roh-koo'},
+ {prompt:'Say the number in Japanese: 7',name:'Shichi',phonetic:'shee-chee'},
+ {prompt:'Say the number in Japanese: 8',name:'Hachi',phonetic:'hah-chee'},
+ {prompt:'Say the number in Japanese: 9',name:'Ku',phonetic:'koo'},
+ {prompt:'Say the number in Japanese: 10',name:'Jū',phonetic:'joo'},
+ {prompt:'The instructor says: begin.',name:'Hajime',phonetic:'hah-jee-meh'},
+ {prompt:'The instructor says: stop.',name:'Yame',phonetic:'yah-meh'},
+ {prompt:'The instructor says: turn around.',name:'Mawatte',phonetic:'mah-waht-teh'},
+ {prompt:'Bow to the Shihan.',name:'Shihan ni rei',phonetic:'shee-hahn nee ray'},
+ {prompt:'Bow to the front of the dojo.',name:'Shōmen ni rei',phonetic:'shoh-men nee ray'},
+ {prompt:'Bow to the instructor.',name:'Sensei ni rei',phonetic:'sen-say nee ray'},
+ {prompt:'At the start of class, say “Please teach me”.',name:'Onegai shimasu',phonetic:'oh-neh-guy / shee-mahss'},
+ {prompt:'At the end of class, thank the instructor.',name:'Arigatō gozaimashita',phonetic:'ah-ree-gah-toh / goh-zah-ee-mah-shee-tah'}
+];
+const recallDecks={core:{label:'Core moves',cards:recallCoreCards},dojo:{label:'Dojo Japanese',cards:dojoJapaneseCards}};
+let recallDeckKey='core', recallCards=[], recallIndex=0, recallRevealed=false, recallComplete=false;
+function shuffledCards(cards){const copy=[...cards];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
+function startRecallRound(deckKey=recallDeckKey){recallDeckKey=deckKey;recallCards=shuffledCards(recallDecks[deckKey].cards);recallIndex=0;recallRevealed=false;recallComplete=false;for(const key of Object.keys(recallDecks))$('recall-deck-'+key).setAttribute('aria-pressed',String(key===deckKey));drawRecall();}
 function drawRecall(){
- const progress=$('recall-progress'), bar=$('recall-progressbar'), card=$('recall-card'), control=$('recall-control');
- bar.max=recallCards.length;
- if(recallComplete){
-  progress.textContent=recallCards.length+' of '+recallCards.length+' cards';
-  bar.value=recallCards.length;
-  card.hidden=true;
-  control.textContent='Start again';
-  return;
- }
- const record=recallCards[recallIndex];
- if(!record)return;
- progress.textContent='Card '+(recallIndex+1)+' of '+recallCards.length;
- bar.value=recallIndex+1;
- card.hidden=false;
- const image=(record.images||[])[0]||'';
- $('recall-kind').hidden=!!image;
- $('recall-kind').textContent=image?'':'Kata';
- $('recall-prompt').textContent=record.english||'Recall the name from the illustration.';
- const illustration=$('recall-image');
- illustration.hidden=!image;
- illustration.alt='';
- if(image)illustration.src=image;else illustration.removeAttribute('src');
- const answer=$('recall-answer');
- answer.replaceChildren();
- answer.hidden=!recallRevealed;
- if(recallRevealed){
-  answer.append(element('p',record.name,'recall-answer-name'));
-  if(record.script){const script=element('p',record.script,'recall-answer-script');script.lang='ja';answer.append(script);}
- }
+ const progress=$('recall-progress'),bar=$('recall-progressbar'),card=$('recall-card'),control=$('recall-control'),deck=recallDecks[recallDeckKey],count=recallCards.length;
+ bar.max=count;bar.setAttribute('aria-label',deck.label+' progress');
+ if(recallComplete){progress.textContent=deck.label+' · '+count+' of '+count+' cards';bar.value=count;card.hidden=true;control.textContent='Start again';return;}
+ const record=recallCards[recallIndex];if(!record)return;
+ progress.textContent=deck.label+' · Card '+(recallIndex+1)+' of '+count;bar.value=recallIndex+1;card.hidden=false;
+ const isCore=recallDeckKey==='core',image=isCore?(record.images||[])[0]||'':'';
+ $('recall-kind').hidden=true;$('recall-kind').textContent='';
+ $('recall-prompt').textContent=isCore?(record.english||'Recall the name from the illustration.'):record.prompt;
+ const illustration=$('recall-image');illustration.hidden=!image;illustration.alt='';if(image)illustration.src=image;else illustration.removeAttribute('src');
+ const answer=$('recall-answer');answer.replaceChildren();answer.hidden=!recallRevealed;
+ if(recallRevealed){answer.append(element('p',record.name,'recall-answer-name'));if(isCore&&record.script){const script=element('p',record.script,'recall-answer-script');script.lang='ja';answer.append(script);}if(!isCore){const pronunciation=element('p','Sounds like (approx.): '+record.phonetic,'recall-pronunciation');pronunciation.setAttribute('aria-label','Approximate pronunciation: '+record.phonetic);answer.append(pronunciation);}}
  control.textContent=recallRevealed?'Next card':'Reveal Japanese name';
 }
 for(const [key,label] of [['all','All'],...groups]){
@@ -134,7 +140,10 @@ document.querySelectorAll('#drills .drill-card').forEach(link=>{
  });
 });
 $('clear').addEventListener('click',()=>{$('query').value='';draw();$('query').focus();});
-$('recall-control').addEventListener('click',()=>{if(recallComplete){recallIndex=0;recallRevealed=false;recallComplete=false;}else if(!recallRevealed){recallRevealed=true;}else if(recallIndex+1<recallCards.length){recallIndex++;recallRevealed=false;}else{recallComplete=true;}drawRecall();$('recall-control').focus({preventScroll:true});});
+$('recall-deck-core').addEventListener('click',()=>startRecallRound('core'));
+$('recall-deck-dojo').addEventListener('click',()=>startRecallRound('dojo'));
+$('recall-new-round').addEventListener('click',()=>{startRecallRound(recallDeckKey);$('recall-new-round').focus({preventScroll:true});});
+$('recall-control').addEventListener('click',()=>{if(recallComplete){startRecallRound(recallDeckKey);}else if(!recallRevealed){recallRevealed=true;drawRecall();}else if(recallIndex+1<recallCards.length){recallIndex++;recallRevealed=false;drawRecall();}else{recallComplete=true;drawRecall();}$('recall-control').focus({preventScroll:true});});
 function entry(id){
  const pane=$('detail'),beltReturn=history.state?.gojuBeltStageReturn,validBeltReturn=typeof beltReturn==='string'&&/^#belts\/stage-[1-4]$/.test(beltReturn),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',fromDrills=lastRoute==='drills',fromDrillDetail=lastRoute==='drill-detail'&&!!lastDrillDetailId,back=element('a',validBeltReturn||fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':fromDrills?'‹ Drills & Combinations':fromDrillDetail?'‹ Back to drill':'‹ Technique Library','back');back.href=validBeltReturn?beltReturn:fromDojo?'#belts':fromEtiquette?'#etiquette':fromDrills?'#drills':fromDrillDetail?'#drill/'+lastDrillDetailId:'#syllabus';if(fromDrillDetail)back.addEventListener('click',event=>{event.preventDefault();history.back();});pane.replaceChildren(back);
  const r=byId.get(id),title=element('h1',r?.name??'Entry not found');title.id='entry-title';pane.append(title);
@@ -179,11 +188,11 @@ function route(){
  else{$('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'?(lastRoute==='detail'?listScroll:lastRoute==='recall'?recallListScroll:0):0);}
  if((key==='syllabus'&&lastRoute!=='detail'&&lastRoute!=='recall'||key==='drills'&&!drillStage)&&!target){window.setTimeout(()=>window.scrollTo({left:0,top:0,behavior:'auto'}),0);}
  lastRoute=key;
- document.title=(key==='detail'?$('entry-title').textContent:key==='drill-detail'?$('drill-title').textContent:key==='syllabus'?'Technique Library':key==='recall'?'Recall names':key==='drills'?'Drills & Combinations':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
+ document.title=(key==='detail'?$('entry-title').textContent:key==='drill-detail'?$('drill-title').textContent:key==='syllabus'?'Technique Library':key==='recall'?'Learn karate terms':key==='drills'?'Drills & Combinations':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
 }
 $('technique-tabs').addEventListener('click',event=>{const link=event.target.closest('a');if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();if(location.hash!==link.getAttribute('href'))history.pushState(null,'',link.getAttribute('href'));route();$('technique-tabs').querySelector('[aria-current="page"]')?.focus({preventScroll:true});});document.querySelector("#home .tile-live[href='#syllabus']")?.addEventListener('click',event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();if(location.hash!=='#syllabus')history.pushState(null,'','#syllabus');route();});window.addEventListener('load',()=>{if(location.hash==='#syllabus'||location.hash==='#drills')window.scrollTo(0,0);},{once:true});const backToTop=$('back-to-top');
 function updateBackToTop(){const visible=location.hash==='#syllabus'&&$('search-form').getBoundingClientRect().bottom<=0;backToTop.hidden=!visible;}
 backToTop.addEventListener('click',()=>{const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduced)window.scrollTo(0,0);else window.scrollTo({top:0,behavior:'smooth'});$('main').focus({preventScroll:true});});
 window.addEventListener('scroll',updateBackToTop,{passive:true});
 const originalRoute=route;route=function(){originalRoute();updateBackToTop();};
-window.addEventListener('hashchange',route);route();
+startRecallRound('core');window.addEventListener('hashchange',route);route();

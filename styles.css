@@ -424,3 +424,13 @@ html { overflow-y: scroll; }
 .stance-art img{margin-inline:auto}
 
 .back-to-top{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:5;min-width:48px;min-height:48px;border:1px solid #776a61;border-radius:999px;background:#292626;color:#fff;font-size:1.5rem;line-height:1;box-shadow:0 2px 8px #0003;cursor:pointer}.back-to-top:hover{background:#842b26}.back-to-top:focus-visible{outline:3px solid #a9322c;outline-offset:3px}
+.recall-deck-picker{margin:.2rem 0 .85rem;padding:0;border:0}
+.recall-deck-picker legend{margin-bottom:.4rem;font-weight:750}
+.recall-deck-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.recall-deck-choice{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:flex-start;justify-content:center;gap:.12rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:750;text-align:left}
+.recall-deck-choice span{color:var(--sub);font-size:.78rem;font-weight:500}
+.recall-deck-choice[aria-pressed="true"]{border-color:#242322;background:#242322;color:#fffdf8}
+.recall-deck-choice[aria-pressed="true"] span{color:#eee6dc}
+.recall-deck-choice:focus-visible,.recall-new-round:focus-visible{outline:3px solid #842b26;outline-offset:3px}
+.recall-new-round{min-height:44px;margin:.45rem 0 0;padding:.35rem .2rem;border:0;background:transparent;color:#842b26;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.15em}
+.recall-pronunciation{margin:.35rem 0;color:var(--sub);font-size:.92rem}
