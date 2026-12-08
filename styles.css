@@ -383,3 +383,28 @@ body:has(main > section:not([hidden]) > .dojo-detail-hero){background-color:var(
 
 /* Keep the shared technique tabs in the same slot when page height changes. */
 html { overflow-y: scroll; }
+
+/* Recall Names: a quiet Library entry and a single-card practice view. */
+#syllabus .recall-entry{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem;margin:.4rem 0 .85rem;color:var(--sub);font-size:.84rem}
+#syllabus .recall-entry a{display:inline-flex;min-height:40px;align-items:center;gap:.35rem;padding:.36rem .72rem;border:1px solid #d6c9bb;border-radius:999px;background:#fbf8f3;color:#842b26;font-weight:700;text-decoration:none}
+#syllabus .recall-entry a::after{content:"›";font-size:1.1rem;line-height:1}
+#syllabus .recall-entry a:hover{background:#fff5e8;border-color:var(--red)}
+#recall{max-width:58rem;margin-inline:auto}
+#recall .recall-hero{margin-bottom:.7rem}
+#recall .recall-panel{max-width:48rem;margin:0 auto}
+#recall-instructions{margin:.2rem 0 .7rem;color:var(--sub)}
+.recall-progress-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin:.4rem 0;color:var(--sub);font-size:.88rem;font-weight:700}
+#recall-progressbar{width:min(9rem,38vw);height:.55rem;accent-color:var(--red)}
+.recall-card{position:relative;display:flex;min-height:14rem;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;padding:1rem;border:1px solid var(--line);border-radius:16px;background:var(--card);text-align:center}
+.recall-card[hidden]{display:none!important}
+.recall-kind{align-self:flex-start;padding:.2rem .55rem;border:1px solid #d6c9bb;border-radius:999px;color:#842b26;font-size:.76rem;font-weight:750;letter-spacing:.035em;text-transform:uppercase}
+#recall-prompt{margin:.2rem 0;font-size:clamp(1.3rem,5vw,2rem);line-height:1.25}
+#recall-image{display:block;width:auto;max-width:min(100%,32rem);max-height:min(40vh,21rem);object-fit:contain;margin:.2rem auto}
+.recall-answer{min-height:3rem}
+.recall-answer[hidden]{display:none!important}
+.recall-answer-name{margin:.2rem 0;color:var(--ink);font-size:1.35rem;font-weight:750}
+.recall-answer-script{margin:.15rem 0;color:#842b26;font-size:1.75rem;line-height:1.35}
+#recall .recall-control{display:block;min-width:min(100%,14rem);min-height:48px;margin:.75rem auto 0;border:0;border-radius:999px;background:#242322;color:#fffdf8;padding:.65rem 1.1rem;font-weight:750}
+#recall .recall-control:hover{background:#403a37}
+#recall .recall-control:focus-visible{outline:3px solid #802622;outline-offset:3px}
+@media(max-width:360px){.recall-card{min-height:12rem;padding:.85rem}#recall-image{max-height:34vh}}

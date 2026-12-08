@@ -15,7 +15,7 @@ const searchable=new Map(records.map(r=>[r.id,norm([r.name,r.english,r.script,r.
 const suggestionTerms=new Map(records.map(r=>[r.id,[...new Set(norm([r.name,r.english,r.aliases].join(' ')).split(' '))]]));
 function oneEditApart(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,edits=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++edits>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}return edits+(i<a.length||j<b.length?1:0)<=1;}
 function nearMiss(words,eligible){let candidates=[];for(const r of eligible){const terms=suggestionTerms.get(r.id);let typo=null,valid=true;for(const word of words){if(terms.some(term=>term.includes(word)))continue;if(word.length<5){valid=false;break;}const near=[...new Set(terms.filter(term=>term.length>=5&&oneEditApart(word,term)))];if(near.length!==1||typo){valid=false;break;}typo=near[0];}if(valid&&typo)candidates.push({record:r,exactName:norm(r.name)===typo});}candidates.sort((a,b)=>Number(b.exactName)-Number(a.exactName)||collator.compare(a.record.name,b.record.name)||collator.compare(a.record.id,b.record.id));return candidates[0]?.record??null;}
-let category='all', lastRoute='', listScroll=0, lastDrillDetailId='', lastDrillOrigin=null;
+let category='all', lastRoute='', listScroll=0, recallListScroll=0, recallIndex=0, recallRevealed=false, recallComplete=false, lastDrillDetailId='', lastDrillOrigin=null;
 const drillPatterns={
  'one-technique-per-step':{stageId:'drill-stage-1',cardId:'drill-card-one-technique',title:'One technique per step',kind:'Suggested drill',segments:['Repeat one technique per step: move forward in ',['Sanchin-dachi (hourglass stance)','sanchin-dachi'],' with ',['Jodan Uke (upper block)','jodan-uke'],'.']},
  'link-two-techniques':{stageId:'drill-stage-2',cardId:'drill-card-two-techniques',title:'Link two techniques',kind:'Suggested drill',segments:['From ',['Sanchin-dachi (hourglass stance)','sanchin-dachi'],', link ',['Jodan Uke (upper block)','jodan-uke'],' with ',['Chudan-Uke (middle block)','chudan-uke'],', then step into the next Sanchin-dachi.']},
@@ -67,6 +67,38 @@ function draw(){
   section.append(grid);output.append(section);
  }
 }
+const recallCards=globalThis.GOJU_CORE_IDS.map(id=>byId.get(id)).filter(Boolean);
+function drawRecall(){
+ const progress=$('recall-progress'), bar=$('recall-progressbar'), card=$('recall-card'), control=$('recall-control');
+ if(recallComplete){
+  progress.textContent=recallCards.length+' of '+recallCards.length+' cards';
+  bar.value=recallCards.length;
+  card.hidden=true;
+  control.textContent='Start again';
+  return;
+ }
+ const record=recallCards[recallIndex];
+ if(!record)return;
+ progress.textContent='Card '+(recallIndex+1)+' of '+recallCards.length;
+ bar.value=recallIndex+1;
+ card.hidden=false;
+ const image=(record.images||[])[0]||'';
+ $('recall-kind').hidden=!!image;
+ $('recall-kind').textContent=image?'':'Kata';
+ $('recall-prompt').textContent=record.english||'Recall the name from the illustration.';
+ const illustration=$('recall-image');
+ illustration.hidden=!image;
+ illustration.alt='';
+ if(image)illustration.src=image;else illustration.removeAttribute('src');
+ const answer=$('recall-answer');
+ answer.replaceChildren();
+ answer.hidden=!recallRevealed;
+ if(recallRevealed){
+  answer.append(element('p',record.name,'recall-answer-name'));
+  if(record.script){const script=element('p',record.script,'recall-answer-script');script.lang='ja';answer.append(script);}
+ }
+ control.textContent=recallRevealed?'Next card':'Reveal Japanese name';
+}
 for(const [key,label] of [['all','All'],...groups]){
  if(key==='footwork'&&!records.some(r=>r.categories.includes('footwork')))continue;
  const button=element('button'); const bilingual={stances:'Dachi',blocks:'Uke',kicks:'Geri',punches:'Tsuki'}; if(bilingual[key]){button.append(element('span',bilingual[key]),element('small','('+label+')'));}else button.textContent=label;button.type='button';button.dataset.category=key;
@@ -101,6 +133,7 @@ document.querySelectorAll('#drills .drill-card').forEach(link=>{
  });
 });
 $('clear').addEventListener('click',()=>{$('query').value='';draw();$('query').focus();});
+$('recall-control').addEventListener('click',()=>{if(recallComplete){recallIndex=0;recallRevealed=false;recallComplete=false;}else if(!recallRevealed){recallRevealed=true;}else if(recallIndex+1<recallCards.length){recallIndex++;recallRevealed=false;}else{recallComplete=true;}drawRecall();$('recall-control').focus({preventScroll:true});});
 function entry(id){
  const pane=$('detail'),beltReturn=history.state?.gojuBeltStageReturn,validBeltReturn=typeof beltReturn==='string'&&/^#belts\/stage-[1-4]$/.test(beltReturn),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',fromDrills=lastRoute==='drills',fromDrillDetail=lastRoute==='drill-detail'&&!!lastDrillDetailId,back=element('a',validBeltReturn||fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':fromDrills?'‹ Drills & Combinations':fromDrillDetail?'‹ Back to drill':'‹ Technique Library','back');back.href=validBeltReturn?beltReturn:fromDojo?'#belts':fromEtiquette?'#etiquette':fromDrills?'#drills':fromDrillDetail?'#drill/'+lastDrillDetailId:'#syllabus';if(fromDrillDetail)back.addEventListener('click',event=>{event.preventDefault();history.back();});pane.replaceChildren(back);
  const r=byId.get(id),title=element('h1',r?.name??'Entry not found');title.id='entry-title';pane.append(title);
@@ -126,23 +159,25 @@ function entry(id){
  }
 }
 function route(){
- const raw=location.hash.slice(1),key=raw.startsWith('entry/')?'detail':raw.startsWith('drill/')?'drill-detail':raw==='syllabus'?'syllabus':(raw==='drills'||/^drills\/drill-stage-[1-4]$/.test(raw))?'drills':/^belts\/(stage-[1-4]|fitness)$/.test(raw)?'belts':['dojo','belts','etiquette','equipment','practice'].includes(raw)?raw:'home';
+ const raw=location.hash.slice(1),key=raw==='recall'?'recall':raw.startsWith('entry/')?'detail':raw.startsWith('drill/')?'drill-detail':raw==='syllabus'?'syllabus':(raw==='drills'||/^drills\/drill-stage-[1-4]$/.test(raw))?'drills':/^belts\/(stage-[1-4]|fitness)$/.test(raw)?'belts':['dojo','belts','etiquette','equipment','practice'].includes(raw)?raw:'home';
  if(lastRoute==='syllabus'&&key==='detail')listScroll=window.scrollY;
- for(const page of ['home','syllabus','drills','drill-detail','dojo','belts','etiquette','equipment','practice','detail'])$(page).hidden=page!==key;
+ if(lastRoute==='syllabus'&&key==='recall')recallListScroll=window.scrollY;
+ for(const page of ['home','syllabus','recall','drills','drill-detail','dojo','belts','etiquette','equipment','practice','detail'])$(page).hidden=page!==key;
  const techniqueView=key==='syllabus'?'syllabus':key==='drills'?'drills':'';$('technique-tabs').hidden=!techniqueView;
  for(const link of $('technique-tabs').querySelectorAll('a')){if(link.getAttribute('href')==='#'+techniqueView)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
  if(key==='detail'){let id='';try{id=decodeURIComponent(raw.slice(6));}catch{}entry(id);}
  if(key==='drill-detail'){let id='';try{id=decodeURIComponent(raw.slice(6));}catch{}drillEntry(id);}
  if(key==='syllabus')draw();
+ if(key==='recall')drawRecall();
  const target=key==='belts'&&raw.startsWith('belts/')?$(raw.slice(6)):null;
  const requestedStage=key==='drills'&&/^drills\/(drill-stage-[1-4])$/.exec(raw)?.[1];
  const origin=history.state?.gojuDrillOrigin??(lastRoute==='drill-detail'&&validDrillOrigin(lastDrillOrigin)?lastDrillOrigin:null),restoreOrigin=key==='drills'&&validDrillOrigin(origin),drillStageId=requestedStage||(restoreOrigin?origin.stageId:'');
  const drillStage=drillStageId?$(drillStageId):null;
  if(target){if(target.tagName==='DETAILS'){target.open=true;target.querySelector('summary')?.focus({preventScroll:true});}else target.focus({preventScroll:true});target.scrollIntoView();}
  else if(drillStage){document.querySelectorAll("#drills .drill-stage").forEach(stage=>{if(stage!==drillStage)stage.open=false;});drillStage.open=true;const focusTarget=restoreOrigin&&origin.stageId===drillStageId?$(origin.cardId):drillStage.querySelector('summary');focusTarget?.focus({preventScroll:true});focusTarget?.scrollIntoView();}
- else{$('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'&&lastRoute==='detail'?listScroll:0);}
- if((key==='syllabus'||key==='drills'&&!drillStage)&&!target){window.setTimeout(()=>window.scrollTo({left:0,top:0,behavior:'auto'}),0);}
+ else{$('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'?(lastRoute==='detail'?listScroll:lastRoute==='recall'?recallListScroll:0):0);}
+ if((key==='syllabus'&&lastRoute!=='recall'||key==='drills'&&!drillStage)&&!target){window.setTimeout(()=>window.scrollTo({left:0,top:0,behavior:'auto'}),0);}
  lastRoute=key;
- document.title=(key==='detail'?$('entry-title').textContent:key==='drill-detail'?$('drill-title').textContent:key==='syllabus'?'Technique Library':key==='drills'?'Drills & Combinations':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
+ document.title=(key==='detail'?$('entry-title').textContent:key==='drill-detail'?$('drill-title').textContent:key==='syllabus'?'Technique Library':key==='recall'?'Recall names':key==='drills'?'Drills & Combinations':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
 }
 $('technique-tabs').addEventListener('click',event=>{const link=event.target.closest('a');if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();if(location.hash!==link.getAttribute('href'))history.pushState(null,'',link.getAttribute('href'));route();$('technique-tabs').querySelector('[aria-current="page"]')?.focus({preventScroll:true});});document.querySelector("#home .tile-live[href='#syllabus']")?.addEventListener('click',event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();if(location.hash!=='#syllabus')history.pushState(null,'','#syllabus');route();});window.addEventListener('load',()=>{if(location.hash==='#syllabus'||location.hash==='#drills')window.scrollTo(0,0);},{once:true});window.addEventListener('hashchange',route);route();
