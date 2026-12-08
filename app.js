@@ -21,7 +21,15 @@ function draw(){
  for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.category===category));
  $('filter-current').textContent=category==='all'?'All':groupTitle.get(category);
  const output=$('results');output.replaceChildren();
- if(!visible.length){output.append(element('p',words.length?'No matching entries. Try a different name or clear your search.':$('core-only').checked?'No Core entries in this category.':'No entries in this category.'));return;}
+ if(!visible.length){
+   output.append(element('p',words.length?'No matching entries. Try a different name or clear your search.':$('core-only').checked?'No Core entries in this category.':'No entries in this category.'));
+   if(words.length&&category!=='all'){
+    const allCategories=element('button','Search all categories','search-all-categories');allCategories.type='button';
+    allCategories.addEventListener('click',()=>{category='all';draw();const first=$('results').querySelector('a.item');(first||$('query')).focus();});
+    output.append(allCategories);
+   }
+   return;
+  }
  for(const [key,label] of groups){
   const rows=visible.filter(r=>category==='all'?r.categories[0]===key:category===key);
   rows.sort((a,b)=>Number(core.has(b.id))-Number(core.has(a.id)) || (key==='katas'?kataOrder.indexOf(a.id)-kataOrder.indexOf(b.id):collator.compare(a.name,b.name)||collator.compare(a.id,b.id)));

@@ -252,11 +252,13 @@ body:has(#syllabus:not([hidden])) main {max-width:none;padding:0 0 3rem}
 #home .hub .tile > span:nth-child(2) {grid-column:2;grid-row:1}
 
 #syllabus #count {margin:.25rem auto}
-@media(max-width:380px){
+@media(max-width:570px){
  #syllabus {position:relative}
  #syllabus .filter-disclosure {position:static}
  #syllabus .filter-disclosure .filters {left:1rem;right:1rem;width:auto;top:auto}
 }
+
+#syllabus .search-all-categories {margin-top:.5rem;border-color:var(--red);color:var(--red);font-weight:700}
 
 /* Library polish: ridgeline, compact status and clear result links. */
 #syllabus .library-hero {padding-top:.75rem;padding-bottom:1.15rem}
