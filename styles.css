@@ -324,3 +324,5 @@ body:has(main > section:not([hidden]) > .dojo-detail-hero){background-color:var(
 .class-language ul{padding-left:.9rem}.counting-list{grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:.4rem;padding-left:.9rem}@media(max-width:21rem){.counting-list{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:none}}
 /* Keep belt-stage summaries compact; the shared journey divider padding is for sections, not cards. */
 #belts .belt-stage{padding-top:0}
+
+.practice-quote{margin:1.5rem 0}#practice blockquote{margin:0}.practice-quote figcaption,.practice-quote .quote-aside{margin-left:1rem}.practice-quote figcaption{margin-top:.5rem;font-weight:700}.practice-quote cite{font-style:normal}.practice-quote .quote-aside{margin-top:.25rem;color:var(--sub);font-size:.92rem}
