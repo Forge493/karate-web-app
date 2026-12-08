@@ -228,3 +228,32 @@ body:has(#home:not([hidden])) footer {display:none}
 #syllabus .filters {padding:.7rem 0;max-width:100%}
 #syllabus #count {margin:.5rem 0}
 @media(max-width:360px){#syllabus .filter-disclosure{margin-left:.25rem}}
+
+/* Matching home actions and continuous Library masthead. */
+#home .hub .tile-dojo svg {grid-row:auto;width:27px;height:27px}
+#home .hub .tile-dojo small {grid-column:auto}
+#home .hub .tile {min-height:76px;padding:.65rem 1rem}
+body:has(#syllabus:not([hidden])) main {max-width:none;padding:0 0 3rem}
+#syllabus {max-width:none}
+#syllabus > :not(.library-hero) {margin-left:auto;margin-right:auto;width:min(100% - 2rem, 58rem)}
+#syllabus .library-hero {border-radius:0;margin:0 0 1rem;padding:1rem max(1rem,calc((100% - 58rem)/2)) 1.6rem;background:linear-gradient(to bottom,#1c1c1c 0%,#252525 85%,#393633 100%)}
+#syllabus .library-hero .back {color:#f8f5ef;margin:0 0 .45rem;min-height:38px}
+#syllabus .library-hero::after {right:max(1rem,calc((100% - 58rem)/2));width:min(36%,18rem)}
+#syllabus .core-toggle {width:auto;margin-left:max(1rem,calc((100% - 58rem)/2));margin-right:0}
+#syllabus .filter-disclosure {position:relative;display:inline-block;width:8.5rem;margin:0 0 .65rem .5rem;vertical-align:top}
+#syllabus .filter-disclosure summary {width:100%;height:48px;justify-content:space-between;white-space:nowrap}
+#syllabus .filter-disclosure .filters {position:absolute;z-index:5;left:0;top:calc(100% + .3rem);width:min(29rem,calc(100vw - 2rem));max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;padding:.6rem;background:#f4f0e8;border:1px solid #cbbfb0;border-radius:12px;box-shadow:0 8px 22px #0003}
+#syllabus .filter-disclosure .filters button {min-width:0;min-height:58px;height:100%;overflow-wrap:normal}
+#syllabus .filter-selected {display:block;font-size:.85rem;color:#5c534e;margin-top:0;margin-bottom:.35rem}
+#syllabus #count {margin-top:.25rem}
+@media(max-width:380px){#syllabus .filter-disclosure .filters{left:auto;right:0}}
+
+#home .hub .tile svg {display:block;grid-column:1;grid-row:1}
+#home .hub .tile > span:nth-child(2) {grid-column:2;grid-row:1}
+
+#syllabus #count {margin:.25rem auto}
+@media(max-width:380px){
+ #syllabus {position:relative}
+ #syllabus .filter-disclosure {position:static}
+ #syllabus .filter-disclosure .filters {left:1rem;right:1rem;width:auto;top:auto}
+}
