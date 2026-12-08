@@ -422,3 +422,5 @@ html { overflow-y: scroll; }
 @media(hover:none),(pointer:coarse){#syllabus .item:hover{background:#fffdf9;border-color:#ded5ca}.drill-card:hover{border-color:#ded5ca;background:#fffdf9}}
 .stance-art{text-align:center;margin-inline:auto}
 .stance-art img{margin-inline:auto}
+
+.back-to-top{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:5;min-width:48px;min-height:48px;border:1px solid #776a61;border-radius:999px;background:#292626;color:#fff;font-size:1.5rem;line-height:1;box-shadow:0 2px 8px #0003;cursor:pointer}.back-to-top:hover{background:#842b26}.back-to-top:focus-visible{outline:3px solid #a9322c;outline-offset:3px}
