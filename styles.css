@@ -188,7 +188,7 @@ body:has(#home:not([hidden])) footer {display:none}
 #syllabus .filters button {min-width:4.7rem;max-width:100%;min-height:48px;padding:.45rem .8rem;border:1px solid #cbbfb0;border-radius:12px;background:#fffdf9;font-weight:700;line-height:1.25;overflow-wrap:normal}
 #syllabus .filters button small {font-size:.78em;font-weight:500;margin-top:.15rem}
 #syllabus .filters button[aria-pressed=true] {background:#292626;color:#fff;border-color:#292626;box-shadow:inset 0 -3px #c95048}
-#syllabus .filters button[aria-pressed=true]::before {content:"V ";font-weight:800}
+
 #syllabus #count {font-size:.9rem;margin:1.25rem 0;color:#62584f}
 #syllabus .category {margin-top:1.65rem}
 #syllabus .category h2 {font:750 1.2rem/1.2 system-ui,sans-serif;border-bottom:1px solid #ded5ca;padding-bottom:.6rem;margin-bottom:.7rem}
@@ -385,7 +385,7 @@ body:has(main > section:not([hidden]) > .dojo-detail-hero){background-color:var(
 html { overflow-y: scroll; }
 
 /* Recall Names: a quiet Library entry and a single-card practice view. */
-#syllabus .recall-entry{display:block;margin:.45rem 0 .85rem;color:var(--sub);font-size:.84rem}
+#syllabus .recall-entry{display:block;margin:.45rem auto .85rem;color:var(--sub);font-size:.84rem}
 #syllabus .recall-entry a{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:.1rem .7rem;min-height:56px;padding:.48rem .72rem;border:1px solid #d6c9bb;border-radius:12px;background:#fbf8f3;color:#842b26;text-decoration:none}
 #syllabus .recall-entry a strong{font-weight:750;line-height:1.25}
 #syllabus .recall-entry a span:nth-of-type(1){color:#5c534e;font-weight:400;line-height:1.3}
