@@ -62,9 +62,20 @@ document.querySelector('.skip').addEventListener('click',event=>{
 $('search-form').addEventListener('submit',e=>e.preventDefault());
 $('query').addEventListener('input',draw);
 $('core-only').addEventListener('change',draw);
+document.querySelectorAll('#belts .belt-stage .stage-content a[href^="#entry/"]').forEach(link=>{
+ link.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const stage=link.closest('.belt-stage');
+  if(!stage||!/^stage-[1-4]$/.test(stage.id))return;
+  event.preventDefault();
+  const state=history.state&&typeof history.state==='object'?history.state:{};
+  history.pushState({...state,gojuBeltStageReturn:'#belts/'+stage.id},'',link.getAttribute('href'));
+  route();
+ });
+});
 $('clear').addEventListener('click',()=>{$('query').value='';draw();$('query').focus();});
 function entry(id){
- const pane=$('detail'),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',back=element('a',fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':'‹ Technique Library','back');back.href=fromDojo?'#belts':fromEtiquette?'#etiquette':'#syllabus';pane.replaceChildren(back);
+ const pane=$('detail'),beltReturn=history.state?.gojuBeltStageReturn,validBeltReturn=typeof beltReturn==='string'&&/^#belts\/stage-[1-4]$/.test(beltReturn),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',back=element('a',validBeltReturn||fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':'‹ Technique Library','back');back.href=validBeltReturn?beltReturn:fromDojo?'#belts':fromEtiquette?'#etiquette':'#syllabus';pane.replaceChildren(back);
  const r=byId.get(id),title=element('h1',r?.name??'Entry not found');title.id='entry-title';pane.append(title);
  if(!r){pane.append(element('p','Return to the Technique Library to find another entry.'));return;}
  if(r.english)pane.append(element('p',r.english,'intro'));
