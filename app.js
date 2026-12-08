@@ -67,9 +67,10 @@ function draw(){
   section.append(grid);output.append(section);
  }
 }
-const recallCards=globalThis.GOJU_CORE_IDS.map(id=>byId.get(id)).filter(Boolean);
+const recallCards=globalThis.GOJU_CORE_IDS.map(id=>byId.get(id)).filter(record=>record&&!record.categories.includes('katas'));
 function drawRecall(){
  const progress=$('recall-progress'), bar=$('recall-progressbar'), card=$('recall-card'), control=$('recall-control');
+ bar.max=recallCards.length;
  if(recallComplete){
   progress.textContent=recallCards.length+' of '+recallCards.length+' cards';
   bar.value=recallCards.length;
@@ -176,7 +177,7 @@ function route(){
  if(target){if(target.tagName==='DETAILS'){target.open=true;target.querySelector('summary')?.focus({preventScroll:true});}else target.focus({preventScroll:true});target.scrollIntoView();}
  else if(drillStage){document.querySelectorAll("#drills .drill-stage").forEach(stage=>{if(stage!==drillStage)stage.open=false;});drillStage.open=true;const focusTarget=restoreOrigin&&origin.stageId===drillStageId?$(origin.cardId):drillStage.querySelector('summary');focusTarget?.focus({preventScroll:true});focusTarget?.scrollIntoView();}
  else{$('main').focus({preventScroll:true});window.scrollTo(0,key==='syllabus'?(lastRoute==='detail'?listScroll:lastRoute==='recall'?recallListScroll:0):0);}
- if((key==='syllabus'&&lastRoute!=='recall'||key==='drills'&&!drillStage)&&!target){window.setTimeout(()=>window.scrollTo({left:0,top:0,behavior:'auto'}),0);}
+ if((key==='syllabus'&&lastRoute!=='detail'&&lastRoute!=='recall'||key==='drills'&&!drillStage)&&!target){window.setTimeout(()=>window.scrollTo({left:0,top:0,behavior:'auto'}),0);}
  lastRoute=key;
  document.title=(key==='detail'?$('entry-title').textContent:key==='drill-detail'?$('drill-title').textContent:key==='syllabus'?'Technique Library':key==='recall'?'Recall names':key==='drills'?'Drills & Combinations':key==='dojo'?'New to the Dojo':key==='belts'?'Belts and Kata':key==='etiquette'?'Dojo Etiquette':key==='equipment'?'Equipment':key==='practice'?'Practise at home':'Goju Flow')+(key==='home'?'':' | Goju Flow');
 }
