@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460" role="img" aria-labelledby="title desc">
+  <title id="title">Sanchin-dachi foot alignment</title>
+  <desc id="desc">Overhead view of two feet on separate shoulder-width tracks. The forward foot is upper right and the rear foot lower left, with both toes turned slightly inward. A horizontal guide aligns the front heel with the rear toes.</desc>
+  <defs><g id="foot" fill="#c9b5a1" stroke="#493b34" stroke-width="3" stroke-linejoin="round"><path d="M0 23 C-8 38 -13 60 -12 82 C-11 105 -8 126 -4 145 C0 164 4 177 11 181 C18 185 24 178 28 165 C35 143 38 121 39 99 C40 77 36 55 28 36 C22 22 8 16 0 23Z"/><ellipse cx="-2" cy="12" rx="7" ry="11"/><ellipse cx="10" cy="7" rx="7" ry="12"/><ellipse cx="23" cy="10" rx="7" ry="11"/><ellipse cx="34" cy="17" rx="6" ry="9"/></g></defs>
+  <rect x="1" y="1" width="458" height="458" rx="18" fill="#f8f5ef" stroke="#ded5ca" stroke-width="2"/>
+  <g fill="none" stroke="#b5a79a" stroke-width="2" stroke-dasharray="5 7" opacity=".8"><path d="M148 55 L72 405"/><path d="M390 55 L314 405"/></g>
+  <path d="M138 250 H378" stroke="#a52d27" stroke-width="3"/><circle cx="138" cy="250" r="5" fill="#a52d27"/><circle cx="378" cy="250" r="5" fill="#a52d27"/>
+  <g transform="translate(100 235) rotate(12)"><use href="#foot"/></g><g transform="translate(330 75) rotate(-12)"><use href="#foot"/></g>
+
+</svg>

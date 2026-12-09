@@ -472,3 +472,5 @@ html { overflow-y: scroll; }
 .drill-second-view .drill-step-art{width:100%;max-width:15rem}
 @media(min-width:600px){.drill-second-view[open]>.drill-sequence{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Keep two gallery columns at desktop so every full portrait can reach the same display height. */
+
+.stance-alignment{display:grid;justify-items:center;gap:.4rem;margin:1rem auto;max-width:16rem;min-width:0}.stance-alignment img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}.stance-alignment figcaption{font-size:.85rem;line-height:1.4;color:var(--sub);text-align:center}.drill-practice-cues .stance-alignment{margin:.75rem auto 0}@media(min-width:700px){.drill-practice-cues{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,16rem);column-gap:1rem;align-items:start}.drill-practice-cues>h2{grid-column:1/-1}.drill-practice-cues>ul{margin:.25rem 0}.drill-practice-cues>.stance-alignment{grid-column:2;grid-row:2;margin:.25rem 0 0}}
