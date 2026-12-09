@@ -385,7 +385,7 @@ body:has(main > section:not([hidden]) > .dojo-detail-hero){background-color:var(
 html { overflow-y: scroll; }
 
 /* Recall Names: a quiet Library entry and a single-card practice view. */
-#home .tile-flashcards{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:.65rem;align-items:center;box-sizing:border-box;width:100%;min-height:68px;margin:.65rem 0 0;padding:.7rem .9rem;border:1px solid #ded6ca;border-radius:12px;background:#f2ece3;color:#242120;text-decoration:none}
+#home .tile-flashcards{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:.65rem;align-items:center;box-sizing:border-box;grid-column:1/-1;min-height:68px;margin:0;padding:.7rem .9rem;border:1px solid #ded6ca;border-radius:12px;background:#f2ece3;color:#242120;text-decoration:none}
 #home .tile-flashcards svg{width:28px;height:28px;color:#842b26}
 #home .tile-flashcards strong{font-family:var(--title);font-size:1rem;line-height:1.25}
 #home .tile-flashcards small{display:block;color:#5c534e;line-height:1.3}
