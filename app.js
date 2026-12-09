@@ -20,7 +20,8 @@ const drillPatterns={
  'one-technique-per-step':{stageId:'drill-stage-1',cardId:'drill-card-one-technique',title:'One technique per step',kind:'Suggested drill',segments:['Repeat one technique per step: move forward in ',['Sanchin-dachi (hourglass stance)','sanchin-dachi'],' with ',['Jodan Uke (upper block)','jodan-uke'],'.']},
  'link-two-techniques':{stageId:'drill-stage-2',cardId:'drill-card-two-techniques',title:'Link two techniques',kind:'Suggested drill',segments:['From ',['Sanchin-dachi (hourglass stance)','sanchin-dachi'],', link ',['Jodan Uke (upper block)','jodan-uke'],' with ',['Chudan-Uke (middle block)','chudan-uke'],', then step into the next Sanchin-dachi.']},
  'three-action-pattern':{stageId:'drill-stage-3',cardId:'drill-card-three-actions',title:'Add a stance change',kind:'Suggested practice pattern',segments:['Link three actions: ',['Uke','ja'],' (block) → ',['Tsuki','ja'],' (punch) → change stance. Repeat the pattern with control.']},
- 'four-action-framework':{stageId:'drill-stage-4',cardId:'drill-card-four-actions',title:'Link four actions',kind:'Suggested practice framework',segments:['Link four actions you have practised in class before moving into the next stance. Your sensei can help choose the actions; this guide does not set a named sequence.']}
+ 'four-action-framework':{stageId:'drill-stage-4',cardId:'drill-card-four-actions',title:'Link four actions',kind:'Suggested practice framework',segments:['Link four actions you have practised in class before moving into the next stance. Your sensei can help choose the actions; this guide does not set a named sequence.']},
+ 'block-sweep-backfist':{stageId:'drill-stage-4',cardId:'drill-card-block-sweep-backfist',title:'Block, sweep & backfist',kind:'Solo dojo drill',segments:['Practise both sides.'],formLabels:'Solo form labels: Chudan Uke & Furi-Uchi · Open-hand transition · Ura-Ken-Uchi.',videoUrl:'https://www.youtube.com/shorts/Q9P-2o2ccPs'}
 };
 const drillStageNames={'drill-stage-1':'White to Red','drill-stage-2':'Green to Blue','drill-stage-3':'Purple to brown with a white stripe','drill-stage-4':'Full brown to Black / 1st Dan'};
 function validDrillOrigin(origin){return !!origin&&!!drillStageNames[origin.stageId]&&Object.values(drillPatterns).some(d=>d.stageId===origin.stageId&&d.cardId===origin.cardId);}
@@ -32,7 +33,7 @@ function appendDrillSegments(parent,segments){for(const part of segments){if(Arr
  hero.append(back,element('p','SUGGESTED PRACTICE','dojo-detail-eyebrow'));
  const title=element('h1',data?.title??'Practice pattern not found');title.id='drill-title';hero.append(title);pane.append(hero);
  if(!data){pane.append(element('p','This drill page could not be found. Return to Drills & Combinations to choose a practice card.'));return;}
- pane.append(element('p',data.kind,'eyebrow'));const copy=element('p');appendDrillSegments(copy,data.segments);pane.append(copy);
+ pane.append(element('p',data.kind,'eyebrow'));const copy=element('p');appendDrillSegments(copy,data.segments);pane.append(copy);if(data.formLabels)pane.append(element('p',data.formLabels));if(data.videoUrl){const video=element('a','Watch the demonstration');video.href=data.videoUrl;video.target='_blank';video.rel='noopener noreferrer';pane.append(video);}
 }
 function draw(){
  const words=norm($('query').value).split(' ').filter(Boolean);
