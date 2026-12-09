@@ -435,3 +435,13 @@ html { overflow-y: scroll; }
 .recall-deck-choice:focus-visible,.recall-new-round:focus-visible{outline:3px solid #842b26;outline-offset:3px}
 .recall-new-round{min-height:44px;margin:.45rem 0 0;padding:.35rem .2rem;border:0;background:transparent;color:#842b26;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.15em}
 .recall-pronunciation{margin:.35rem 0;color:var(--sub);font-size:.92rem}
+
+/* Numbered solo drill sequence */
+.drill-sequence{display:grid;gap:.8rem;margin:1rem 0;padding:0;list-style:none}
+.drill-sequence-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,14rem);align-items:start;gap:.85rem;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+.drill-step-copy{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.55rem;align-items:start;min-width:0}
+.drill-step-number{display:grid;place-items:center;width:2rem;aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;font-weight:800;line-height:1}
+.drill-step-title{font:700 1.15rem/1.25 Inter,system-ui,sans-serif;margin:0;min-width:0;overflow-wrap:anywhere}
+.drill-step-art{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+.drill-step-art img{display:block;width:100%;height:min(15rem,50vw);min-height:10rem;object-fit:contain;background:#fff}
+@media(max-width:570px){.drill-sequence-step{grid-template-columns:minmax(0,1fr);gap:.65rem}.drill-step-art{width:min(100%,16rem);justify-self:center}.drill-step-art img{height:min(16rem,65vw);min-height:12rem}}
