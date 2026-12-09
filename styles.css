@@ -437,11 +437,14 @@ html { overflow-y: scroll; }
 .recall-pronunciation{margin:.35rem 0;color:var(--sub);font-size:.92rem}
 
 /* Numbered solo drill sequence */
-.drill-sequence{display:grid;gap:.8rem;margin:1rem 0;padding:0;list-style:none}
-.drill-sequence-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,14rem);align-items:start;gap:.85rem;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+.drill-sequence{display:grid;gap:.8rem;margin:1rem 0;padding:0;list-style:none;min-width:0}
+.drill-sequence-step{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
 .drill-step-copy{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.55rem;align-items:start;min-width:0}
 .drill-step-number{display:grid;place-items:center;width:2rem;aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;font-weight:800;line-height:1}
 .drill-step-title{font:700 1.15rem/1.25 Inter,system-ui,sans-serif;margin:0;min-width:0;overflow-wrap:anywhere}
-.drill-step-art{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
-.drill-step-art img{display:block;width:100%;height:min(15rem,50vw);min-height:10rem;object-fit:contain;background:#fff}
-@media(max-width:570px){.drill-sequence-step{grid-template-columns:minmax(0,1fr);gap:.65rem}.drill-step-art{width:min(100%,16rem);justify-self:center}.drill-step-art img{height:min(16rem,65vw);min-height:12rem}}
+.drill-step-art,.drill-step-art-placeholder{margin:0;width:min(100%,16rem);height:15rem;justify-self:center;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff}
+.drill-step-art{display:flex;flex-direction:column}
+.drill-step-art img{display:block;width:100%;min-height:0;flex:1;object-fit:contain;background:#fff}
+.drill-step-art figcaption{font-size:.78rem;line-height:1.2;text-align:center;color:var(--sub);padding:.15rem .35rem .3rem}
+.drill-step-art-placeholder{display:grid;place-items:center;padding:.8rem;border-style:dashed;color:var(--sub);text-align:center;font-size:.9rem}
+@media(min-width:900px){.drill-sequence{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:.7rem}.drill-sequence-step{grid-template-rows:auto 1fr;align-content:start;padding:.75rem}.drill-step-art,.drill-step-art-placeholder{width:100%;height:15rem}}
