@@ -453,3 +453,6 @@ html { overflow-y: scroll; }
 .drill-step-art{width:min(100%,15rem);height:auto;display:block;overflow:visible;border:0;background:transparent}
 .drill-step-art img{display:block;flex:none;width:auto;height:auto;max-width:100%;max-height:25rem;margin:auto;object-fit:contain;background:transparent;border-radius:8px}
 @media(min-width:900px){.drill-step-art{width:min(100%,15rem);height:auto}}
+
+.drill-step-description{grid-column:2;margin:0;color:var(--sub);font-size:.92rem;line-height:1.4}
+.drill-sequence-note{margin:.85rem 0;padding:.65rem .8rem;border-left:3px solid var(--red);border-radius:0 8px 8px 0;background:var(--card)}
