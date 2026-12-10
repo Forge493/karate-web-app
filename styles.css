@@ -478,3 +478,7 @@ html { overflow-y: scroll; }
 
 /* Keep Techniques navigation available while browsing long desktop pages. */
 @media (min-width: 700px) { #technique-tabs { position: sticky; top: 0; z-index: 30; } }
+
+
+/* Mobile-readable Neko-ashi-dachi direction cards. */
+.drill-footwork-guides{display:grid;gap:1.25rem;margin:1.25rem 0;min-width:0}.drill-footwork-direction{min-width:0;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}.drill-footwork-heading{margin:0 0 .85rem;font:700 1.2rem/1.3 Inter,system-ui,sans-serif}.drill-footwork-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;min-width:0}.drill-footwork-card{min-width:0;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:var(--bg,#F4F0E8)}.drill-footwork-card h3{margin:0 0 .65rem;font:700 1rem/1.35 Inter,system-ui,sans-serif}.drill-footwork-art{width:100%;max-width:392px;margin:0 auto}.drill-footwork-art img{display:block;width:100%;height:auto;border-radius:8px;background:#F4F0E8}.drill-footwork-steps{margin:.6rem 0 0;padding-left:1.35rem;color:var(--sub);font-size:.94rem;line-height:1.5}.drill-footwork-steps li+li{margin-top:.4rem}@media(max-width:620px){.drill-footwork-guides{gap:.9rem}.drill-footwork-direction{padding:.75rem}.drill-footwork-grid{grid-template-columns:minmax(0,1fr);gap:.75rem}.drill-footwork-card{padding:.6rem}.drill-footwork-art{max-width:392px}}
