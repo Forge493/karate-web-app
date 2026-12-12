@@ -157,12 +157,20 @@ $('recall-new-round').addEventListener('click',()=>{startRecallRound(recallDeckK
 $('recall-control').addEventListener('click',()=>{if(recallComplete){startRecallRound(recallDeckKey);}else if(!recallRevealed){recallRevealed=true;drawRecall();}else if(recallIndex+1<recallCards.length){recallIndex++;recallRevealed=false;drawRecall();}else{recallComplete=true;drawRecall();}$('recall-control').focus({preventScroll:true});});
 function appendTechniqueNotes(pane,id){
  const notes=techniqueNotes.get(id);if(!notes?.length)return;
- const details=element('details',undefined,'technique-note'),summary=element('summary',undefined,'technique-note-summary');
+ const trigger=element('button',undefined,'technique-note-trigger');
+ trigger.type='button';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','technique-note-dialog');
  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.setAttribute('focusable','false');icon.classList.add('technique-note-icon');
  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M20 11.5a7.5 7.5 0 0 1-7.5 7.5 7.9 7.9 0 0 1-3.6-.9L4 20l1.7-4A7.2 7.2 0 0 1 5 12a7.5 7.5 0 1 1 15 0Z');icon.append(path);
- summary.append(icon,element('span',notes.length===1?'1 technique note':notes.length+' technique notes'));
- const body=element('div',undefined,'technique-note-body');for(const note of notes)body.append(element('p',note,'technique-note-copy'));
- details.append(summary,body);pane.append(details);
+ trigger.append(icon,element('span',notes.length===1?'1 technique note':notes.length+' technique notes'));
+ const dialog=element('dialog',undefined,'technique-note-dialog');dialog.id='technique-note-dialog';dialog.setAttribute('aria-labelledby','technique-note-dialog-title');
+ const header=element('div',undefined,'technique-note-dialog-header'),heading=element('h2',notes.length===1?'Technique note':'Technique notes'),close=element('button','Close','technique-note-dialog-close');heading.id='technique-note-dialog-title';close.type='button';
+ const body=element('div',undefined,'technique-note-dialog-body');for(const note of notes)body.append(element('p',note,'technique-note-copy'));
+ header.append(heading,close);dialog.append(header,body);
+ trigger.addEventListener('click',()=>{if(!dialog.open){dialog.showModal();trigger.setAttribute('aria-expanded','true');close.focus();}});
+ close.addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('close',()=>{trigger.setAttribute('aria-expanded','false');if(trigger.isConnected)trigger.focus();});
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+ pane.append(trigger,dialog);
 }
 function entry(id){
  const pane=$('detail'),beltReturn=history.state?.gojuBeltStageReturn,validBeltReturn=typeof beltReturn==='string'&&/^#belts\/stage-[1-4]$/.test(beltReturn),fromDojo=lastRoute==='belts',fromEtiquette=lastRoute==='etiquette',fromDrills=lastRoute==='drills',fromDrillDetail=lastRoute==='drill-detail'&&!!lastDrillDetailId,back=element('a',validBeltReturn||fromDojo?'‹ Belts and Kata':fromEtiquette?'‹ Dojo Etiquette':fromDrills?'‹ Drills & Combinations':fromDrillDetail?'‹ Back to drill':'‹ Technique Library','back');back.href=validBeltReturn?beltReturn:fromDojo?'#belts':fromEtiquette?'#etiquette':fromDrills?'#drills':fromDrillDetail?'#drill/'+lastDrillDetailId:'#syllabus';if(fromDrillDetail)back.addEventListener('click',event=>{event.preventDefault();history.back();});pane.replaceChildren(back);
