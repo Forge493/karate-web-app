@@ -80,6 +80,15 @@ body:has(#home:not([hidden])) footer {display:none}
 @media (max-width:570px) {#syllabus-title {font-size:calc(1.35rem + 3vw)}}
 
 #detail .eyebrow {text-transform:none}
+.technique-note{margin:.55rem 0 1rem}
+.technique-note summary{width:fit-content;max-width:100%;min-height:38px;box-sizing:border-box;display:inline-flex;align-items:center;gap:.48rem;padding:.28rem .68rem;border:1px solid #d8ccbd;border-radius:999px;background:rgba(255,255,255,.58);color:#5e554d;font-size:.8rem;font-weight:650;cursor:pointer;list-style:none}
+.technique-note summary::-webkit-details-marker{display:none}
+.technique-note summary::marker{content:""}
+.technique-note summary:hover{border-color:var(--red);color:var(--ink);background:#fff8f0}
+.technique-note summary:focus-visible{outline:3px solid #b23a32;outline-offset:3px}
+.technique-note[open] summary{border-color:var(--red);color:#7c2824}
+.technique-note-icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.technique-note-copy{max-width:62ch;margin:.45rem 0 1rem;padding:.8rem .95rem;background:#fffaf4;border-left:3px solid var(--red);border-radius:.45rem;color:#49433d;line-height:1.55}
 
 .journey-group {margin-top:2rem}
 .journey-group h2 {font-size:1.45rem}
